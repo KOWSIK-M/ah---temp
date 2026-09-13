@@ -54,7 +54,7 @@ const CategorySection = () => {
             <img src="/cinnamon.webp" alt="" loading="lazy" decoding="async" className="absolute bottom-10 left-1/4 w-24 opacity-10 rotate-90 pointer-events-none" />
             <img src="/cardamom.webp" alt="" loading="lazy" decoding="async" className="absolute bottom-20 right-10 w-16 opacity-10 rotate-12 pointer-events-none mix-blend-multiply" />
             <img src="/turmeric.webp" alt="" loading="lazy" decoding="async" className="absolute top-6 right-48 w-20 opacity-10 -rotate-45 pointer-events-none" />
-            <img src="/black-pepper.webp" alt="" loading="lazy" decoding="async" className="absolute top-17 left-80 w-14 opacity-10 rotate-180 pointer-events-none mix-blend-multiply" />
+            <img src="/black-pepper.png" alt="" loading="lazy" decoding="async" className="absolute top-17 left-80 w-14 opacity-10 rotate-180 pointer-events-none mix-blend-multiply" />
 
             <img src="/star-anise.webp" alt="" loading="lazy" decoding="async" className="absolute bottom-1/4 right-1/4 w-14 opacity-10 -rotate-15 pointer-events-none" />
             <img src="/clove.webp" alt="" loading="lazy" decoding="async" className="absolute top-1/3 left-20 w-10 opacity-10 rotate-45 pointer-events-none" />
