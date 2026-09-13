@@ -7,11 +7,14 @@ const ProductGrid = ({ title = "Best Sellers", categoryId }) => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [categoryName, setCategoryName] = useState(title);
+    const [error, setError] = useState(false);
+    const [retryCount, setRetryCount] = useState(0);
 
     useEffect(() => {
         const fetchProducts = async () => {
             try {
                 setLoading(true);
+                setError(false);
                 
                 // If categoryId is a slug, get category first
                 let categoryIdParam = null;
@@ -47,13 +50,14 @@ const ProductGrid = ({ title = "Best Sellers", categoryId }) => {
             } catch (err) {
                 console.error('Error fetching products:', err);
                 setProducts([]);
+                setError(true);
             } finally {
                 setLoading(false);
             }
         };
 
         fetchProducts();
-    }, [categoryId, title]);
+    }, [categoryId, title, retryCount]);
 
     if (loading) {
         return (
@@ -72,6 +76,21 @@ const ProductGrid = ({ title = "Best Sellers", categoryId }) => {
                             </div>
                         ))}
                     </div>
+                </div>
+            </section>
+        );
+    }
+
+    if (error) {
+        return (
+            <section className="py-12 bg-brand-cream">
+                <div className="container mx-auto px-4 text-center">
+                    <h2 className="text-3xl font-serif font-bold text-brand-black mb-3">{categoryId ? categoryName : title}</h2>
+                    <div className="w-20 h-1 bg-brand-yellow mx-auto rounded-full mb-6"></div>
+                    <p className="text-gray-700">We couldn&apos;t load products right now.</p>
+                    <button type="button" onClick={() => setRetryCount((count) => count + 1)} className="btn-secondary mt-5 min-h-11 px-6">
+                        Try Again
+                    </button>
                 </div>
             </section>
         );
