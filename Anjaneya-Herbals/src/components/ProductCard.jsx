@@ -64,12 +64,14 @@ export default function ProductCard({ product, priority = false }) {
         </Link>
         {product.shortDescription && <p className="mt-1 hidden sm:block line-clamp-2 text-xs leading-relaxed text-gray-500">{product.shortDescription}</p>}
 
-        <div className="mt-2 flex items-center gap-1.5 text-xs">
-          <span className="inline-flex items-center gap-1 rounded-md bg-brand-moss px-1.5 py-1 font-bold text-white">
-            {Number(product.rating || 0).toFixed(1)} <Star size={11} className="fill-current" />
-          </span>
-          <span className="truncate text-gray-400">{product.reviews || 0} reviews</span>
-        </div>
+        {(product.reviews || product.reviewCount || 0) > 0 && (
+          <div className="mt-2 flex items-center gap-1.5 text-xs">
+            <span className="inline-flex items-center gap-1 rounded-md bg-brand-moss px-1.5 py-1 font-bold text-white">
+              {Number(product.rating || 0).toFixed(1)} <Star size={11} className="fill-current" />
+            </span>
+            <span className="truncate text-gray-400">{product.reviews || product.reviewCount} reviews</span>
+          </div>
+        )}
 
         <div className="mt-auto pt-3">
           <div className="flex flex-wrap items-baseline gap-x-2">

@@ -95,7 +95,7 @@ export default function HomePage() {
               were meant to be.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-brand-earth/75 sm:text-lg">
-              Seventy-two single-herb powders — ashwagandha to yashti madhu — ground, packed and priced honestly from ₹50. No blends hiding fillers. Just the herb, its weight, and its name in two languages.
+              Seventy-two single-herb powders — ashwagandha to yashti madhu — plus premium dry fruits, packed and priced honestly from ₹50. No blends hiding fillers. Just the herb, its weight, and its name in two languages.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link to="/products" className="group inline-flex items-center gap-2 rounded-full bg-brand-moss px-7 py-3.5 text-sm font-semibold text-brand-cream transition-colors hover:bg-brand-terracotta">
@@ -106,7 +106,7 @@ export default function HomePage() {
               </Link>
             </div>
             <dl className="mt-12 grid max-w-lg grid-cols-3 divide-x divide-brand-moss/15">
-              {[['72', 'herbal powders'], ['6', 'ritual categories'], ['₹50', 'starting price']].map(([v, l]) => (
+              {[['72', 'herbal powders'], ['6', 'ritual shelves'], ['₹50', 'starting price']].map(([v, l]) => (
                 <div key={l} className="px-4 first:pl-0">
                   <dt className="sr-only">{l}</dt>
                   <dd className="font-serif text-3xl text-brand-moss sm:text-4xl">{v}</dd>
