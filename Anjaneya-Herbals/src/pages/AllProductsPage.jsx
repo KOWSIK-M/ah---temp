@@ -4,6 +4,7 @@ import { productsApi, categoriesApi } from '../services/api';
 import ProductCard from '../components/ProductCard';
 import Footer from '../components/Footer';
 import { LeafSprig, LeafMark, SpiceScatter } from '../components/Apothecary';
+import { CategoryIcon, LeafIcon } from '../components/HerbIcons';
 import {
   Search, Filter, ChevronDown, ChevronLeft, ChevronRight,
   X, Star, SlidersHorizontal, Grid3x3, List
@@ -188,7 +189,7 @@ const AllProductsPage = () => {
     const ritualNote = (selectedCategoryObj && RITUAL_NOTES[selectedCategoryObj.slug]) || RITUAL_NOTES.all;
 
     // One option language everywhere: moss-filled + leaf when chosen.
-    const shelfRowClass = (active) => `flex min-h-11 w-full items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left text-[15px] transition-all duration-200 motion-safe:hover:translate-x-0.5 active:scale-[0.99] ${active
+    const shelfRowClass = (active) => `shelf-row flex min-h-11 w-full items-center gap-2.5 border px-3.5 py-2.5 text-left text-[15px] transition-all duration-200 motion-safe:hover:translate-x-0.5 active:scale-[0.99] ${active
         ? 'border-brand-moss bg-brand-moss font-bold text-brand-cream shadow-[0_12px_24px_-14px_rgb(23_56_43/0.7)]'
         : 'border-brand-sage/35 bg-white/70 font-semibold text-brand-earth/80 hover:border-brand-moss/60 hover:text-brand-moss'}`;
     const ratingClass = (active) => `flex min-h-11 flex-1 items-center justify-center gap-1 rounded-full border px-2 text-sm transition-all duration-200 active:scale-[0.97] ${active
@@ -226,13 +227,13 @@ const AllProductsPage = () => {
                     </p>
                     <div className="scrollbar-hide -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1" role="tablist" aria-label="Product categories">
                         <button type="button" role="tab" aria-selected={selectedCategory === 'ALL'} onClick={() => selectCategory(null)}
-                            className={`chip text-sm ${selectedCategory === 'ALL' ? 'chip-active' : ''}`}>
-                            {selectedCategory === 'ALL' && <LeafMark className="h-3.5 w-3.5 shrink-0" />}All
+                            className={`chip chip-leaf text-sm ${selectedCategory === 'ALL' ? 'chip-active' : ''}`}>
+                            <LeafIcon className="h-4 w-4 shrink-0" />All
                         </button>
                         {categories.map(cat => (
                             <button key={cat.id} type="button" role="tab" aria-selected={selectedCategory === cat.id} onClick={() => selectCategory(cat)}
-                                className={`chip text-sm ${selectedCategory === cat.id ? 'chip-active' : ''}`}>
-                                {selectedCategory === cat.id && <LeafMark className="h-3.5 w-3.5 shrink-0" />}{cat.name}
+                                className={`chip chip-leaf text-sm ${selectedCategory === cat.id ? 'chip-active' : ''}`}>
+                                <CategoryIcon slug={cat.slug} name={cat.name} className="h-4 w-4 shrink-0" />{cat.name}
                             </button>
                         ))}
                     </div>
@@ -272,7 +273,7 @@ const AllProductsPage = () => {
                                         aria-pressed={selectedCategory === 'ALL'}
                                         className={shelfRowClass(selectedCategory === 'ALL')}
                                     >
-                                        <LeafMark className={`h-3.5 w-3.5 shrink-0 ${selectedCategory === 'ALL' ? 'text-brand-cream' : 'text-brand-sage'}`} />
+                                        <LeafIcon className={`h-5 w-5 shrink-0 ${selectedCategory === 'ALL' ? 'text-brand-yellow' : 'text-brand-terracotta'}`} />
                                         All Products
                                     </button>
                                     {categories.map(cat => (
@@ -282,7 +283,7 @@ const AllProductsPage = () => {
                                             aria-pressed={selectedCategory === cat.id}
                                             className={shelfRowClass(selectedCategory === cat.id)}
                                         >
-                                            <LeafMark className={`h-3.5 w-3.5 shrink-0 ${selectedCategory === cat.id ? 'text-brand-cream' : 'text-brand-sage'}`} />
+                                            <CategoryIcon slug={cat.slug} name={cat.name} className={`h-5 w-5 shrink-0 ${selectedCategory === cat.id ? 'text-brand-yellow' : 'text-brand-terracotta'}`} />
                                             <span>{cat.name}</span>
                                         </button>
                                     ))}
@@ -599,7 +600,7 @@ const AllProductsPage = () => {
                                                     aria-pressed={selectedCategory === 'ALL'}
                                                     className={shelfRowClass(selectedCategory === 'ALL')}
                                                 >
-                                                    <LeafMark className={`h-3.5 w-3.5 shrink-0 ${selectedCategory === 'ALL' ? 'text-brand-cream' : 'text-brand-sage'}`} />
+                                                    <LeafIcon className={`h-5 w-5 shrink-0 ${selectedCategory === 'ALL' ? 'text-brand-yellow' : 'text-brand-terracotta'}`} />
                                                     All Products
                                                 </button>
                                                 {categories.map(cat => (
@@ -609,7 +610,7 @@ const AllProductsPage = () => {
                                                         aria-pressed={selectedCategory === cat.id}
                                                         className={shelfRowClass(selectedCategory === cat.id)}
                                                     >
-                                                        <LeafMark className={`h-3.5 w-3.5 shrink-0 ${selectedCategory === cat.id ? 'text-brand-cream' : 'text-brand-sage'}`} />
+                                                        <CategoryIcon slug={cat.slug} name={cat.name} className={`h-5 w-5 shrink-0 ${selectedCategory === cat.id ? 'text-brand-yellow' : 'text-brand-terracotta'}`} />
                                                         {cat.name}
                                                     </button>
                                                 ))}

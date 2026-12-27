@@ -430,3 +430,104 @@
   }
   .ledger-modal-head { @apply border-b-2 border-brand-earth/50 bg-brand-sand/60 px-5 py-4 sm:px-6; }
 }
+
+/* ============================================================
+   The herbarium — leaf shape language
+   Botanist specimen collection x packet label. Leaf radius
+   recipes: arch 999px top, leaf 0 100% 0 100%, teardrop
+   0 50% 50% 50%, leaf button 0 999px 0 999px.
+   ============================================================ */
+@layer components {
+  /* Specimen photo mask: temple arch with one leaf-swept corner */
+  .leaf-mask {
+    border-radius: 999px 999px 1.1rem 3.4rem;
+    overflow: clip;
+  }
+  .leaf-mask-ring {
+    box-shadow: inset 0 0 0 1px rgb(51 36 26 / 0.14),
+                inset 0 -30px 38px -26px rgb(51 36 26 / 0.4);
+  }
+
+  /* Herbarium sheet: the card itself, one corner swept like a leaf */
+  .specimen-card {
+    background: linear-gradient(180deg, #FDFAF1 0%, #F8F1DE 100%);
+    border: 1px solid rgb(126 155 122 / 0.4);
+    border-radius: 1.7rem 1.7rem 1.7rem 0.55rem;
+    box-shadow: 0 14px 36px -20px rgb(23 56 43 / 0.4);
+  }
+  .specimen-card:hover {
+    box-shadow: 0 30px 56px -24px rgb(23 56 43 / 0.48);
+  }
+
+  /* Category caption between hairlines, like a pressed-specimen label */
+  .specimen-caption {
+    @apply flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.22em] text-brand-terracotta;
+  }
+  .specimen-caption::before,
+  .specimen-caption::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, rgb(126 155 122 / 0.65));
+  }
+  .specimen-caption::after {
+    background: linear-gradient(90deg, rgb(126 155 122 / 0.65), transparent);
+  }
+
+  /* Price as a hand-stamped seal overlapping the photo edge */
+  .price-stamp {
+    @apply grid place-items-center rounded-full text-center;
+    background: radial-gradient(circle at 35% 30%, #FDFAF1 0%, #F3E8CC 78%);
+    border: 1.5px dashed rgb(180 74 33 / 0.85);
+    box-shadow: 0 10px 22px -10px rgb(51 36 26 / 0.55),
+                inset 0 0 0 3px #FDFAF1,
+                inset 0 0 0 4.5px rgb(180 74 33 / 0.35);
+    transform: rotate(-8deg);
+  }
+
+  /* Discount / featured as ink stamps, never generic badges */
+  .ink-stamp {
+    @apply inline-flex items-center gap-1 rounded-[4px] border-[1.5px] bg-brand-cream/85 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] backdrop-blur-sm;
+    transform: rotate(-4deg);
+  }
+
+  /* Leaf-shaped button: pointed opposite corners, flips on hover */
+  .btn-leaf {
+    border-radius: 0.35rem 999px 0.35rem 999px;
+    transition: border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.3s, transform 0.2s;
+  }
+  .btn-leaf:hover:not(:disabled) { border-radius: 999px 0.35rem 999px 0.35rem; }
+  .btn-leaf:focus-visible { box-shadow: 0 0 0 3px rgb(180 74 33 / 0.55); outline: none; }
+
+  /* Teardrop like button */
+  .btn-teardrop { border-radius: 50% 50% 50% 8px; }
+  .btn-teardrop:focus-visible { box-shadow: 0 0 0 3px rgb(180 74 33 / 0.55); outline: none; }
+
+  /* Six shelves: true leaf tiles, alternating sweep + vein */
+  .leaf-tile {
+    border-radius: 4.2rem 1.6rem 4.2rem 1.6rem;
+    overflow: clip;
+  }
+  .leaf-tile-alt { border-radius: 1.6rem 4.2rem 1.6rem 4.2rem; }
+  .leaf-vein {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 49.6%, rgb(201 162 39 / 0.28) 50%, transparent 50.4%);
+  }
+  .leaf-tile-alt .leaf-vein {
+    background: linear-gradient(65deg, transparent 49.6%, rgb(201 162 39 / 0.28) 50%, transparent 50.4%);
+  }
+  .leaf-tile:focus-visible, .leaf-tile-alt:focus-visible {
+    box-shadow: 0 0 0 3px rgb(180 74 33 / 0.6);
+    outline: none;
+  }
+
+  /* Chip with a leaf notch when chosen */
+  .chip-leaf { border-radius: 999px 999px 999px 10px; }
+  .chip-leaf.chip-active { border-radius: 999px 10px 999px 999px; }
+
+  /* Shelf row in the filter sidebar: leaf-swept trailing corner */
+  .shelf-row { border-radius: 1.15rem 1.15rem 1.15rem 0.4rem; }
+}

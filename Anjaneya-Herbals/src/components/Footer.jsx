@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { requestJson } from '../services/api';
-import { ArrowRight, Leaf, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import { CategoryIcon, LeafIcon } from './HerbIcons';
 
 const SHOP_LINKS = [
-  ['Health & Wellness', '/category/health-wellness'],
-  ['Hair Care', '/category/hair-care'],
-  ['Face Care', '/category/face-care'],
-  ['Body Care', '/category/body-care'],
-  ['Spices', '/category/spices'],
-  ['Dry Fruits', '/category/dry-fruits'],
-  ['All Products', '/products'],
+  ['Health & Wellness', '/category/health-wellness', 'health-wellness'],
+  ['Hair Care', '/category/hair-care', 'hair-care'],
+  ['Face Care', '/category/face-care', 'face-care'],
+  ['Body Care', '/category/body-care', 'body-care'],
+  ['Spices', '/category/spices', 'spices'],
+  ['Dry Fruits', '/category/dry-fruits', 'dry-fruits'],
+  ['All Products', '/products', null],
 ];
 
 const HELP_LINKS = [
@@ -70,7 +71,7 @@ const Footer = () => {
           <nav aria-label="Shop">
             <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Shop</h3>
             <ul className="space-y-1 text-sm">
-              {SHOP_LINKS.map(([label, href]) => (
+              {SHOP_LINKS.map(([label, href, slug]) => (
                 <li key={href}>{href.endsWith('.pdf') ? <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center text-brand-cream/80 transition-colors hover:text-brand-yellow">{label}</a> : <Link to={href} className="inline-flex min-h-9 items-center text-brand-cream/80 transition-colors hover:text-brand-yellow">{label}</Link>}</li>
               ))}
             </ul>
@@ -79,7 +80,7 @@ const Footer = () => {
             <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Help</h3>
             <ul className="space-y-1 text-sm">
               {HELP_LINKS.map(([label, href]) => (
-                <li key={href}><Link to={href} className="inline-flex min-h-9 items-center text-brand-cream/80 transition-colors hover:text-brand-yellow">{label}</Link></li>
+                <li key={href}><Link to={href} className="inline-flex min-h-9 items-center gap-2 text-brand-cream/80 transition-colors hover:text-brand-yellow"><CategoryIcon slug={slug} name={label} className="h-4 w-4 shrink-0 text-brand-yellow/80" />{label}</Link></li>
               ))}
             </ul>
           </nav>
@@ -101,7 +102,7 @@ const Footer = () => {
                 </a>
               </li>
               <li className="flex items-center gap-3 text-brand-cream/75">
-                <Leaf size={18} className="shrink-0 text-brand-sage" aria-hidden="true" />
+                <LeafIcon className="h-5 w-5 shrink-0 text-brand-sage" />
                 Mfg. Lic. No. A-1511/Ayur · Best before 24 months
               </li>
             </ul>

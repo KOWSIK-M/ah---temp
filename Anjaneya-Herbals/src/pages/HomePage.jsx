@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Leaf, ShieldCheck, Sparkles, Truck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { AlmondIcon, CategoryIcon, LeafIcon, MortarIcon, TurmericIcon } from '../components/HerbIcons';
 import ProductCard from '../components/ProductCard';
 const HerbScene3D = React.lazy(() => import('../components/HerbScene3D'));
 import StoreLocator from '../components/StoreLocator';
@@ -43,7 +44,7 @@ const fadeUp = {
 function SectionHead({ kicker, title, copy, dark = false }) {
   return (
     <motion.div {...fadeUp} className="mb-10 max-w-2xl">
-      <p className={`mb-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${dark ? 'text-brand-yellow' : 'text-brand-terracotta'}`}>{kicker}</p>
+      <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.32em] ${dark ? 'text-brand-yellow' : 'text-brand-terracotta'}`}><LeafIcon className="h-4 w-4 shrink-0" />{kicker}</p>
       <h2 className={`font-serif text-4xl leading-[1.02] sm:text-5xl ${dark ? 'text-brand-cream' : 'text-brand-moss'}`}>{title}</h2>
       {copy && <p className={`mt-4 text-sm leading-relaxed sm:text-base ${dark ? 'text-brand-cream/70' : 'text-brand-earth/70'}`}>{copy}</p>}
     </motion.div>
@@ -106,10 +107,10 @@ export default function HomePage() {
               Seventy-two single-herb powders — ashwagandha to yashti madhu — plus premium dry fruits, packed and priced honestly from ₹50. No blends hiding fillers. Just the herb, its weight, and its name in two languages.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link to="/products" className="group inline-flex items-center gap-2 rounded-full bg-brand-moss px-7 py-3.5 text-sm font-semibold text-brand-cream transition-colors hover:bg-brand-terracotta">
+              <Link to="/products" className="btn-leaf group inline-flex min-h-11 items-center gap-2 bg-brand-moss px-7 py-3.5 text-sm font-semibold text-brand-cream hover:bg-brand-terracotta">
                 Shop all {products.length || 76} products <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link to="/category/health-wellness" className="inline-flex items-center gap-2 rounded-full border border-brand-moss/30 px-7 py-3.5 text-sm font-semibold text-brand-moss transition-colors hover:border-brand-moss hover:bg-brand-moss hover:text-brand-cream">
+              <Link to="/category/health-wellness" className="btn-leaf inline-flex min-h-11 items-center gap-2 border border-brand-moss/30 px-7 py-3.5 text-sm font-semibold text-brand-moss hover:border-brand-moss hover:bg-brand-moss hover:text-brand-cream">
                 Health &amp; Wellness
               </Link>
             </div>
@@ -147,7 +148,7 @@ export default function HomePage() {
           {[0, 1].map((n) => (
             <span key={n} className="flex items-center gap-8">
               {['Ashwagandha', 'Bhrungaraj', 'Triphala', 'Multani Matti', 'Shikakai', 'Guduchi', 'Curry Leaf', 'Tulasi', 'Henna', 'Yashti Madhu'].map((w) => (
-                <span key={w} className="flex items-center gap-8">{w}<Leaf size={14} className="text-brand-yellow" /></span>
+                <span key={w} className="flex items-center gap-8">{w}<LeafIcon className="h-4 w-4 shrink-0 text-brand-yellow" /></span>
               ))}
             </span>
           ))}
@@ -159,21 +160,34 @@ export default function HomePage() {
         <SpiceScatter opacity="opacity-[0.10]" />
         <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
         <SectionHead kicker="Shop by ritual" title={<>Six shelves,<br /><em className="font-light italic text-brand-terracotta">one apothecary.</em></>} copy="Every powder now lives where you would actually use it — hair, face, body, kitchen, or the morning tonic shelf." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="relative">
+          {/* Vine threading the six leaves together (desktop only) */}
+          <svg className="pointer-events-none absolute -inset-x-6 top-1/2 hidden h-[70%] w-[calc(100%+3rem)] -translate-y-1/2 text-brand-sage/35 lg:block" viewBox="0 0 1200 420" fill="none" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M10 330 C 220 120, 420 400, 620 210 S 1020 60, 1190 240" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 9" strokeLinecap="round" />
+          </svg>
+          <div className="relative grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {CATEGORIES.map((cat, i) => {
             const count = byCategory[cat.name]?.length;
+            const alt = i % 2 === 1;
             return (
-              <motion.div key={cat.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 3) * 0.1 }}>
-                <Link to={`/category/${cat.slug}`} className="group relative block overflow-hidden rounded-[1.75rem] shadow-sm transition-shadow hover:shadow-[0_30px_60px_-25px_rgba(30,58,47,0.5)]">
+              <motion.div key={cat.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 3) * 0.1 }}
+                className={alt ? 'lg:translate-y-6' : ''}>
+                <Link to={`/category/${cat.slug}`}
+                  className={`group relative block shadow-[0_22px_44px_-24px_rgba(23,56,43,0.55)] transition-all duration-500 hover:shadow-[0_34px_64px_-26px_rgba(23,56,43,0.6)] motion-safe:lg:hover:rotate-0 ${alt ? 'leaf-tile-alt motion-safe:lg:rotate-[1.2deg]' : 'leaf-tile motion-safe:lg:-rotate-[1.2deg]'}`}>
                   <img src={cat.img} alt={cat.name} loading="lazy" className="aspect-[16/11] w-full object-cover saturate-[0.92] sepia-[0.14] transition-all duration-700 ease-out group-hover:scale-[1.06] group-hover:saturate-100 group-hover:sepia-0" />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-moss/92 via-brand-moss/30 to-brand-yellow/10 mix-blend-multiply" /><div className="absolute inset-0 bg-gradient-to-t from-brand-black/55 via-transparent to-transparent" />
+                  <span className="leaf-vein" aria-hidden="true" />
+                  {/* Shelf mark in a leaf seal */}
+                  <span className="absolute left-5 top-5 grid h-12 w-12 place-items-center bg-brand-cream/90 text-brand-moss shadow-md backdrop-blur" style={{ borderRadius: '0 50% 50% 50%' }} aria-hidden="true">
+                    <CategoryIcon slug={cat.slug} className="h-6 w-6" />
+                  </span>
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-yellow">{count ? `${count} products` : 'Explore'}</p>
                       <h3 className="mt-1 font-serif text-3xl text-brand-cream">{cat.name}</h3>
-                      <p className="mt-1 max-w-xs text-xs leading-relaxed text-brand-cream/75">{cat.line}</p>
+                      <p className="mt-1 max-w-xs text-xs leading-relaxed text-brand-cream/80">{cat.line}</p>
                     </div>
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-cream/15 text-brand-cream backdrop-blur transition-all group-hover:bg-brand-yellow group-hover:text-brand-black">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center bg-brand-cream/15 text-brand-cream backdrop-blur transition-all group-hover:bg-brand-yellow group-hover:text-brand-black" style={{ borderRadius: '50% 50% 50% 8px' }}>
                       <ArrowUpRight size={18} />
                     </span>
                   </div>
@@ -182,6 +196,7 @@ export default function HomePage() {
             );
           })}
           </div>
+        </div>
         </div>
       </section>
 
@@ -268,7 +283,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand-sage/20 blur-3xl" />
         <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
           <motion.div {...fadeUp}>
-            <Sparkles className="mx-auto mb-6 text-brand-yellow" size={26} />
+            <TurmericIcon className="mx-auto mb-6 h-8 w-8 text-brand-yellow" />
             <p className="font-serif text-[clamp(1.9rem,5vw,3.4rem)] font-light leading-[1.18]">
               “A powder should be <em className="italic text-brand-yellow">one herb</em>, honestly weighed, honestly priced — the way Ayurveda was practised in our homes long before it was a label.”
             </p>
@@ -276,12 +291,12 @@ export default function HomePage() {
           </motion.div>
           <div className="mx-auto mt-16 grid max-w-3xl gap-8 text-left sm:grid-cols-3">
             {[
-              [Leaf, 'Single-herb purity', 'What the packet says is what is inside. Net weight and MRP printed on every label.'],
-              [ShieldCheck, 'Licensed & labelled', 'Manufactured under Mfg. Lic. No. A-1511/Ayur, best before 24 months.'],
-              [Truck, 'Priced for daily use', 'Most powders ₹50–₹160, so the ritual survives the month, not just the week.'],
+              [LeafIcon, 'Single-herb purity', 'What the packet says is what is inside. Net weight and MRP printed on every label.'],
+              [MortarIcon, 'Licensed & labelled', 'Manufactured under Mfg. Lic. No. A-1511/Ayur, best before 24 months.'],
+              [AlmondIcon, 'Priced for daily use', 'Most powders ₹50–₹160, so the ritual survives the month, not just the week.'],
             ].map(([Icon, h, t]) => (
               <motion.div key={h} {...fadeUp} className="rounded-3xl border border-brand-cream/15 bg-brand-cream/5 p-6">
-                <Icon size={22} className="text-brand-yellow" />
+                <Icon className="h-7 w-7 text-brand-yellow" />
                 <h3 className="mt-4 font-serif text-xl">{h}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-brand-cream/70">{t}</p>
               </motion.div>
