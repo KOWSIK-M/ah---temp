@@ -93,7 +93,7 @@ public class RagChatService {
     }
 
     private java.math.BigDecimal priceCap(String q) {
-        var m = java.util.regex.Pattern.compile("(?:under|below|less than|within|upto|up to|max)\s*(?:rs\.?|₹|inr)?\s*(\d{2,5})").matcher(q);
+        var m = java.util.regex.Pattern.compile("(?:under|below|less than|within|upto|up to|max)\s*(?:rs\\.?|₹|inr)?\s*(\d{2,5})").matcher(q);
         return m.find() ? new java.math.BigDecimal(m.group(1)) : null;
     }
 
