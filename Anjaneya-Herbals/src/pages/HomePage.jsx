@@ -164,7 +164,7 @@ export default function HomePage() {
               <motion.div key={cat.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 3) * 0.07 }}>
                 <Link to={`/category/${cat.slug}`}
                   className="group relative block overflow-hidden rounded-[1.4rem] shadow-[0_18px_36px_-20px_rgb(23_56_43/0.55)] ring-1 ring-brand-moss/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_48px_-22px_rgb(23_56_43/0.65)]">
-                  <img src={cat.img} alt={cat.name} loading="lazy" className="aspect-[4/5] w-full object-cover saturate-[0.94] sepia-[0.10] transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:aspect-[4/3]" />
+                  <img src={cat.img} alt={cat.name} loading="lazy" className="aspect-[4/5] w-full object-cover saturate-[0.94] sepia-[0.10] transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:aspect-[16/10]" />
                   <span className="absolute inset-0 bg-gradient-to-t from-brand-moss/95 via-brand-moss/25 to-transparent" aria-hidden="true" />
                   <span className="absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-brand-cream/92 text-brand-moss shadow-md backdrop-blur sm:left-4 sm:top-4" aria-hidden="true">
                     <CategoryIcon slug={cat.slug} className="h-5 w-5" />
