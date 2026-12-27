@@ -17,10 +17,12 @@ const WELCOME_MESSAGE = {
 };
 
 const SUGGESTED_QUESTIONS = [
+  'Show me hair products',
+  'Face care under ₹100',
+  'Spices for daily cooking',
+  'Dry fruits for snacking',
+  'Wholesale / bulk enquiry',
   'What is Ayurveda?',
-  'Show me almonds',
-  'What should I check on dried fruit labels?',
-  'Are natural herbal products always safe?',
 ];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -292,7 +294,7 @@ export default function ChatWidget() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask about herbs, products, wellness..."
+                  placeholder="Try: hair products under 100..."
                   rows={1}
                   className="flex-1 bg-transparent text-sm text-gray-700 placeholder-gray-400 resize-none outline-none max-h-24"
                   style={{ minHeight: '24px' }}
