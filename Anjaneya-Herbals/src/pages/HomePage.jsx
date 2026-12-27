@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { AlmondIcon, LeafIcon, MortarIcon, TurmericIcon } from '../components/HerbIcons';
+import { AlmondIcon, CategoryIcon, LeafIcon, MortarIcon, TurmericIcon } from '../components/HerbIcons';
 import ProductCard from '../components/ProductCard';
 const HerbScene3D = React.lazy(() => import('../components/HerbScene3D'));
 import StoreLocator from '../components/StoreLocator';
@@ -157,23 +157,26 @@ export default function HomePage() {
         <SpiceScatter opacity="opacity-[0.06]" />
         <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <SectionHead kicker="Shop by ritual" title={<>Six shelves,<br /><em className="font-light italic text-brand-terracotta">one apothecary.</em></>} copy="Every powder now lives where you would actually use it — hair, face, body, kitchen, or the morning tonic shelf." />
-        <div className="grid border-b border-brand-moss/15 lg:grid-cols-2 lg:gap-x-14">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {CATEGORIES.map((cat, i) => {
             const count = byCategory[cat.name]?.length;
             return (
-              <motion.div key={cat.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 2) * 0.06 }}>
+              <motion.div key={cat.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 3) * 0.07 }}>
                 <Link to={`/category/${cat.slug}`}
-                  className="group flex items-center gap-4 border-t border-brand-moss/15 py-4 transition-colors hover:bg-white/40 sm:gap-5 sm:py-5">
-                  <span className="w-7 shrink-0 font-serif text-sm italic text-brand-terracotta">{String(i + 1).padStart(2, '0')}</span>
-                  <img src={cat.img} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-xl object-cover saturate-[0.92] sepia-[0.12] sm:h-16 sm:w-16" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-serif text-xl leading-tight text-brand-moss transition-colors group-hover:text-brand-terracotta sm:text-2xl">{cat.name}</span>
-                    <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-brand-earth/65 sm:text-sm">{cat.line}</span>
+                  className="group relative block overflow-hidden rounded-[1.4rem] shadow-[0_18px_36px_-20px_rgb(23_56_43/0.55)] ring-1 ring-brand-moss/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_48px_-22px_rgb(23_56_43/0.65)]">
+                  <img src={cat.img} alt={cat.name} loading="lazy" className="aspect-[4/5] w-full object-cover saturate-[0.94] sepia-[0.10] transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:aspect-[4/3]" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-brand-moss/95 via-brand-moss/25 to-transparent" aria-hidden="true" />
+                  <span className="absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-brand-cream/92 text-brand-moss shadow-md backdrop-blur sm:left-4 sm:top-4" aria-hidden="true">
+                    <CategoryIcon slug={cat.slug} className="h-5 w-5" />
                   </span>
-                  <span className="flex shrink-0 flex-col items-end gap-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-earth/55">{count ? `${count} products` : 'Explore'}</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full border border-brand-moss/25 text-brand-moss transition-all group-hover:border-brand-moss group-hover:bg-brand-moss group-hover:text-brand-cream">
-                      <ArrowUpRight size={16} aria-hidden="true" />
+                  <span className="absolute right-3 top-3 rounded-full bg-brand-black/35 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-brand-cream backdrop-blur sm:right-4 sm:top-4">{count ? `${count} products` : 'Explore'}</span>
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+                    <span className="min-w-0">
+                      <span className="block font-serif text-[1.35rem] leading-[1.05] text-brand-cream sm:text-3xl">{cat.name}</span>
+                      <span className="mt-1.5 hidden text-[13px] leading-snug text-brand-cream/80 sm:block">{cat.line}</span>
+                    </span>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-cream text-brand-moss transition-all duration-300 group-hover:bg-brand-yellow" aria-hidden="true">
+                      <ArrowUpRight size={17} />
                     </span>
                   </span>
                 </Link>
