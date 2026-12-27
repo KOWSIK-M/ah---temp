@@ -30,11 +30,18 @@ public class RazorpayGateway implements PaymentGateway {
         return new JSONObject(client.get().uri(path).retrieve().body(String.class));
     }
     public String createOrder(Long id, BigDecimal amount) {
-        if (keyId.isBlank() || secret.isBlank()) throw new BadRequestException("Online payments are not configured. Please choose COD.");
-        String response = client.post().uri("/orders").contentType(org.springframework.http.MediaType.APPLICATION_JSON)
-                .body(java.util.Map.of("amount", amount.movePointRight(2).longValueExact(), "currency", "INR", "receipt", "ah_" + id))
-                .retrieve().body(String.class);
-        return new JSONObject(response).getString("id");
+        if (keyId.isBlank() || secret.isBlank() || keyId.contains("YOUR_KEY"))
+            throw new BadRequestException("Online payments are not set up yet. Please choose Cash on Delivery.");
+        try {
+            String response = client.post().uri("/orders").contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .body(java.util.Map.of("amount", amount.movePointRight(2).longValueExact(), "currency", "INR", "receipt", "ah_" + id))
+                    .retrieve().body(String.class);
+            return new JSONObject(response).getString("id");
+        } catch (org.springframework.web.client.HttpClientErrorException.Unauthorized e) {
+            throw new BadRequestException("Online payments are not set up yet. Please choose Cash on Delivery.");
+        } catch (org.springframework.web.client.RestClientException e) {
+            throw new BadRequestException("Payment gateway is unreachable right now. Please try Cash on Delivery or retry in a few minutes.");
+        }
     }
     public boolean verifySignature(String payload, String signature, boolean webhook) {
         String signingSecret = webhook ? webhookSecret : secret;

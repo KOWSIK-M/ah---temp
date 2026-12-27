@@ -154,8 +154,8 @@ ai:
 # Test keys start with rzp_test_, live keys with rzp_live_
 razorpay:
   key:
-    id: ${RAZORPAY_KEY_ID:rzp_test_YOUR_KEY_HERE}
-    secret: ${RAZORPAY_KEY_SECRET:YOUR_SECRET_HERE}
+    id: ${RAZORPAY_KEY_ID:}
+    secret: ${RAZORPAY_KEY_SECRET:}
   webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
 
 # Spring AI Configuration
