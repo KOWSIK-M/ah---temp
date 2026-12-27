@@ -1,18 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import AdminLayout from '../../components/admin/AdminLayout';
+import { LedgerHead, StatusPill } from '../../components/admin/AdminUI';
+import { SpiceScatter } from '../../components/Apothecary';
 import { adminApi } from '../../services/api';
 import {
   Package,
   ShoppingCart,
   Users,
-  TrendingUp,
-  TrendingDown,
   PlusCircle,
   AlertCircle,
   Clock,
   RefreshCw,
-  BarChart3,
   DollarSign,
   ShoppingBag,
   ChevronRight,
@@ -71,55 +70,43 @@ const AdminDashboardPage = () => {
             label: 'Total Products', 
             value: stats.totalProducts, 
             icon: <Package size={24} />, 
-            color: 'from-blue-500 to-cyan-400',
-            change: '+12%',
+            tone: 'bg-brand-moss text-brand-yellow',
             link: '/admin/products',
-            trend: 'up'
         },
         { 
             label: 'Total Orders', 
             value: stats.totalOrders, 
             icon: <ShoppingCart size={24} />, 
-            color: 'from-green-500 to-emerald-400',
-            change: '+24%',
+            tone: 'bg-brand-terracotta text-brand-cream',
             link: '/admin/orders',
-            trend: 'up'
         },
         { 
             label: 'Total Revenue', 
             value: `₹${stats.totalRevenue.toLocaleString()}`, 
             icon: <DollarSign size={24} />, 
-            color: 'from-purple-500 to-pink-400',
-            change: '+18%',
+            tone: 'bg-brand-yellow text-brand-black',
             link: '/admin/orders',
-            trend: 'up'
         },
         { 
             label: 'Total Customers', 
             value: stats.totalCustomers, 
             icon: <Users size={24} />, 
-            color: 'from-orange-500 to-amber-400',
-            change: '+8%',
+            tone: 'bg-brand-olive text-brand-cream',
             link: '/admin/customers',
-            trend: 'up'
         },
         { 
             label: 'Pending Orders', 
             value: stats.pendingOrders, 
             icon: <Clock size={24} />, 
-            color: 'from-yellow-500 to-orange-400',
-            change: '',
+            tone: 'bg-brand-clay text-brand-black',
             link: '/admin/orders?status=pending',
-            trend: 'neutral'
         },
         { 
             label: 'Low Stock', 
             value: stats.lowStockProducts, 
             icon: <AlertCircle size={24} />, 
-            color: 'from-red-500 to-rose-400',
-            change: '-3',
+            tone: 'bg-red-700 text-white',
             link: '/admin/products?filter=low-stock',
-            trend: 'down'
         }
     ];
 
@@ -128,46 +115,46 @@ const AdminDashboardPage = () => {
             label: 'Add New Product',
             description: 'Upload product with images & details',
             icon: <PlusCircle size={20} />,
-            gradient: 'from-blue-500 to-cyan-400',
+            tone: 'bg-brand-moss text-brand-yellow',
             link: '/admin/products/new',
-            bg: 'bg-blue-50',
-            border: 'border-blue-200',
+            bg: 'bg-brand-sand/60',
+            border: 'border-brand-clay/50',
         },
         {
             label: 'Manage Orders',
             description: 'View and update order status',
             icon: <ShoppingCart size={20} />,
-            gradient: 'from-green-500 to-emerald-400',
+            tone: 'bg-brand-terracotta text-brand-cream',
             link: '/admin/orders',
-            bg: 'bg-green-50',
-            border: 'border-green-200',
+            bg: 'bg-brand-sage/15',
+            border: 'border-brand-sage/40',
         },
         {
             label: 'View Customers',
             description: 'Browse and manage customers',
             icon: <Users size={20} />,
-            gradient: 'from-purple-500 to-pink-400',
+            tone: 'bg-brand-olive text-brand-cream',
             link: '/admin/customers',
-            bg: 'bg-purple-50',
-            border: 'border-purple-200',
+            bg: 'bg-brand-sand/60',
+            border: 'border-brand-clay/50',
         },
         {
             label: 'Low Stock Items',
             description: 'Restock products running low',
             icon: <AlertCircle size={20} />,
-            gradient: 'from-orange-500 to-amber-400',
+            tone: 'bg-brand-clay text-brand-black',
             link: '/admin/products?filter=low-stock',
-            bg: 'bg-orange-50',
-            border: 'border-orange-200',
+            bg: 'bg-brand-yellow/10',
+            border: 'border-brand-yellow/50',
         },
         {
             label: 'Create Coupon',
             description: 'Add a new discount coupon code',
             icon: <Tag size={20} />,
-            gradient: 'from-teal-500 to-emerald-400',
+            tone: 'bg-brand-yellow text-brand-black',
             link: '/admin/coupons',
-            bg: 'bg-teal-50',
-            border: 'border-teal-200',
+            bg: 'bg-brand-sage/15',
+            border: 'border-brand-sage/40',
         },
     ];
 
@@ -175,33 +162,24 @@ const AdminDashboardPage = () => {
 
     return (
         <AdminLayout>
-            <div className="mb-6 lg:mb-8">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                    <div>
-                        <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">Dashboard Overview</h1>
-                        <p className="text-gray-600 mt-1 text-sm lg:text-base">Welcome back! Here's what's happening with your store today.</p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <div className="text-sm text-gray-500 hidden lg:block">
-                            Last updated: {new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
-                        </div>
-                        <button
-                            onClick={fetchDashboardData}
-                            disabled={refreshing}
-                            className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors text-sm font-medium disabled:opacity-50"
-                        >
-                            <RefreshCw size={16} className={`${refreshing ? 'animate-spin' : ''}`} />
-                            Refresh
-                        </button>
-                    </div>
-                </div>
+            <div className="relative">
+                <SpiceScatter opacity="opacity-[0.10]" />
+            <LedgerHead
+                title="Today in the ledger"
+                sub="Welcome back, keeper. Orders, stock and the family's raw herbs — at a glance."
+            >
+                <span className="label-caption hidden lg:block">Last updated {new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
+                <button onClick={fetchDashboardData} disabled={refreshing} className="btn-outline px-5">
+                    <RefreshCw size={16} className={`${refreshing ? 'animate-spin' : ''}`} /> Refresh
+                </button>
+            </LedgerHead>
             </div>
 
             {/* Stats Grid */}
             {loading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 lg:gap-6">
                     {[1, 2, 3, 4, 5, 6].map(i => (
-                        <div key={i} className="h-32 bg-gray-200 rounded-2xl animate-pulse" />
+                        <div key={i} className="h-32 bg-brand-sand rounded-2xl animate-pulse" />
                     ))}
                 </div>
             ) : (
@@ -210,29 +188,19 @@ const AdminDashboardPage = () => {
                         <Link
                             key={index}
                             to={stat.link}
-                            className="group bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-200 p-4 lg:p-6 transition-all duration-300 hover:-translate-y-1"
+                            className="group ledger-card ledger-lines relative overflow-hidden p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_44px_-24px_rgb(51_36_26/0.55)] lg:p-5"
                         >
                             <div className="flex items-start justify-between mb-4">
-                                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center text-white shadow-lg`}>
+                                <div className={`grid h-11 w-11 place-items-center rounded-full ${stat.tone}`}>
                                     {stat.icon}
                                 </div>
-                                <div className="flex items-center gap-1">
-                                    {stat.trend === 'up' && <TrendingUp size={16} className="text-green-500" />}
-                                    {stat.trend === 'down' && <TrendingDown size={16} className="text-red-500" />}
-                                    <span className={`text-xs font-medium ${
-                                        stat.trend === 'up' ? 'text-green-600' : 
-                                        stat.trend === 'down' ? 'text-red-600' : 'text-gray-600'
-                                    }`}>
-                                        {stat.change}
-                                    </span>
                                 </div>
-                            </div>
                             <div>
-                                <p className="text-sm text-gray-500 mb-1">{stat.label}</p>
-                                <p className="text-2xl lg:text-3xl font-bold text-gray-900">{stat.value}</p>
+                                <p className="label-caption mb-1.5">{stat.label}</p>
+                                <p className="ledger-num text-3xl lg:text-4xl">{stat.value}</p>
                             </div>
-                            <div className="mt-4 pt-4 border-t border-gray-100">
-                                <div className="flex items-center text-xs text-gray-500 group-hover:text-green-600 transition-colors">
+                            <div className="mt-4 border-t border-dashed border-brand-sage/40 pt-3">
+                                <div className="flex items-center text-[13px] font-bold text-brand-earth/60 transition-colors group-hover:text-brand-terracotta">
                                     <span>View details</span>
                                     <ChevronRight size={12} className="ml-1" />
                                 </div>
@@ -247,12 +215,12 @@ const AdminDashboardPage = () => {
                 {/* Left Column - Quick Actions & Recent Orders */}
                 <div className="lg:col-span-2 space-y-6">
                     {/* Quick Actions */}
-                    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
+                    <div className="ledger-card p-4 sm:p-6">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-xl font-semibold text-gray-900">Quick Actions</h2>
+                            <h2 className="font-serif text-2xl font-semibold text-brand-moss">Quick actions</h2>
                             <Link
                                 to="/admin/coupons"
-                                className="text-sm text-green-600 hover:text-green-700 font-medium"
+                                className="inline-flex min-h-11 items-center text-sm font-bold text-brand-terracotta hover:text-brand-moss"
                             >
                                 Coupons →
                             </Link>
@@ -262,92 +230,78 @@ const AdminDashboardPage = () => {
                                 <Link
                                     key={index}
                                     to={action.link}
-                                    className={`group flex items-center gap-4 p-4 rounded-xl border transition-all duration-300 hover:shadow-md ${action.bg} ${action.border}`}
+                                    className={`group flex min-h-[76px] items-center gap-4 rounded-2xl border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-20px_rgb(51_36_26/0.5)] ${action.bg} ${action.border}`}
                                 >
-                                    <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${action.gradient} flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform`}>
+                                    <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform group-hover:scale-105 ${action.tone}`}>
                                         {action.icon}
                                     </div>
                                     <div className="flex-1">
-                                        <h3 className="font-medium text-gray-900">{action.label}</h3>
-                                        <p className="text-sm text-gray-500 mt-1">{action.description}</p>
+                                        <h3 className="font-serif text-lg font-semibold text-brand-moss">{action.label}</h3>
+                                        <p className="text-sm text-brand-earth/65 mt-1">{action.description}</p>
                                     </div>
-                                    <ChevronRight size={16} className="text-gray-400 group-hover:text-green-600 group-hover:translate-x-1 transition-all" />
+                                    <ChevronRight size={16} className="text-brand-earth/45 group-hover:text-brand-moss group-hover:translate-x-1 transition-all" />
                                 </Link>
                             ))}
                         </div>
                     </div>
 
                     {/* Recent Orders */}
-                    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
+                    <div className="ledger-card p-4 sm:p-6">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-xl font-semibold text-gray-900">Recent Orders</h2>
+                            <h2 className="font-serif text-2xl font-semibold text-brand-moss">Recent orders</h2>
                             <Link 
                                 to="/admin/orders"
-                                className="text-sm text-green-600 hover:text-green-700 font-medium"
+                                className="inline-flex min-h-11 items-center text-sm font-bold text-brand-terracotta hover:text-brand-moss"
                             >
                                 View all →
                             </Link>
                         </div>
                         
                         {recentOrders.length === 0 ? (
-                            <div className="text-center py-8">
-                                <ShoppingBag size={48} className="mx-auto text-gray-300 mb-4" />
-                                <p className="text-gray-500">No recent orders</p>
+                            <div className="py-10 text-center">
+                                <ShoppingBag size={40} className="mx-auto mb-3 text-brand-sage" />
+                                <p className="hand-note text-lg">No orders written in yet — the page is fresh.</p>
                             </div>
                         ) : (
                             <div className="overflow-hidden">
                                 <div className="overflow-x-auto -mx-4 lg:mx-0">
-                                    <table className="w-full min-w-full">
+                                    <table className="admin-table min-w-[640px]">
                                         <thead>
-                                            <tr className="border-b border-gray-200">
-                                                <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Order ID</th>
-                                                <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Customer</th>
-                                                <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
-                                                <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Amount</th>
-                                                <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Customer</th>
+                                                <th>Date</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-gray-100">
+                                        <tbody>
                                             {recentOrders.map((order) => (
-                                                <tr key={order.id} className="hover:bg-gray-50 transition-colors">
-                                                    <td className="py-3 px-4">
-                                                        <span className="font-medium text-green-600">
+                                                <tr key={order.id} className="hover:bg-brand-sand/50 transition-colors">
+                                                    <td>
+                                                        <span className="font-serif font-semibold text-brand-terracotta">
                                                             #{String(order.id).padStart(6, '0')}
                                                         </span>
                                                     </td>
-                                                    <td className="py-3 px-4">
+                                                    <td>
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-8 h-8 bg-gradient-to-br from-gray-200 to-gray-300 rounded-full flex items-center justify-center text-sm font-medium text-gray-700">
+                                                            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-sand font-serif font-semibold text-brand-moss">
                                                                 {(order.customerName || order.userName || '?').charAt(0).toUpperCase()}
                                                             </div>
                                                             <div>
-                                                                <p className="font-medium text-gray-900">{order.customerName || order.userName || 'Customer'}</p>
-                                                                <p className="text-xs text-gray-500">{order.customerEmail || order.userEmail}</p>
+                                                                <p className="font-medium text-brand-moss">{order.customerName || order.userName || 'Customer'}</p>
+                                                                <p className="text-xs text-brand-earth/65">{order.customerEmail || order.userEmail}</p>
                                                             </div>
                                                         </div>
                                                     </td>
-                                                    <td className="py-3 px-4 text-sm text-gray-600">
+                                                    <td className="whitespace-nowrap text-brand-earth/65">
                                                         {formatDate(order.createdAt)}
                                                     </td>
-                                                    <td className="py-3 px-4">
-                                                        <span className="font-semibold text-gray-900">₹{Number(order.totalAmount || 0).toLocaleString()}</span>
+                                                    <td>
+                                                        <span className="ledger-num text-lg">₹{Number(order.totalAmount || 0).toLocaleString()}</span>
                                                     </td>
-                                                    <td className="py-3 px-4">
-                                                        {(() => {
-                                                            const s = (order.status || '').toUpperCase();
-                                                            const cfg = s === 'DELIVERED' ? 'bg-green-100 text-green-800'
-                                                                      : s === 'PENDING'   ? 'bg-yellow-100 text-yellow-800'
-                                                                      : s === 'SHIPPED'   ? 'bg-blue-100 text-blue-800'
-                                                                      : s === 'CANCELLED' ? 'bg-red-100 text-red-800'
-                                                                      : s === 'CONFIRMED' ? 'bg-cyan-100 text-cyan-800'
-                                                                      : s === 'PROCESSING'? 'bg-purple-100 text-purple-800'
-                                                                      : 'bg-gray-100 text-gray-800';
-                                                            return (
-                                                                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${cfg}`}>
-                                                                    {s.charAt(0) + s.slice(1).toLowerCase()}
-                                                                </span>
-                                                            );
-                                                        })()}
+                                                    <td>
+                                                        <StatusPill status={order.status} />
                                                     </td>
                                                 </tr>
                                             ))}
@@ -362,12 +316,12 @@ const AdminDashboardPage = () => {
                 {/* Right Column - Activity & Low Stock */}
                 <div className="space-y-6">
                     {/* Activity Timeline */}
-                    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
-                        <h2 className="text-xl font-semibold text-gray-900 mb-6">Recent Activity</h2>
+                    <div className="ledger-card p-4 sm:p-6">
+                        <h2 className="mb-5 font-serif text-2xl font-semibold text-brand-moss">Recent activity</h2>
                         <div className="space-y-4">
                             {recentOrders.length === 0 ? (
                                 <div className="text-center py-8">
-                                    <p className="text-gray-500">No recent activity</p>
+                                    <p className="text-brand-earth/65">No recent activity</p>
                                 </div>
                             ) : (
                                 recentOrders.slice(0, 5).map((order, index) => {
@@ -379,20 +333,15 @@ const AdminDashboardPage = () => {
                                     };
 
                                     return (
-                                        <div key={order.id || index} className="flex gap-3 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
-                                            <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                                                style={{
-                                                    backgroundColor: '#DEF7EC',
-                                                    color: '#0E9F6E'
-                                                }}
-                                            >
+                                        <div key={order.id || index} className="flex gap-3 border-b border-dashed border-brand-sage/35 pb-4 last:border-0 last:pb-0">
+                                            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-brand-sage/40 bg-brand-sage/15 text-brand-moss">
                                                 <ShoppingCart size={16} />
                                             </div>
                                             <div className="flex-1">
-                                                <p className="text-sm font-medium text-gray-900">{activity.action}</p>
+                                                <p className="text-sm font-medium text-brand-moss">{activity.action}</p>
                                                 <div className="flex items-center justify-between mt-1">
-                                                    <span className="text-xs text-gray-500">{activity.user}</span>
-                                                    <span className="text-xs text-gray-400">{activity.time}</span>
+                                                    <span className="text-xs text-brand-earth/65">{activity.user}</span>
+                                                    <span className="text-xs text-brand-earth/45">{activity.time}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -403,27 +352,27 @@ const AdminDashboardPage = () => {
                     </div>
 
                     {/* Low Stock Alert */}
-                    <div className="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl border border-red-200 p-4 lg:p-6">
+                    <div className="ledger-card relative overflow-hidden border-red-700/30 bg-[#FBEEE3] p-4 sm:p-6">
                         <div className="flex items-center gap-3 mb-4">
-                            <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-orange-500 rounded-lg flex items-center justify-center text-white">
+                            <div className="grid h-11 w-11 place-items-center rounded-full bg-red-700 text-white">
                                 <AlertCircle size={20} />
                             </div>
                             <div>
-                                <h3 className="font-semibold text-gray-900">Low Stock Alert</h3>
-                                <p className="text-sm text-gray-600">{stats.lowStockProducts} products need attention</p>
+                                <h3 className="font-serif text-xl font-semibold text-brand-moss">Low stock alert</h3>
+                                <p className="text-sm text-brand-earth/65">{stats.lowStockProducts} products need attention</p>
                             </div>
                         </div>
                         
                         <div className="space-y-3">
                             {(stats.lowStockList || []).map((product, index) => (
-                                <div key={product.id || index} className="flex items-center justify-between p-3 bg-white/50 rounded-lg border border-red-100">
+                                <div key={product.id || index} className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-red-700/20 bg-white/70 p-3">
                                     <div>
-                                        <p className="font-medium text-gray-900 text-sm">{product.name}</p>
-                                        <p className="text-xs text-red-600">Only {product.stock} left</p>
+                                        <p className="font-medium text-brand-moss text-sm">{product.name}</p>
+                                        <p className="text-xs text-red-800">Only {product.stock} left</p>
                                     </div>
                                     <Link 
                                         to={`/admin/products/${product.id}/edit`}
-                                        className="text-xs font-medium text-red-600 hover:text-red-700"
+                                        className="inline-flex min-h-11 items-center text-sm font-bold text-red-800 hover:text-brand-moss"
                                     >
                                         Restock
                                     </Link>
@@ -433,53 +382,39 @@ const AdminDashboardPage = () => {
                         
                         <Link 
                             to="/admin/products?filter=low-stock"
-                            className="mt-4 block text-center text-sm font-medium text-red-600 hover:text-red-700 bg-white/80 py-2 rounded-lg border border-red-200 transition-colors"
+                            className="mt-4 flex min-h-11 items-center justify-center rounded-full border border-red-700/35 bg-white/80 text-sm font-bold text-red-800 transition-colors hover:bg-red-700 hover:text-white"
                         >
                             View All Low Stock Items →
                         </Link>
                     </div>
 
-                    {/* Performance Summary */}
-                    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
-                        <h3 className="font-semibold text-gray-900 mb-4">Performance Summary</h3>
-                        <div className="space-y-4">
-                            <div>
-                                <div className="flex justify-between mb-1">
-                                    <span className="text-sm text-gray-600">Order Completion</span>
-                                    <span className="text-sm font-medium text-gray-900">94%</span>
+                    {/* Ledger notes — real counts only */}
+                    <div className="ledger-card ledger-lines p-4 sm:p-6">
+                        <h3 className="font-serif text-xl font-semibold text-brand-moss">Ledger notes</h3>
+                        <dl className="mt-4 space-y-1 text-[15px]">
+                            {[
+                                ['Orders to pack', stats.pendingOrders],
+                                ['Packets running low', stats.lowStockProducts],
+                                ['Products on the shelf', stats.totalProducts],
+                                ['Families served', stats.totalCustomers],
+                            ].map(([label, value]) => (
+                                <div key={label} className="flex min-h-11 items-center justify-between gap-3 border-b border-dashed border-brand-sage/35 last:border-0">
+                                    <dt className="text-brand-earth/70">{label}</dt>
+                                    <dd className="ledger-num text-xl">{value}</dd>
                                 </div>
-                                <div className="w-full bg-gray-200 rounded-full h-2">
-                                    <div className="bg-green-500 h-2 rounded-full" style={{ width: '94%' }}></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div className="flex justify-between mb-1">
-                                    <span className="text-sm text-gray-600">Customer Satisfaction</span>
-                                    <span className="text-sm font-medium text-gray-900">4.8/5</span>
-                                </div>
-                                <div className="w-full bg-gray-200 rounded-full h-2">
-                                    <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '96%' }}></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div className="flex justify-between mb-1">
-                                    <span className="text-sm text-gray-600">Revenue Growth</span>
-                                    <span className="text-sm font-medium text-green-600">+24%</span>
-                                </div>
-                                <div className="w-full bg-gray-200 rounded-full h-2">
-                                    <div className="bg-blue-500 h-2 rounded-full" style={{ width: '24%' }}></div>
-                                </div>
-                            </div>
-                        </div>
+                            ))}
+                        </dl>
+                        <p className="hand-note mt-4 text-[15px]">Ground at our factory, packed by hand — keep the shelf honest.</p>
+                        <span className="stamp stamp-moss mt-4">Since 2003</span>
                     </div>
                 </div>
             </div>
 
             {/* Mobile Floating Action Button */}
-            <div className="lg:hidden fixed bottom-20 right-4 z-40">
+            <div className="fixed bottom-24 right-4 z-40 lg:hidden">
                 <Link
                     to="/admin/products/new"
-                    className="w-14 h-14 bg-gradient-to-r from-green-500 to-yellow-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow"
+                    className="grid h-14 w-14 place-items-center rounded-full bg-brand-terracotta shadow-[0_18px_34px_-14px_rgb(180_74_33/0.7)] transition-transform active:scale-95" aria-label="Add new product"
                 >
                     <PlusCircle size={24} className="text-white" />
                 </Link>

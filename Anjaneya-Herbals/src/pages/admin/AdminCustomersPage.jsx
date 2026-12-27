@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import AdminLayout from '../../components/admin/AdminLayout';
+import { LedgerHead, LedgerEmpty } from '../../components/admin/AdminUI';
 import { adminApi } from '../../services/api';
 import {
   Search,
@@ -199,41 +200,41 @@ const AdminCustomersPage = () => {
     };
 
     const CustomerDetailsModal = () => (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-xl lg:rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl">
-                <div className="p-4 lg:p-6 border-b border-gray-200 flex items-center justify-between bg-gradient-to-r from-blue-50 to-cyan-50">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-brand-black/55 backdrop-blur-[2px] sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Customer details">
+            <div className="ledger-modal max-h-[92dvh] max-w-2xl rounded-b-none sm:rounded-b-[1.4rem]">
+                <div className="ledger-modal-head flex items-center justify-between gap-3">
                     <div>
-                        <h3 className="text-lg lg:text-xl font-bold text-gray-900">Customer Details</h3>
-                        <p className="text-xs lg:text-sm text-gray-600">
+                        <p className="label-caption">Family register</p><h3 className="font-serif text-2xl font-semibold text-brand-moss">Customer details</h3>
+                        <p className="text-xs lg:text-sm text-brand-earth/65">
                             {selectedCustomer?.firstName} {selectedCustomer?.lastName}
                         </p>
                     </div>
                     <button
                         onClick={() => setShowCustomerDetails(false)}
-                        className="p-1 lg:p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                        className="admin-icon-btn" aria-label="Close customer details"
                     >
                         <X size={18} className="lg:w-5 lg:h-5" />
                     </button>
                 </div>
                 
-                <div className="p-4 lg:p-6 overflow-y-auto max-h-[70vh]">
+                <div className="max-h-[68dvh] overflow-y-auto p-5 sm:p-6">
                     <div className="flex flex-col md:flex-row items-start md:items-center gap-4 lg:gap-6 mb-6 lg:mb-8">
-                        <div className="w-16 h-16 lg:w-24 lg:h-24 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-xl lg:rounded-2xl flex items-center justify-center">
-                            <div className="text-2xl lg:text-3xl font-bold text-blue-700">
+                        <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-2 border-brand-yellow/70 bg-brand-moss lg:h-24 lg:w-24">
+                            <div className="font-serif text-3xl font-semibold text-brand-yellow lg:text-4xl">
                                 {selectedCustomer?.firstName?.charAt(0)}{selectedCustomer?.lastName?.charAt(0)}
                             </div>
                         </div>
                         <div className="flex-1">
-                            <h4 className="text-xl lg:text-2xl font-bold text-gray-900 mb-2">
+                            <h4 className="mb-2 font-serif text-2xl font-semibold text-brand-moss lg:text-3xl">
                                 {selectedCustomer?.firstName} {selectedCustomer?.lastName}
                             </h4>
                             <div className="flex flex-wrap gap-2 mb-3 lg:mb-4">
-                                <span className="inline-flex items-center gap-1 px-2 lg:px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs lg:text-sm font-medium">
+                                <span className="status-pill status-moss">
                                     <CheckCircle size={10} className="lg:w-3 lg:h-3" />
                                     Active Customer
                                 </span>
                                 {selectedCustomer?.totalOrders > 0 && (
-                                    <span className="inline-flex items-center gap-1 px-2 lg:px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs lg:text-sm font-medium">
+                                    <span className="status-pill status-clay">
                                         <ShoppingBag size={10} className="lg:w-3 lg:h-3" />
                                         {selectedCustomer.totalOrders} Orders
                                     </span>
@@ -243,23 +244,23 @@ const AdminCustomersPage = () => {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 mb-6 lg:mb-8">
-                        <div className="bg-gray-50 p-3 lg:p-4 rounded-lg lg:rounded-xl">
-                            <h4 className="font-semibold text-gray-900 mb-2 lg:mb-3 flex items-center gap-2 text-sm lg:text-base">
-                                <User size={14} className="text-blue-600 lg:w-4 lg:h-4" />
+                        <div className="ledger-card ledger-lines p-4">
+                            <h4 className="mb-3 flex items-center gap-2 font-serif text-lg font-semibold text-brand-moss">
+                                <User size={14} className="text-brand-terracotta lg:w-4 lg:h-4" />
                                 Contact Information
                             </h4>
                             <div className="space-y-2 lg:space-y-3">
                                 <div className="flex items-center gap-2 lg:gap-3">
-                                    <Mail size={14} className="text-gray-400 lg:w-4 lg:h-4" />
-                                    <span className="text-sm lg:text-base text-gray-700">{selectedCustomer?.email}</span>
+                                    <Mail size={14} className="text-brand-earth/45 lg:w-4 lg:h-4" />
+                                    <span className="text-sm lg:text-base text-brand-earth">{selectedCustomer?.email}</span>
                                 </div>
                                 <div className="flex items-center gap-2 lg:gap-3">
-                                    <Phone size={14} className="text-gray-400 lg:w-4 lg:h-4" />
-                                    <span className="text-sm lg:text-base text-gray-700">{selectedCustomer?.phone || 'Not provided'}</span>
+                                    <Phone size={14} className="text-brand-earth/45 lg:w-4 lg:h-4" />
+                                    <span className="text-sm lg:text-base text-brand-earth">{selectedCustomer?.phone || 'Not provided'}</span>
                                 </div>
                                 <div className="flex items-center gap-2 lg:gap-3">
-                                    <Calendar size={14} className="text-gray-400 lg:w-4 lg:h-4" />
-                                    <span className="text-sm lg:text-base text-gray-700">
+                                    <Calendar size={14} className="text-brand-earth/45 lg:w-4 lg:h-4" />
+                                    <span className="text-sm lg:text-base text-brand-earth">
                                         Joined {new Date(selectedCustomer?.createdAt).toLocaleDateString('en-IN', {
                                             day: 'numeric',
                                             month: 'long',
@@ -270,25 +271,25 @@ const AdminCustomersPage = () => {
                             </div>
                         </div>
                         
-                        <div className="bg-gray-50 p-3 lg:p-4 rounded-lg lg:rounded-xl">
-                            <h4 className="font-semibold text-gray-900 mb-2 lg:mb-3 flex items-center gap-2 text-sm lg:text-base">
-                                <BarChart3 size={14} className="text-green-600 lg:w-4 lg:h-4" />
+                        <div className="ledger-card ledger-lines p-4">
+                            <h4 className="mb-3 flex items-center gap-2 font-serif text-lg font-semibold text-brand-moss">
+                                <BarChart3 size={14} className="text-brand-moss lg:w-4 lg:h-4" />
                                 Purchase Statistics
                             </h4>
                             <div className="space-y-2 lg:space-y-3">
                                 <div className="flex justify-between items-center">
-                                    <span className="text-xs lg:text-sm text-gray-600">Total Orders</span>
-                                    <span className="text-sm lg:text-base font-bold text-gray-900">{selectedCustomer?.totalOrders || 0}</span>
+                                    <span className="text-xs lg:text-sm text-brand-earth/65">Total Orders</span>
+                                    <span className="ledger-num text-lg">{selectedCustomer?.totalOrders || 0}</span>
                                 </div>
                                 <div className="flex justify-between items-center">
-                                    <span className="text-xs lg:text-sm text-gray-600">Total Spent</span>
-                                    <span className="text-sm lg:text-base font-bold text-green-600">
+                                    <span className="text-xs lg:text-sm text-brand-earth/65">Total Spent</span>
+                                    <span className="ledger-num text-lg">
                                         ₹{selectedCustomer?.totalSpent?.toLocaleString() || '0'}
                                     </span>
                                 </div>
                                 <div className="flex justify-between items-center">
-                                    <span className="text-xs lg:text-sm text-gray-600">Avg Order Value</span>
-                                    <span className="text-sm lg:text-base font-bold text-gray-900">
+                                    <span className="text-xs lg:text-sm text-brand-earth/65">Avg Order Value</span>
+                                    <span className="ledger-num text-lg">
                                         ₹{selectedCustomer?.avgOrderValue?.toLocaleString() || '0'}
                                     </span>
                                 </div>
@@ -296,12 +297,12 @@ const AdminCustomersPage = () => {
                         </div>
                     </div>
 
-                    <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-3 lg:p-4 rounded-lg lg:rounded-xl border border-blue-200">
-                        <h4 className="font-semibold text-gray-900 mb-2 lg:mb-3 text-sm lg:text-base">Customer Activity</h4>
+                    <div className="ledger-card ledger-lines p-4">
+                        <h4 className="mb-3 font-serif text-lg font-semibold text-brand-moss">Customer activity</h4>
                         <div className="space-y-2">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs lg:text-sm text-gray-600">Last Order</span>
-                                <span className="text-sm lg:text-base font-medium text-gray-900">
+                                <span className="text-xs lg:text-sm text-brand-earth/65">Last Order</span>
+                                <span className="text-sm lg:text-base font-medium text-brand-moss">
                                     {selectedCustomer?.lastOrderDate 
                                         ? new Date(selectedCustomer.lastOrderDate).toLocaleDateString()
                                         : 'No orders yet'
@@ -309,8 +310,8 @@ const AdminCustomersPage = () => {
                                 </span>
                             </div>
                             <div className="flex items-center justify-between">
-                                <span className="text-xs lg:text-sm text-gray-600">Account Status</span>
-                                <span className="inline-flex items-center gap-1 px-2 lg:px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs lg:text-sm font-medium">
+                                <span className="text-xs lg:text-sm text-brand-earth/65">Account Status</span>
+                                <span className="status-pill status-moss">
                                     <Activity size={10} className="lg:w-3 lg:h-3" />
                                     Active
                                 </span>
@@ -319,12 +320,12 @@ const AdminCustomersPage = () => {
                     </div>
                 </div>
                 
-                <div className="p-4 lg:p-6 border-t border-gray-200 bg-gray-50">
+                <div className="border-t-2 border-brand-earth/40 bg-brand-sand/60 p-5 sm:p-6">
                     <div className="flex flex-col sm:flex-row gap-2 lg:gap-3">
-                        <button className="flex-1 px-3 lg:px-4 py-2 lg:py-3 text-sm lg:text-base bg-white border border-gray-300 text-gray-700 rounded-lg lg:rounded-xl hover:bg-gray-50 transition-colors font-medium">
+                        <button className="btn-outline flex-1">
                             Send Email
                         </button>
-                        <button className="flex-1 px-3 lg:px-4 py-2 lg:py-3 text-sm lg:text-base bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-lg lg:rounded-xl hover:opacity-90 transition-opacity font-medium">
+                        <button className="btn-primary flex-1">
                             View Orders
                         </button>
                     </div>
@@ -335,10 +336,10 @@ const AdminCustomersPage = () => {
 
     const filterOptions = [
         { value: 'ALL', label: 'All Customers' },
-        { value: 'ACTIVE', label: 'Active', color: 'bg-green-100 text-green-800' },
-        { value: 'NEW_THIS_MONTH', label: 'New This Month', color: 'bg-blue-100 text-blue-800' },
-        { value: 'HIGH_VALUE', label: 'High Value', color: 'bg-purple-100 text-purple-800' },
-        { value: 'INACTIVE', label: 'Inactive', color: 'bg-gray-100 text-gray-800' }
+        { value: 'ACTIVE', label: 'Active', color: 'status-moss' },
+        { value: 'NEW_THIS_MONTH', label: 'New This Month', color: 'status-clay' },
+        { value: 'HIGH_VALUE', label: 'High Value', color: 'status-clay' },
+        { value: 'INACTIVE', label: 'Inactive', color: 'status-neutral' }
     ];
 
     const formatCurrency = (amount) => {
@@ -351,21 +352,16 @@ const AdminCustomersPage = () => {
 
     return (
         <AdminLayout>
-            <div className="mb-4 lg:mb-8 px-1">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
-                    <div>
-                        <h1 className="text-xl lg:text-3xl font-bold text-gray-900">Customer Management</h1>
-                        <p className="text-gray-600 mt-1 text-xs lg:text-base">
-                            {Number(totalCustomers || 0).toLocaleString()} total customers • Manage and analyze customer data
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-2 lg:gap-3">
+            <LedgerHead
+                title="Families in the register"
+                sub={`${Number(totalCustomers || 0).toLocaleString()} customers — children to grandparents, served since 2003.`}
+            >
                         {/* Export Menu */}
                         <div className="relative">
                             <button
                                 onClick={() => setShowExportMenu(!showExportMenu)}
                                 disabled={exportLoading}
-                                className="hidden lg:flex items-center gap-2 px-3 lg:px-4 py-1.5 lg:py-2 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-lg lg:rounded-xl hover:opacity-90 transition-opacity text-sm lg:text-base font-medium shadow-lg disabled:opacity-70"
+                                className="btn-primary hidden px-5 lg:inline-flex"
                             >
                                 {exportLoading ? (
                                     <>
@@ -381,26 +377,26 @@ const AdminCustomersPage = () => {
                             </button>
                             
                             {showExportMenu && (
-                                <div className="absolute top-full left-0 mt-2 w-40 lg:w-48 bg-white rounded-lg lg:rounded-xl shadow-lg border border-gray-200 z-10 overflow-hidden">
+                                <div className="ledger-card absolute left-0 top-full z-30 mt-2 w-60 overflow-hidden">
                                     <div className="p-1 lg:p-2">
                                         <button
                                             onClick={exportToExcel}
-                                            className="w-full flex items-center gap-2 lg:gap-3 px-3 lg:px-4 py-2 lg:py-3 text-xs lg:text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
+                                            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] text-brand-earth transition-colors hover:bg-brand-sand/80 hover:text-brand-moss"
                                         >
                                             <FileSpreadsheet size={14} className="lg:w-4 lg:h-4" />
                                             <div>
-                                                <div className="font-medium">Export to Excel</div>
-                                                <div className="text-xs text-gray-500">.xlsx format</div>
+                                                <div className="font-bold">Export to Excel</div>
+                                                <div className="text-xs text-brand-earth/65">.xlsx format</div>
                                             </div>
                                         </button>
                                         <button
                                             onClick={exportToCSV}
-                                            className="w-full flex items-center gap-2 lg:gap-3 px-3 lg:px-4 py-2 lg:py-3 text-xs lg:text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
+                                            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] text-brand-earth transition-colors hover:bg-brand-sand/80 hover:text-brand-moss"
                                         >
                                             <FileText size={14} className="lg:w-4 lg:h-4" />
                                             <div>
-                                                <div className="font-medium">Export to CSV</div>
-                                                <div className="text-xs text-gray-500">.csv format</div>
+                                                <div className="font-bold">Export to CSV</div>
+                                                <div className="text-xs text-brand-earth/65">.csv format</div>
                                             </div>
                                         </button>
                                     </div>
@@ -410,7 +406,7 @@ const AdminCustomersPage = () => {
 
                         <button
                             onClick={copyAllEmails}
-                            className="flex items-center gap-1 lg:gap-2 px-2 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg lg:rounded-xl hover:opacity-90 transition-opacity font-medium shadow-lg"
+                            className="btn-accent px-4"
                         >
                             {copiedEmails ? <Check size={12} className="lg:w-4 lg:h-4" /> : <Copy size={12} className="lg:w-4 lg:h-4" />}
                             {copiedEmails ? 'Copied!' : 'Copy Emails'}
@@ -419,87 +415,84 @@ const AdminCustomersPage = () => {
                         <button
                             onClick={() => fetchCustomers(page)}
                             disabled={loading}
-                            className="flex items-center gap-1 lg:gap-2 px-2 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm bg-white border border-gray-300 rounded-lg lg:rounded-xl hover:bg-gray-50 transition-colors font-medium disabled:opacity-50 shadow-sm"
+                            className="btn-outline px-4"
                         >
                             <RefreshCw size={12} className={loading ? 'lg:w-4 lg:h-4 animate-spin' : 'lg:w-4 lg:h-4'} />
                             Refresh
                         </button>
-                    </div>
-                </div>
-            </div>
+
+            </LedgerHead>
 
             {/* Stats Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-4 lg:mb-8">
-                <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-3 lg:p-4 rounded-lg lg:rounded-2xl border border-blue-100">
+                <div className="ledger-card ledger-lines p-4 sm:p-5">
                     <div className="flex items-center justify-between">
                         <div>
-                            <p className="text-xs lg:text-sm font-medium text-gray-600">Total Customers</p>
-                            <p className="text-lg lg:text-2xl font-bold text-gray-900 mt-1">{stats.totalCustomers}</p>
-                            <div className="flex items-center gap-1 mt-1 lg:mt-2">
-                                <TrendingUp size={12} className="lg:w-3 lg:h-3 text-blue-600" />
-                                <span className="text-xs text-blue-600">15% growth</span>
-                            </div>
+                            <p className="label-caption">Total Customers</p>
+                            <p className="ledger-num mt-1.5 text-3xl">{stats.totalCustomers}</p>
+                            
                         </div>
-                        <div className="w-8 h-8 lg:w-12 lg:h-12 bg-blue-100 rounded-lg lg:rounded-xl flex items-center justify-center">
-                            <UsersIcon size={16} className="lg:w-6 lg:h-6 text-blue-600" />
+                        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-clay/20">
+                            <UsersIcon size={16} className="lg:w-6 lg:h-6 text-brand-terracotta" />
                         </div>
                     </div>
                 </div>
                 
-                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-3 lg:p-4 rounded-lg lg:rounded-2xl border border-green-100">
+                <div className="ledger-card ledger-lines p-4 sm:p-5">
                     <div className="flex items-center justify-between">
                         <div>
-                            <p className="text-xs lg:text-sm font-medium text-gray-600">Active Customers</p>
-                            <p className="text-lg lg:text-2xl font-bold text-gray-900 mt-1">{stats.activeCustomers}</p>
+                            <p className="label-caption">Active Customers</p>
+                            <p className="ledger-num mt-1.5 text-3xl">{stats.activeCustomers}</p>
                         </div>
-                        <div className="w-8 h-8 lg:w-12 lg:h-12 bg-green-100 rounded-lg lg:rounded-xl flex items-center justify-center">
-                            <Activity size={16} className="lg:w-6 lg:h-6 text-green-600" />
+                        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-sage/15">
+                            <Activity size={16} className="lg:w-6 lg:h-6 text-brand-moss" />
                         </div>
                     </div>
                 </div>
                 
-                <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-3 lg:p-4 rounded-lg lg:rounded-2xl border border-purple-100">
+                <div className="ledger-card ledger-lines p-4 sm:p-5">
                     <div className="flex items-center justify-between">
                         <div>
-                            <p className="text-xs lg:text-sm font-medium text-gray-600">New This Month</p>
-                            <p className="text-lg lg:text-2xl font-bold text-gray-900 mt-1">+{stats.newThisMonth}</p>
+                            <p className="label-caption">New This Month</p>
+                            <p className="ledger-num mt-1.5 text-3xl">+{stats.newThisMonth}</p>
                         </div>
-                        <div className="w-8 h-8 lg:w-12 lg:h-12 bg-purple-100 rounded-lg lg:rounded-xl flex items-center justify-center">
-                            <UserPlus size={16} className="lg:w-6 lg:h-6 text-purple-600" />
+                        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-clay/20">
+                            <UserPlus size={16} className="lg:w-6 lg:h-6 text-brand-terracotta" />
                         </div>
                     </div>
                 </div>
                 
-                <div className="bg-gradient-to-br from-yellow-50 to-orange-50 p-3 lg:p-4 rounded-lg lg:rounded-2xl border border-yellow-100">
+                <div className="ledger-card ledger-lines p-4 sm:p-5">
                     <div className="flex items-center justify-between">
                         <div>
-                            <p className="text-xs lg:text-sm font-medium text-gray-600">Avg Customer Value</p>
-                            <p className="text-lg lg:text-2xl font-bold text-gray-900 mt-1">{Number(stats.avgOrdersPerCustomer).toFixed(1)}</p>
+                            <p className="label-caption">Avg Customer Value</p>
+                            <p className="ledger-num mt-1.5 text-3xl">{Number(stats.avgOrdersPerCustomer).toFixed(1)}</p>
                         </div>
-                        <div className="w-8 h-8 lg:w-12 lg:h-12 bg-yellow-100 rounded-lg lg:rounded-xl flex items-center justify-center">
-                            <IndianRupee size={16} className="lg:w-6 lg:h-6 text-yellow-600" />
+                        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-yellow/20">
+                            <IndianRupee size={16} className="lg:w-6 lg:h-6 text-[#8A6D0B]" />
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* Filters & Search */}
-            <div className="mb-4 lg:mb-8">
-                <div className="flex flex-col lg:flex-row gap-3 lg:gap-4">
+            <div className="admin-toolbar mb-6">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
                     {/* Search Bar */}
                     <div className="flex-1 relative">
-                        <Search className="absolute left-3 lg:left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
+                        <Search className="absolute left-3 lg:left-4 top-1/2 transform -translate-y-1/2 text-brand-earth/45" size={18} />
                         <input
                             type="search"
                             placeholder="Search customers by name, email, phone..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-9 lg:pl-12 pr-8 lg:pr-4 py-2 lg:py-3 text-sm lg:text-base bg-white rounded-lg lg:rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm"
+                            className="input-field pl-12 pr-12"
                         />
                         {searchTerm && (
                             <button
                                 onClick={() => setSearchTerm('')}
-                                className="absolute right-2 lg:right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                aria-label="Clear search"
+                                className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-brand-earth/50 hover:text-brand-terracotta"
                             >
                                 <X size={16} className="lg:w-4 lg:h-4" />
                             </button>
@@ -509,7 +502,7 @@ const AdminCustomersPage = () => {
                     {/* Filter Button (Mobile) */}
                     <button
                         onClick={() => setShowFilters(!showFilters)}
-                        className="lg:hidden flex items-center gap-2 px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors shadow-sm"
+                        className="btn-outline lg:hidden"
                     >
                         <Filter size={16} />
                         Filters
@@ -518,17 +511,17 @@ const AdminCustomersPage = () => {
                     
                     {/* Desktop Filters */}
                     <div className="hidden lg:flex items-center gap-3">
-                        <div className="flex gap-1 p-1 bg-gray-100 rounded-lg lg:rounded-xl">
+                        <div className="flex gap-1 rounded-full border border-brand-sage/40 bg-white/80 p-1" role="group" aria-label="Filter customers">
                             {filterOptions.map(option => (
                                 <button
                                     key={option.value}
                                     onClick={() => setFilterBy(option.value)}
-                                    className={`px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm font-medium transition-all ${
+                                    className={`min-h-11 rounded-full px-4 py-2 text-sm font-bold transition-all ${
                                         filterBy === option.value
                                             ? option.value === 'ALL' 
-                                                ? 'bg-white text-gray-900 shadow-sm'
-                                                : `text-white ${option.value === 'ACTIVE' ? 'bg-green-500' : option.value === 'NEW_THIS_MONTH' ? 'bg-blue-500' : option.value === 'HIGH_VALUE' ? 'bg-purple-500' : 'bg-gray-500'}`
-                                            : 'text-gray-600 hover:text-gray-900'
+                                                ? 'bg-brand-moss text-brand-cream'
+                                                : 'bg-brand-moss text-brand-cream'
+                                            : 'text-brand-earth/65 hover:text-brand-moss'
                                     }`}
                                 >
                                     {option.label}
@@ -538,7 +531,7 @@ const AdminCustomersPage = () => {
 
                         <button
                             onClick={exportToExcel}
-                            className="lg:hidden flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium"
+                            className="btn-primary lg:hidden"
                         >
                             <Download size={14} />
                             Export
@@ -548,9 +541,9 @@ const AdminCustomersPage = () => {
                 
                 {/* Mobile Filters Dropdown */}
                 {showFilters && (
-                    <div className="lg:hidden mt-3 p-4 bg-white rounded-lg border border-gray-200 shadow-lg">
+                    <div className="ledger-card mt-4 p-4 lg:hidden">
                         <div className="mb-3">
-                            <h3 className="text-sm font-semibold text-gray-700 mb-2">Filter By Status</h3>
+                            <h3 className="label-caption mb-3">Filter by status</h3>
                             <div className="grid grid-cols-2 gap-2">
                                 {filterOptions.map(option => (
                                     <button
@@ -559,12 +552,12 @@ const AdminCustomersPage = () => {
                                             setFilterBy(option.value);
                                             setShowFilters(false);
                                         }}
-                                        className={`p-2 rounded-lg border transition-all text-xs font-medium ${
+                                        className={`min-h-11 rounded-full border p-2.5 text-sm font-bold transition-all ${
                                             filterBy === option.value
                                                 ? option.value === 'ALL'
-                                                    ? 'border-blue-500 bg-blue-50 text-blue-700'
-                                                    : `${option.color} border-transparent`
-                                                : 'border-gray-200 text-gray-700 hover:border-gray-300'
+                                                    ? 'border-brand-moss bg-brand-moss text-brand-cream'
+                                                    : 'border-brand-moss bg-brand-moss text-brand-cream'
+                                                : 'border-brand-sage/30 text-brand-earth hover:border-brand-sage/45'
                                         }`}
                                     >
                                         {option.label}
@@ -578,63 +571,63 @@ const AdminCustomersPage = () => {
 
             {/* Customers List */}
             {loading ? (
-                <div className="bg-white rounded-lg lg:rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                <div className="ledger-card overflow-hidden">
                     <div className="animate-pulse p-4 lg:p-6 space-y-3 lg:space-y-4">
                         {[...Array(5)].map((_, i) => (
-                            <div key={i} className="h-16 lg:h-20 bg-gray-200 rounded-lg lg:rounded-xl" />
+                            <div key={i} className="h-16 lg:h-20 bg-brand-sand rounded-lg lg:rounded-xl" />
                         ))}
                     </div>
                 </div>
             ) : (
                 <>
                     {/* Desktop Table View */}
-                    <div className="hidden lg:block bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
-                        <table className="w-full">
-                            <thead className="bg-gradient-to-r from-gray-50 to-gray-100 border-b border-gray-200">
+                    <div className="ledger-card hidden overflow-hidden lg:block">
+                        <table className="admin-table min-w-[760px]">
+                            <thead>
                                 <tr>
-                                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Customer</th>
-                                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Contact</th>
-                                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Joined</th>
-                                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Orders</th>
-                                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
-                                    <th className="px-6 py-4 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Actions</th>
+                                    <th>Customer</th>
+                                    <th>Contact</th>
+                                    <th>Joined</th>
+                                    <th>Orders</th>
+                                    <th>Status</th>
+                                    <th className="text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-200">
+                            <tbody>
                                 {customers.map((customer) => (
-                                    <tr key={customer.id} className="hover:bg-gray-50 transition-colors">
-                                        <td className="px-6 py-4">
+                                    <tr key={customer.id} className="hover:bg-brand-sand/50 transition-colors">
+                                        <td>
                                             <div className="flex items-center gap-3">
-                                                <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-xl flex items-center justify-center">
-                                                    <span className="text-lg font-bold text-blue-700">
+                                                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-moss">
+                                                    <span className="font-serif text-lg font-semibold text-brand-yellow">
                                                         {customer.firstName?.charAt(0)}{customer.lastName?.charAt(0)}
                                                     </span>
                                                 </div>
                                                 <div>
-                                                    <div className="font-semibold text-gray-900">
+                                                    <div className="font-serif text-[17px] font-semibold text-brand-moss">
                                                         {customer.firstName} {customer.lastName}
                                                     </div>
-                                                    <div className="text-sm text-gray-500 mt-1">ID: {String(customer.id).slice(0, 8)}...</div>
+                                                    <div className="text-sm text-brand-earth/65 mt-1">ID: {String(customer.id).slice(0, 8)}...</div>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4">
+                                        <td>
                                             <div className="space-y-1">
-                                                <div className="flex items-center gap-2 text-gray-600">
+                                                <div className="flex items-center gap-2 text-brand-earth/65">
                                                     <Mail size={14} />
                                                     <span className="text-sm">{customer.email}</span>
                                                 </div>
                                                 {customer.phone && (
-                                                    <div className="flex items-center gap-2 text-gray-600">
+                                                    <div className="flex items-center gap-2 text-brand-earth/65">
                                                         <Phone size={14} />
                                                         <span className="text-sm">{customer.phone}</span>
                                                     </div>
                                                 )}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 text-sm text-gray-600">
+                                        <td className="whitespace-nowrap text-brand-earth/65">
                                             <div className="flex items-center gap-2">
-                                                <Calendar size={14} className="text-gray-400" />
+                                                <Calendar size={14} className="text-brand-earth/45" />
                                                 {new Date(customer.createdAt).toLocaleDateString('en-IN', {
                                                     day: 'numeric',
                                                     month: 'short',
@@ -642,20 +635,20 @@ const AdminCustomersPage = () => {
                                                 })}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4">
+                                        <td>
                                             <div className="flex flex-col">
-                                                <span className="font-semibold text-gray-900">{customer.totalOrders || 0} orders</span>
-                                                <span className="text-sm text-green-600">
+                                                <span className="ledger-num text-lg">{customer.totalOrders || 0} orders</span>
+                                                <span className="text-sm text-brand-moss">
                                                     ₹{(customer.totalSpent || 0).toLocaleString()}
                                                 </span>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4">
+                                        <td>
                                             <div className="flex items-center gap-2">
-                                                <span className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium ${
+                                                <span className={`status-pill ${
                                                     customer.status === 'ACTIVE' 
-                                                        ? 'bg-green-100 text-green-800 border border-green-200'
-                                                        : 'bg-gray-100 text-gray-800 border border-gray-200'
+                                                        ? 'status-moss'
+                                                        : 'status-neutral'
                                                 }`}>
                                                     {customer.status === 'ACTIVE' ? (
                                                         <>
@@ -671,16 +664,16 @@ const AdminCustomersPage = () => {
                                                 </span>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 text-right">
+                                        <td className="text-right">
                                             <div className="flex items-center justify-end gap-2">
                                                 <button
                                                     onClick={() => viewCustomerDetails(customer)}
-                                                    className="p-2.5 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors border border-gray-200 hover:border-blue-200"
+                                                    className="admin-icon-btn" aria-label="View customer details"
                                                     title="View Details"
                                                 >
                                                     <Eye size={18} />
                                                 </button>
-                                                <button className="p-2.5 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-xl transition-colors border border-gray-200 hover:border-green-200">
+                                                <button className="admin-icon-btn" aria-label="Email customer">
                                                     <Mail size={18} />
                                                 </button>
                                             </div>
@@ -691,69 +684,54 @@ const AdminCustomersPage = () => {
                         </table>
 
                         {customers.length === 0 && (
-                            <div className="text-center py-12 lg:py-16">
-                                <div className="w-16 h-16 lg:w-24 lg:h-24 mx-auto mb-4 lg:mb-6 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                                    <UsersIcon size={24} className="lg:w-10 lg:h-10 text-gray-300" />
-                                </div>
-                                <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-2 lg:mb-3">No customers found</h3>
-                                <p className="text-gray-500 max-w-md mx-auto mb-4 lg:mb-6 text-sm lg:text-base">
-                                    No customers match your current filters. Try adjusting your search criteria.
-                                </p>
-                                <button
-                                    onClick={() => {
-                                        setFilterBy('ALL');
-                                        setSearchTerm('');
-                                    }}
-                                    className="px-4 lg:px-6 py-2 lg:py-3 text-sm lg:text-base bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-lg lg:rounded-xl hover:opacity-90 transition-opacity font-medium"
-                                >
-                                    Clear All Filters
-                                </button>
-                            </div>
+                            <div className="p-4 sm:p-6"><LedgerEmpty title="No families on this page" sub="Nobody matches that search. Clear the filters and the whole register opens again.">
+                                <button onClick={() => { setFilterBy('ALL'); setSearchTerm(''); }} className="btn-primary">Clear all filters</button>
+                            </LedgerEmpty></div>
                         )}
                     </div>
 
                     {/* Mobile Card View */}
                     <div className="lg:hidden space-y-3">
                         {customers.map((customer) => (
-                            <div key={customer.id} className="bg-white rounded-lg shadow-lg border border-gray-200 p-3 hover:shadow-xl transition-shadow">
+                            <div key={customer.id} className="ledger-card ledger-lines p-4">
                                 <div className="flex items-start justify-between mb-3">
                                     <div className="flex items-center gap-2">
-                                        <div className="w-10 h-10 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-lg flex items-center justify-center">
-                                            <span className="text-base font-bold text-blue-700">
+                                        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-moss">
+                                            <span className="font-serif text-lg font-semibold text-brand-yellow">
                                                 {customer.firstName?.charAt(0)}{customer.lastName?.charAt(0)}
                                             </span>
                                         </div>
                                         <div>
-                                            <h3 className="text-sm font-bold text-gray-900">
+                                            <h3 className="font-serif text-lg font-semibold text-brand-moss">
                                                 {customer.firstName} {customer.lastName}
                                             </h3>
-                                            <p className="text-xs text-gray-500 mt-0.5">{customer.email}</p>
+                                            <p className="mt-0.5 break-all text-sm text-brand-earth/65">{customer.email}</p>
                                         </div>
                                     </div>
-                                    <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-medium ${
+                                    <span className={`status-pill ${
                                         customer.status === 'ACTIVE' 
-                                            ? 'bg-green-100 text-green-800'
-                                            : 'bg-gray-100 text-gray-800'
+                                            ? 'status-moss'
+                                            : 'status-neutral'
                                     }`}>
                                         {customer.status === 'ACTIVE' ? 'Active' : 'Inactive'}
                                     </span>
                                 </div>
                                 
-                                <div className="mb-3 p-2 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg">
+                                <div className="mb-3 rounded-xl border border-dashed border-brand-sage/40 bg-white/70 p-3.5">
                                     <div className="grid grid-cols-2 gap-3">
                                         <div>
-                                            <p className="text-xs text-gray-500">Total Orders</p>
-                                            <p className="text-sm font-bold text-gray-900">{customer.totalOrders || 0}</p>
+                                            <p className="label-caption">Total orders</p>
+                                            <p className="ledger-num mt-1 text-2xl">{customer.totalOrders || 0}</p>
                                         </div>
                                         <div>
-                                            <p className="text-xs text-gray-500">Total Spent</p>
-                                            <p className="text-sm font-bold text-green-600">₹{(customer.totalSpent || 0).toLocaleString()}</p>
+                                            <p className="label-caption">Total spent</p>
+                                            <p className="ledger-num mt-1 text-2xl">₹{(customer.totalSpent || 0).toLocaleString()}</p>
                                         </div>
                                     </div>
                                 </div>
                                 
-                                <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                                    <div className="flex items-center gap-1 text-xs text-gray-600">
+                                <div className="flex items-center justify-between gap-2 border-t border-dashed border-brand-sage/40 pt-3">
+                                    <div className="flex items-center gap-1.5 text-sm text-brand-earth/65">
                                         <Calendar size={12} />
                                         {new Date(customer.createdAt).toLocaleDateString('en-IN', {
                                             day: 'numeric',
@@ -763,12 +741,12 @@ const AdminCustomersPage = () => {
                                     <div className="flex items-center gap-1">
                                         <button
                                             onClick={() => viewCustomerDetails(customer)}
-                                            className="flex items-center gap-1 px-2 py-1 text-xs text-blue-600 hover:text-blue-700 font-medium"
+                                            className="btn-outline px-4 py-2"
                                         >
                                             <Eye size={12} />
                                             View
                                         </button>
-                                        <button className="p-1 text-gray-600 hover:text-green-600 rounded">
+                                        <button className="admin-icon-btn" aria-label="Email customer">
                                             <Mail size={12} />
                                         </button>
                                     </div>
@@ -777,37 +755,24 @@ const AdminCustomersPage = () => {
                         ))}
                         
                         {customers.length === 0 && (
-                            <div className="text-center py-8 bg-white rounded-lg border border-gray-200 shadow-lg">
-                                <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                                    <UsersIcon size={20} className="text-gray-300" />
-                                </div>
-                                <h3 className="text-base font-semibold text-gray-900 mb-1">No customers found</h3>
-                                <p className="text-xs text-gray-500 mb-4">Try adjusting your filters or search term</p>
-                                <button
-                                    onClick={() => {
-                                        setFilterBy('ALL');
-                                        setSearchTerm('');
-                                    }}
-                                    className="px-4 py-1.5 text-xs bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-lg hover:opacity-90 transition-opacity font-medium"
-                                >
-                                    Reset Filters
-                                </button>
-                            </div>
+                            <div className="p-4 sm:p-6"><LedgerEmpty title="No families on this page" sub="Nobody matches that search. Clear the filters and the whole register opens again.">
+                                <button onClick={() => { setFilterBy('ALL'); setSearchTerm(''); }} className="btn-primary">Reset filters</button>
+                            </LedgerEmpty></div>
                         )}
                     </div>
 
                     {/* Pagination */}
                     {totalPages > 1 && (
-                        <div className="mt-4 lg:mt-8 bg-white rounded-lg lg:rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
+                        <div className="ledger-card mt-6 p-5">
                             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 lg:gap-4">
-                                <div className="text-xs lg:text-sm text-gray-600">
+                                <div className="text-xs lg:text-sm text-brand-earth/65">
                                     Showing {customers.length} of {totalCustomers} customers • Page {page + 1} of {totalPages}
                                 </div>
                                 <div className="flex items-center gap-1 lg:gap-2">
                                     <button
                                         onClick={() => fetchCustomers(page - 1)}
                                         disabled={page === 0 || loading}
-                                        className="flex items-center gap-1 lg:gap-2 px-3 lg:px-4 py-1.5 lg:py-2.5 text-xs lg:text-sm bg-white border border-gray-300 rounded-lg lg:rounded-xl hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                                        className="btn-outline px-4 py-2"
                                     >
                                         <ChevronLeft size={14} className="lg:w-4 lg:h-4" />
                                         Previous
@@ -830,10 +795,10 @@ const AdminCustomersPage = () => {
                                                 <button
                                                     key={pageNum}
                                                     onClick={() => fetchCustomers(pageNum)}
-                                                    className={`w-8 h-8 lg:w-10 lg:h-10 rounded-lg lg:rounded-xl text-xs lg:text-sm font-medium transition-all ${
+                                                    className={`h-11 w-11 rounded-full text-[15px] font-bold transition-all ${
                                                         page === pageNum
-                                                            ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg'
-                                                            : 'text-gray-700 hover:bg-gray-100'
+                                                            ? 'bg-brand-moss text-brand-cream'
+                                                            : 'text-brand-earth hover:bg-brand-sand/70'
                                                     }`}
                                                 >
                                                     {pageNum + 1}
@@ -845,7 +810,7 @@ const AdminCustomersPage = () => {
                                     <button
                                         onClick={() => fetchCustomers(page + 1)}
                                         disabled={page >= totalPages - 1 || loading}
-                                        className="flex items-center gap-1 lg:gap-2 px-3 lg:px-4 py-1.5 lg:py-2.5 text-xs lg:text-sm bg-white border border-gray-300 rounded-lg lg:rounded-xl hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                                        className="btn-outline px-4 py-2"
                                     >
                                         Next
                                         <ChevronRight size={14} className="lg:w-4 lg:h-4" />

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import AdminLayout from "../../components/admin/AdminLayout";
+import { LedgerHead, LedgerLoading } from '../../components/admin/AdminUI';
 import { adminApi, categoriesApi } from "../../services/api";
 import {
   Upload,
@@ -248,64 +249,40 @@ const AdminProductFormPage = () => {
   if (loading && isEditing) {
     return (
       <AdminLayout>
-        <div className="flex items-center justify-center min-h-[60vh]">
-          <Loader2 className="w-8 h-8 text-green-500 animate-spin" />
-        </div>
+<LedgerLoading label="Fetching the packet from the shelf…" />
       </AdminLayout>
     );
   }
 
   return (
     <AdminLayout>
-      <div className="max-w-6xl mx-auto px-4 lg:px-0">
-        {/* Header */}
-        <div className="mb-6 lg:mb-8">
-          <button
-            onClick={() => navigate("/admin/products")}
-            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 lg:mb-6 px-1"
-          >
-            <ArrowLeft size={20} />
-            <span className="text-sm font-medium">Back to Products</span>
-          </button>
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div>
-              <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">
-                {isEditing ? "Edit Product" : "Add New Product"}
-              </h1>
-              <p className="text-gray-600 mt-1 text-sm lg:text-base">
-                {isEditing
-                  ? "Update product details and inventory"
-                  : "Create a new Ayurvedic product"}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span
-                className={`px-3 py-1.5 rounded-full text-xs font-medium ${
-                  isEditing
-                    ? "bg-blue-100 text-blue-800"
-                    : "bg-green-100 text-green-800"
-                }`}
-              >
-                {isEditing ? "Editing Mode" : "Create Mode"}
-              </span>
-            </div>
-          </div>
-        </div>
+      <div className="mx-auto max-w-6xl">
+        <button onClick={() => navigate("/admin/products")} className="btn-outline mb-5 px-4 py-2">
+          <ArrowLeft size={18} /> Back to the shelf
+        </button>
+        <LedgerHead
+          title={isEditing ? "Edit this packet" : "Write a new packet in"}
+          sub={isEditing ? "Update the label, price and stock — the register keeps the rest." : "A new raw herb for the shelf, ground at our factory in Vijayawada."}
+        >
+          <span className={`stamp ${isEditing ? "stamp-terracotta" : "stamp-moss"}`}>
+            {isEditing ? "Editing" : "New entry"}
+          </span>
+        </LedgerHead>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
           {/* Left Column - Form */}
           <div className="lg:col-span-2 space-y-4 lg:space-y-8">
             <form onSubmit={handleSubmit} className="space-y-4 lg:space-y-8">
               {/* Basic Information Card */}
-              <div className="bg-white rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
-                <div className="flex items-center gap-3 mb-4 lg:mb-6">
-                  <div className="w-8 h-8 lg:w-10 lg:h-10 bg-gradient-to-br from-green-100 to-yellow-100 rounded-lg lg:rounded-xl flex items-center justify-center">
+              <div className="ledger-section">
+                <div className="mb-5 flex items-center gap-3 border-b border-dashed border-brand-sage/40 pb-4">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-moss text-brand-yellow">
                     <Package
                       size={18}
-                      className="text-green-600 lg:w-5 lg:h-5"
+                      className="text-brand-moss lg:w-5 lg:h-5"
                     />
                   </div>
-                  <h2 className="text-lg lg:text-xl font-semibold text-gray-900">
+                  <h2 className="font-serif text-2xl font-semibold text-brand-moss">
                     Basic Information
                   </h2>
                 </div>
@@ -313,7 +290,7 @@ const AdminProductFormPage = () => {
                 <div className="space-y-4 lg:space-y-6">
                   {/* Name */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="ledger-label">
                       <span className="flex items-center gap-2">
                         <Tag size={14} className="lg:w-4 lg:h-4" />
                         Product Name *
@@ -326,13 +303,11 @@ const AdminProductFormPage = () => {
                         setForm((f) => ({ ...f, name: e.target.value }));
                         setErrors({ ...errors, name: null });
                       }}
-                      className={`w-full px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 ${
-                        errors.name ? "border-red-300" : "border-gray-300"
-                      }`}
+                      className={`input-field ${errors.name ? "field-invalid" : ""}`}
                       placeholder="e.g., Organic Ashwagandha Powder"
                     />
                     {errors.name && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+                      <p className="field-error flex items-center gap-1">
                         <AlertCircle size={12} />
                         {errors.name}
                       </p>
@@ -341,7 +316,7 @@ const AdminProductFormPage = () => {
 
                   {/* SKU */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="ledger-label">
                       <span className="flex items-center gap-2">
                         <Hash size={14} className="lg:w-4 lg:h-4" />
                         SKU Code
@@ -354,14 +329,14 @@ const AdminProductFormPage = () => {
                         onChange={(e) =>
                           setForm((f) => ({ ...f, sku: e.target.value }))
                         }
-                        className="flex-1 px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-gray-300 rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50"
+                        className="input-field flex-1 bg-brand-sand/60 font-mono font-bold tracking-wider"
                         placeholder="Auto-generated"
                         readOnly
                       />
                       <button
                         type="button"
                         onClick={() => generateSKU(true)}
-                        className="px-3 lg:px-4 py-2.5 lg:py-3 bg-gray-100 hover:bg-gray-200 rounded-lg lg:rounded-xl transition-colors text-sm font-medium whitespace-nowrap"
+                        className="btn-outline shrink-0 px-5"
                       >
                         Regenerate
                       </button>
@@ -370,7 +345,7 @@ const AdminProductFormPage = () => {
 
                   {/* Category */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="ledger-label">
                       <span className="flex items-center gap-2">
                         <Layers size={14} className="lg:w-4 lg:h-4" />
                         Category *
@@ -382,9 +357,7 @@ const AdminProductFormPage = () => {
                         setForm((f) => ({ ...f, categoryId: e.target.value }));
                         setErrors({ ...errors, categoryId: null });
                       }}
-                      className={`w-full px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 ${
-                        errors.categoryId ? "border-red-300" : "border-gray-300"
-                      }`}
+                      className={`input-field ${errors.categoryId ? "field-invalid" : ""}`}
                     >
                       <option value="">Select Category</option>
                       {categories.map((cat) => (
@@ -394,7 +367,7 @@ const AdminProductFormPage = () => {
                       ))}
                     </select>
                     {errors.categoryId && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+                      <p className="field-error flex items-center gap-1">
                         <AlertCircle size={12} />
                         {errors.categoryId}
                       </p>
@@ -402,17 +375,17 @@ const AdminProductFormPage = () => {
                   </div>
 
                   {/* Featured */}
-                  <div className="flex items-center justify-between p-3 lg:p-4 bg-gray-50 rounded-lg lg:rounded-xl">
+                  <div className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-dashed border-brand-sage/50 bg-brand-cream/70 p-4">
                     <div className="flex items-center gap-2 lg:gap-3">
                       <Star
                         size={18}
-                        className="text-yellow-500 lg:w-5 lg:h-5"
+                        className="text-brand-yellow lg:w-5 lg:h-5"
                       />
                       <div>
-                        <p className="text-sm lg:text-base font-medium text-gray-900">
+                        <p className="font-serif text-lg font-semibold text-brand-moss">
                           Featured Product
                         </p>
-                        <p className="text-xs lg:text-sm text-gray-500">
+                        <p className="text-xs lg:text-sm text-brand-earth/65">
                           Show on homepage
                         </p>
                       </div>
@@ -426,13 +399,13 @@ const AdminProductFormPage = () => {
                         }
                         className="sr-only peer"
                       />
-                      <div className="w-10 h-5 lg:w-12 lg:h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-5 lg:peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 lg:after:h-5 lg:after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                      <div className="h-8 w-14 bg-brand-sand peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-sage/50 rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-brand-sage/45 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-brand-moss"></div>
                     </label>
                   </div>
 
                   {/* Short Description */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="ledger-label">
                       <span className="flex items-center gap-2">
                         <FileText size={14} className="lg:w-4 lg:h-4" />
                         Short Description
@@ -446,19 +419,19 @@ const AdminProductFormPage = () => {
                           shortDescription: e.target.value,
                         }))
                       }
-                      className="w-full px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-gray-300 rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="input-field"
                       rows={2}
                       placeholder="Brief product description for cards (max 150 chars)"
                       maxLength={150}
                     />
-                    <div className="text-right text-xs text-gray-500 mt-1">
+                    <div className="text-right text-xs text-brand-earth/65 mt-1">
                       {form.shortDescription.length}/150 characters
                     </div>
                   </div>
 
                   {/* Full Description */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="ledger-label">
                       <span className="flex items-center gap-2">
                         <FileText size={14} className="lg:w-4 lg:h-4" />
                         Full Description *
@@ -470,16 +443,12 @@ const AdminProductFormPage = () => {
                         setForm((f) => ({ ...f, description: e.target.value }));
                         setErrors({ ...errors, description: null });
                       }}
-                      className={`w-full px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 ${
-                        errors.description
-                          ? "border-red-300"
-                          : "border-gray-300"
-                      }`}
+                      className={`input-field ${errors.description ? "field-invalid" : ""}`}
                       rows={3}
                       placeholder="Detailed product description, benefits, usage..."
                     />
                     {errors.description && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+                      <p className="field-error flex items-center gap-1">
                         <AlertCircle size={12} />
                         {errors.description}
                       </p>
@@ -489,15 +458,15 @@ const AdminProductFormPage = () => {
               </div>
 
               {/* Pricing & Inventory Card */}
-              <div className="bg-white rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
-                <div className="flex items-center gap-3 mb-4 lg:mb-6">
-                  <div className="w-8 h-8 lg:w-10 lg:h-10 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-lg lg:rounded-xl flex items-center justify-center">
+              <div className="ledger-section">
+                <div className="mb-5 flex items-center gap-3 border-b border-dashed border-brand-sage/40 pb-4">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-moss text-brand-yellow">
                     <IndianRupee
                       size={18}
-                      className="text-blue-600 lg:w-5 lg:h-5"
+                      className="text-brand-terracotta lg:w-5 lg:h-5"
                     />
                   </div>
-                  <h2 className="text-lg lg:text-xl font-semibold text-gray-900">
+                  <h2 className="font-serif text-2xl font-semibold text-brand-moss">
                     Pricing & Inventory
                   </h2>
                 </div>
@@ -506,12 +475,12 @@ const AdminProductFormPage = () => {
                   {/* Price Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="ledger-label">
                         Selling Price (₹) *
                       </label>
                       <div className="relative">
                         <IndianRupee
-                          className="absolute left-3 lg:left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                          className="absolute left-3 lg:left-4 top-1/2 transform -translate-y-1/2 text-brand-earth/45"
                           size={18}
                         />
                         <input
@@ -521,8 +490,8 @@ const AdminProductFormPage = () => {
                             setForm((f) => ({ ...f, price: e.target.value }));
                             setErrors({ ...errors, price: null });
                           }}
-                          className={`w-full pl-10 lg:pl-12 pr-3 lg:pr-4 py-2.5 lg:py-3 text-sm lg:text-base border rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 ${
-                            errors.price ? "border-red-300" : "border-gray-300"
+                          className={`w-full pl-10 lg:pl-12 pr-3 lg:pr-4 py-2.5 lg:py-3 text-sm lg:text-base border rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-sage/60 ${
+                            errors.price ? "border-red-300" : "border-brand-sage/45"
                           }`}
                           placeholder="299"
                           min="0"
@@ -530,19 +499,19 @@ const AdminProductFormPage = () => {
                         />
                       </div>
                       {errors.price && (
-                        <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+                        <p className="field-error flex items-center gap-1">
                           <AlertCircle size={12} />
                           {errors.price}
                         </p>
                       )}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="ledger-label">
                         Stock Quantity *
                       </label>
                       <div className="relative">
                         <Box
-                          className="absolute left-3 lg:left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                          className="absolute left-3 lg:left-4 top-1/2 transform -translate-y-1/2 text-brand-earth/45"
                           size={18}
                         />
                         <input
@@ -552,22 +521,22 @@ const AdminProductFormPage = () => {
                             setForm((f) => ({ ...f, stock: e.target.value }));
                             setErrors({ ...errors, stock: null });
                           }}
-                          className={`w-full pl-10 lg:pl-12 pr-3 lg:pr-4 py-2.5 lg:py-3 text-sm lg:text-base border rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 ${
-                            errors.stock ? "border-red-300" : "border-gray-300"
+                          className={`w-full pl-10 lg:pl-12 pr-3 lg:pr-4 py-2.5 lg:py-3 text-sm lg:text-base border rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-sage/60 ${
+                            errors.stock ? "border-red-300" : "border-brand-sage/45"
                           }`}
                           placeholder="50"
                           min="0"
                         />
                       </div>
                       {errors.stock && (
-                        <p className="mt-1 text-sm text-red-600 flex items-center gap-1">
+                        <p className="field-error flex items-center gap-1">
                           <AlertCircle size={12} />
                           {errors.stock}
                         </p>
                       )}
                     </div>
                     <div className="sm:col-span-2 lg:col-span-1">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="ledger-label">
                         Weight
                       </label>
                       <div className="flex">
@@ -577,7 +546,7 @@ const AdminProductFormPage = () => {
                           onChange={(e) =>
                             setForm((f) => ({ ...f, weight: e.target.value }))
                           }
-                          className="flex-1 px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-gray-300 rounded-l-lg lg:rounded-l-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+                          className="flex-1 px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-brand-sage/45 rounded-l-lg lg:rounded-l-xl focus:outline-none focus:ring-2 focus:ring-brand-sage/60"
                           placeholder="100"
                           min="0"
                         />
@@ -586,7 +555,7 @@ const AdminProductFormPage = () => {
                           onChange={(e) =>
                             setForm((f) => ({ ...f, unit: e.target.value }))
                           }
-                          className="px-2 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-l-0 border-gray-300 rounded-r-lg lg:rounded-r-xl focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50"
+                          className="px-2 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-l-0 border-brand-sage/45 rounded-r-lg lg:rounded-r-xl focus:outline-none focus:ring-2 focus:ring-brand-sage/60 bg-brand-sand/50"
                         >
                           <option value="g">g</option>
                           <option value="kg">kg</option>
@@ -599,18 +568,18 @@ const AdminProductFormPage = () => {
                   </div>
 
                   {/* Sale Section */}
-                  <div className="p-3 lg:p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg lg:rounded-xl border border-yellow-200">
+                  <div className="rounded-2xl border border-brand-yellow/60 bg-brand-yellow/10 p-4">
                     <div className="flex items-center justify-between mb-3 lg:mb-4">
                       <div className="flex items-center gap-2 lg:gap-3">
                         <TrendingDown
                           size={18}
-                          className="text-orange-500 lg:w-5 lg:h-5"
+                          className="text-brand-terracotta lg:w-5 lg:h-5"
                         />
                         <div>
-                          <p className="text-sm lg:text-base font-semibold text-gray-900">
+                          <p className="text-sm lg:text-base font-semibold text-brand-moss">
                             Set Sale Price
                           </p>
-                          <p className="text-xs lg:text-sm text-gray-600">
+                          <p className="text-xs lg:text-sm text-brand-earth/65">
                             Offer discounts to customers
                           </p>
                         </div>
@@ -625,19 +594,19 @@ const AdminProductFormPage = () => {
                           }
                           className="sr-only peer"
                         />
-                        <div className="w-10 h-5 lg:w-12 lg:h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-5 lg:peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 lg:after:h-5 lg:after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                        <div className="h-8 w-14 bg-brand-sand peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-sage/50 rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-brand-sage/45 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-brand-moss"></div>
                       </label>
                     </div>
 
                     {form.onSale && (
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 mt-3 lg:mt-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                          <label className="ledger-label">
                             Original Price (₹)
                           </label>
                           <div className="relative">
                             <IndianRupee
-                              className="absolute left-3 lg:left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                              className="absolute left-3 lg:left-4 top-1/2 transform -translate-y-1/2 text-brand-earth/45"
                               size={18}
                             />
                             <input
@@ -649,19 +618,19 @@ const AdminProductFormPage = () => {
                                   oldPrice: e.target.value,
                                 }))
                               }
-                              className="w-full pl-10 lg:pl-12 pr-3 lg:pr-4 py-2.5 lg:py-3 text-sm lg:text-base border border-gray-300 rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+                              className="w-full pl-10 lg:pl-12 pr-3 lg:pr-4 py-2.5 lg:py-3 text-sm lg:text-base border border-brand-sage/45 rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-sage/60"
                               placeholder="399"
                               min="0"
                               step="0.01"
                             />
                           </div>
                         </div>
-                        <div className="bg-white p-3 lg:p-4 rounded-lg lg:rounded-xl border border-gray-200">
-                          <p className="text-sm text-gray-600 mb-1">Discount</p>
-                          <p className="text-xl lg:text-2xl font-bold text-green-600">
+                        <div className="rounded-2xl border border-dashed border-brand-sage/50 bg-white/70 p-4">
+                          <p className="text-sm text-brand-earth/65 mb-1">Discount</p>
+                          <p className="text-xl lg:text-2xl font-bold text-brand-moss">
                             {calculateDiscount()}% OFF
                           </p>
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-brand-earth/65 mt-1">
                             Customer saves ₹
                             {form.oldPrice && form.price
                               ? (
@@ -678,22 +647,22 @@ const AdminProductFormPage = () => {
               </div>
 
               {/* Product Details Card */}
-              <div className="bg-white rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
-                <div className="flex items-center gap-3 mb-4 lg:mb-6">
-                  <div className="w-8 h-8 lg:w-10 lg:h-10 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg lg:rounded-xl flex items-center justify-center">
+              <div className="ledger-section">
+                <div className="mb-5 flex items-center gap-3 border-b border-dashed border-brand-sage/40 pb-4">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-moss text-brand-yellow">
                     <Shield
                       size={18}
-                      className="text-purple-600 lg:w-5 lg:h-5"
+                      className="text-brand-terracotta lg:w-5 lg:h-5"
                     />
                   </div>
-                  <h2 className="text-lg lg:text-xl font-semibold text-gray-900">
+                  <h2 className="font-serif text-2xl font-semibold text-brand-moss">
                     Product Details
                   </h2>
                 </div>
 
                 <div className="space-y-4 lg:space-y-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="ledger-label">
                       Key Ingredients
                     </label>
                     <textarea
@@ -701,13 +670,13 @@ const AdminProductFormPage = () => {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, ingredients: e.target.value }))
                       }
-                      className="w-full px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-gray-300 rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="input-field"
                       rows={2}
                       placeholder="List key ingredients (comma separated)"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="ledger-label">
                       Health Benefits
                     </label>
                     <textarea
@@ -715,13 +684,13 @@ const AdminProductFormPage = () => {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, benefits: e.target.value }))
                       }
-                      className="w-full px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-gray-300 rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="input-field"
                       rows={2}
                       placeholder="List key health benefits"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="ledger-label">
                       Usage Instructions
                     </label>
                     <textarea
@@ -729,7 +698,7 @@ const AdminProductFormPage = () => {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, usage: e.target.value }))
                       }
-                      className="w-full px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base border border-gray-300 rounded-lg lg:rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="input-field"
                       rows={2}
                       placeholder="How to use this product"
                     />
@@ -742,12 +711,12 @@ const AdminProductFormPage = () => {
           {/* Right Column - Image Upload & Actions */}
           <div className="space-y-4 lg:space-y-8">
             {/* Image Upload Card */}
-            <div className="bg-white rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
-              <div className="flex items-center gap-3 mb-4 lg:mb-6">
-                <div className="w-8 h-8 lg:w-10 lg:h-10 bg-gradient-to-br from-green-100 to-emerald-100 rounded-lg lg:rounded-xl flex items-center justify-center">
-                  <Camera size={18} className="text-green-600 lg:w-5 lg:h-5" />
+            <div className="ledger-section">
+              <div className="mb-5 flex items-center gap-3 border-b border-dashed border-brand-sage/40 pb-4">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-moss text-brand-yellow">
+                  <Camera size={18} className="text-brand-moss lg:w-5 lg:h-5" />
                 </div>
-                <h2 className="text-lg lg:text-xl font-semibold text-gray-900">
+                <h2 className="font-serif text-2xl font-semibold text-brand-moss">
                   Product Images
                 </h2>
               </div>
@@ -755,19 +724,13 @@ const AdminProductFormPage = () => {
               <div className="space-y-4 lg:space-y-6">
                 {/* Main Image */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2 lg:mb-3">
+                  <label className="ledger-label">
                     Main Image *
                   </label>
                   <div className="space-y-2 lg:space-y-4">
                     <div
-                      className={`w-full h-40 lg:h-48 border-2 border-dashed rounded-xl lg:rounded-2xl flex flex-col items-center justify-center transition-all ${
-                        errors.image
-                          ? "border-red-300 bg-red-50"
-                          : uploading
-                          ? "border-green-300 bg-green-50"
-                          : imagePreview
-                          ? "border-gray-300"
-                          : "border-gray-300 bg-gray-50"
+                      className={`packet-stage flex h-52 w-full flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed transition-all lg:h-60 ${
+                        errors.image ? "border-red-400" : uploading ? "border-brand-moss" : "border-brand-sage/60"
                       }`}
                     >
                       {imagePreview ? (
@@ -775,7 +738,7 @@ const AdminProductFormPage = () => {
                           <img
                             src={imagePreview}
                             alt="Preview"
-                            className="w-full h-full object-cover rounded-lg lg:rounded-xl"
+                            className="h-full w-full object-contain p-3"
                           />
                           <button
                             type="button"
@@ -784,7 +747,7 @@ const AdminProductFormPage = () => {
                               setSelectedImage(null);
                               setForm((f) => ({ ...f, imageUrl: "" }));
                             }}
-                            className="absolute top-1.5 right-1.5 lg:top-2 lg:right-2 w-6 h-6 lg:w-8 lg:h-8 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600"
+                            className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-red-700 text-white shadow-lg transition-colors hover:bg-red-800" aria-label="Remove main image"
                           >
                             <X size={12} className="lg:w-4 lg:h-4" />
                           </button>
@@ -792,15 +755,15 @@ const AdminProductFormPage = () => {
                       ) : (
                         <>
                           {uploading ? (
-                            <Loader2 className="w-6 h-6 lg:w-8 lg:h-8 text-green-500 animate-spin mb-2" />
+                            <Loader2 className="w-6 h-6 lg:w-8 lg:h-8 text-brand-olive animate-spin mb-2" />
                           ) : (
                             <Image
                               size={32}
-                              className="text-gray-400 lg:w-10 lg:h-10 mb-2"
+                              className="text-brand-earth/45 lg:w-10 lg:h-10 mb-2"
                             />
                           )}
-                          <p className="text-xs lg:text-sm text-gray-500 mb-2 lg:mb-3 text-center px-2">
-                            {uploading ? "Uploading..." : "Click to upload"}
+                          <p className="hand-note mb-3 px-2 text-center text-[17px]">
+                            {uploading ? "Uploading the packet photo…" : "The packet, front and centre"}
                           </p>
                           <input
                             type="file"
@@ -812,9 +775,7 @@ const AdminProductFormPage = () => {
                           />
                           <label
                             htmlFor="main-image-upload"
-                            className={`px-3 lg:px-4 py-1.5 lg:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer text-sm ${
-                              uploading ? "opacity-50 pointer-events-none" : ""
-                            }`}
+                            className={`btn-outline cursor-pointer px-5 ${uploading ? "pointer-events-none opacity-50" : ""}`}
                           >
                             Choose File
                           </label>
@@ -822,7 +783,7 @@ const AdminProductFormPage = () => {
                       )}
                     </div>
                     {errors.image && (
-                      <p className="text-sm text-red-600 flex items-center gap-1">
+                      <p className="field-error flex items-center gap-1">
                         <AlertCircle size={12} />
                         {errors.image}
                       </p>
@@ -832,33 +793,33 @@ const AdminProductFormPage = () => {
 
                 {/* Additional Images */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2 lg:mb-3">
+                  <label className="ledger-label">
                     Additional Images (Optional)
                   </label>
                   <div className="grid grid-cols-2 gap-2 lg:gap-3">
                     {additionalImages.map((img, index) => (
-                      <div key={index} className="relative">
+                      <div key={index} className="packet-stage relative overflow-hidden rounded-xl">
                         <img
                           src={img.url}
                           alt={`Preview ${index + 1}`}
-                          className="w-full h-20 lg:h-24 object-cover rounded-lg"
+                          className="h-24 w-full object-contain p-1.5 lg:h-28"
                         />
                         <button
                           type="button"
                           onClick={() => removeAdditionalImage(index)}
-                          className="absolute -top-1 -right-1 lg:-top-2 lg:-right-2 w-5 h-5 lg:w-6 lg:h-6 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600"
+                          className="absolute right-1 top-1 grid h-9 w-9 place-items-center rounded-full bg-red-700 text-white shadow transition-colors hover:bg-red-800" aria-label="Remove image"
                         >
                           <X size={10} className="lg:w-3 lg:h-3" />
                         </button>
                       </div>
                     ))}
                     {additionalImages.length < 4 && (
-                      <label className="w-full h-20 lg:h-24 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:bg-gray-50">
+                      <label className="flex h-24 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-brand-sage/60 bg-brand-cream/60 transition-colors hover:bg-brand-sand/70 lg:h-28">
                         <Upload
                           size={16}
-                          className="text-gray-400 lg:w-5 lg:h-5 mb-1"
+                          className="text-brand-earth/45 lg:w-5 lg:h-5 mb-1"
                         />
-                        <span className="text-xs text-gray-500">Add More</span>
+                        <span className="text-sm font-bold text-brand-moss">Add more</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -870,7 +831,7 @@ const AdminProductFormPage = () => {
                       </label>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500 mt-2 lg:mt-3">
+                  <p className="mt-2 text-sm text-brand-earth/60">
                     Upload up to 4 additional images (optional)
                   </p>
                 </div>
@@ -878,8 +839,8 @@ const AdminProductFormPage = () => {
             </div>
 
             {/* Actions Card */}
-            <div className="bg-white rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
-              <h3 className="font-semibold text-gray-900 mb-4 lg:mb-6">
+            <div className="ledger-section sticky bottom-24 z-30 lg:static">
+              <h3 className="mb-4 font-serif text-xl font-semibold text-brand-moss">
                 Actions
               </h3>
               <div className="space-y-3 lg:space-y-4">
@@ -887,7 +848,7 @@ const AdminProductFormPage = () => {
                   type="submit"
                   onClick={handleSubmit}
                   disabled={loading || uploading}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 lg:py-3 text-sm lg:text-base bg-gradient-to-r from-green-500 to-yellow-500 text-white font-semibold rounded-lg lg:rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="btn-accent w-full text-base"
                 >
                   {loading ? (
                     <>
@@ -908,52 +869,52 @@ const AdminProductFormPage = () => {
                 <button
                   type="button"
                   onClick={() => navigate("/admin/products")}
-                  className="w-full py-2.5 lg:py-3 text-sm lg:text-base border border-gray-300 text-gray-700 font-medium rounded-lg lg:rounded-xl hover:bg-gray-50 transition-colors"
+                  className="btn-outline w-full"
                 >
                   Cancel
                 </button>
               </div>
 
               {/* Form Status */}
-              <div className="mt-4 lg:mt-6 pt-4 lg:pt-6 border-t border-gray-200">
-                <h4 className="font-medium text-gray-900 mb-2 lg:mb-3">
+              <div className="mt-5 border-t border-dashed border-brand-sage/40 pt-5">
+                <h4 className="label-caption mb-3">
                   Form Status
                 </h4>
                 <div className="space-y-1.5 lg:space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs lg:text-sm text-gray-600">
+                  <div className="flex min-h-9 items-center justify-between">
+                    <span className="text-[15px] text-brand-earth/70">
                       Basic Info
                     </span>
                     <CheckCircle
                       size={14}
                       className={
                         form.name && form.categoryId
-                          ? "text-green-500"
-                          : "text-gray-300"
+                          ? "text-brand-olive"
+                          : "text-brand-sage/70"
                       }
                     />
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs lg:text-sm text-gray-600">
+                  <div className="flex min-h-9 items-center justify-between">
+                    <span className="text-[15px] text-brand-earth/70">
                       Pricing
                     </span>
                     <CheckCircle
                       size={14}
                       className={
                         form.price && form.stock
-                          ? "text-green-500"
-                          : "text-gray-300"
+                          ? "text-brand-olive"
+                          : "text-brand-sage/70"
                       }
                     />
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs lg:text-sm text-gray-600">
+                  <div className="flex min-h-9 items-center justify-between">
+                    <span className="text-[15px] text-brand-earth/70">
                       Main Image
                     </span>
                     <CheckCircle
                       size={14}
                       className={
-                        form.imageUrl ? "text-green-500" : "text-gray-300"
+                        form.imageUrl ? "text-brand-olive" : "text-brand-sage/70"
                       }
                     />
                   </div>
@@ -962,46 +923,46 @@ const AdminProductFormPage = () => {
             </div>
 
             {/* Preview Card */}
-            <div className="bg-white rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 p-4 lg:p-6">
-              <h3 className="font-semibold text-gray-900 mb-3 lg:mb-4">
+            <div className="ledger-section">
+              <h3 className="mb-3 font-serif text-xl font-semibold text-brand-moss">
                 Quick Preview
               </h3>
-              <div className="bg-gray-50 p-3 lg:p-4 rounded-lg lg:rounded-xl">
-                <div className="aspect-square bg-gradient-to-br from-green-100 to-yellow-100 rounded-lg lg:rounded-xl mb-3 lg:mb-4 overflow-hidden">
+              <div className="label-receipt px-4 pb-4 pt-6">
+                <div className="packet-stage mb-3 aspect-[4/3] overflow-hidden rounded-xl">
                   {imagePreview ? (
                     <img
                       src={imagePreview}
                       alt="Preview"
-                      className="w-full h-full object-cover"
+                      className="h-full w-full object-contain p-2"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <Image
                         size={24}
-                        className="text-gray-400 lg:w-10 lg:h-10"
+                        className="text-brand-earth/45 lg:w-10 lg:h-10"
                       />
                     </div>
                   )}
                 </div>
-                <h4 className="text-sm lg:text-base font-semibold text-gray-900 line-clamp-1">
+                <h4 className="line-clamp-1 font-serif text-lg font-semibold text-brand-moss">
                   {form.name || "Product Name"}
                 </h4>
                 <div className="flex items-center gap-2 mt-1 lg:mt-2">
-                  <span className="text-sm lg:text-base font-bold text-gray-900">
-                    {form.price ? `₹${form.price}` : "₹299"}
+                  <span className="ledger-num text-xl">
+                    {form.price ? `₹${form.price}` : "₹ —"}
                   </span>
                   {form.onSale && form.oldPrice && (
                     <>
-                      <span className="text-xs lg:text-sm text-gray-400 line-through">
+                      <span className="text-xs lg:text-sm text-brand-earth/45 line-through">
                         ₹{form.oldPrice}
                       </span>
-                      <span className="text-xs font-bold text-green-600">
+                      <span className="status-pill status-terracotta">
                         {calculateDiscount()}% OFF
                       </span>
                     </>
                   )}
                 </div>
-                <p className="text-xs lg:text-sm text-gray-500 mt-2 line-clamp-2">
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-brand-earth/65">
                   {form.shortDescription ||
                     "Product description will appear here..."}
                 </p>

@@ -3,9 +3,10 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { authApi } from "../../services/api";
 import {
   LayoutDashboard, Package, ShoppingCart, Users, LogOut,
-  Menu, Bell, ChevronDown, ChevronRight, Shield,
-  PlusCircle, Settings, Tag, X,
+  Menu, ChevronDown, ChevronRight,
+  PlusCircle, Settings, Tag, X, Store,
 } from "lucide-react";
+import { LeafSprig } from "../Apothecary";
 
 /* ── inactivity timeout ─────────────────────────────────── */
 const INACTIVITY_TIMEOUT = import.meta.env.DEV
@@ -151,19 +152,18 @@ const AdminLayout = ({ children }) => {
     const showLabels = mobile || !collapsed;
 
     return (
-      <div className="flex flex-col h-full bg-slate-900 text-white">
+      <div className="grain flex flex-col h-full bg-brand-moss text-brand-cream">
 
         {/* ── Logo ── */}
-        <div className="flex items-center gap-3 px-4 py-5 border-b border-slate-700/60 shrink-0">
-          <div className="w-9 h-9 bg-gradient-to-br from-emerald-500 to-teal-400 rounded-xl flex items-center justify-center shadow-lg shrink-0">
-            <Shield size={18} className="text-white" />
+        <div className="flex items-center gap-3 px-4 py-5 border-b border-dashed border-brand-cream/25 shrink-0">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand-yellow/60 bg-brand-black/30 text-brand-yellow">
+            <LeafSprig className="h-6 w-6" />
           </div>
           {showLabels && (
             <div className="overflow-hidden">
-              <p className="font-bold text-white text-sm leading-tight truncate">
-                Anjaneya Herbals
-              </p>
-              <p className="text-xs text-slate-400 truncate">Admin Panel</p>
+              <p className="font-serif text-lg font-semibold leading-tight truncate">Anjaneya Herbals</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow/90 truncate">The apothecary's ledger</p>
+              <p className="text-[11px] text-brand-cream/55 truncate">Since 2003 · Vijayawada</p>
             </div>
           )}
         </div>
@@ -171,8 +171,8 @@ const AdminLayout = ({ children }) => {
         {/* ── Navigation ── */}
         <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
           {showLabels && (
-            <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest px-3 mb-2 mt-1">
-              Main Menu
+            <p className="px-3 mb-2 mt-1 text-[10px] font-extrabold uppercase tracking-[0.24em] text-brand-cream/45">
+              Ledger pages
             </p>
           )}
 
@@ -194,18 +194,18 @@ const AdminLayout = ({ children }) => {
                       toggleExpanded(item.id);
                     }}
                     className={[
-                      "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium",
+                      "w-full flex min-h-11 items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] font-semibold",
                       "transition-colors group",
                       active || kidActive
-                        ? "bg-slate-700/60 text-white"
-                        : "text-slate-400 hover:bg-slate-800 hover:text-white",
+                        ? "bg-brand-cream/12 text-brand-cream shadow-[inset_2px_0_0_#C9A227]"
+                        : "text-brand-cream/65 hover:bg-brand-cream/8 hover:text-brand-cream",
                     ].join(" ")}
                   >
                     <Icon
                       size={18}
                       className={[
                         "shrink-0",
-                        active || kidActive ? "text-emerald-400" : "group-hover:text-emerald-400",
+                        active || kidActive ? "text-brand-yellow" : "group-hover:text-brand-yellow",
                       ].join(" ")}
                     />
                     {showLabels && (
@@ -221,16 +221,16 @@ const AdminLayout = ({ children }) => {
 
                   {/* children */}
                   {open && showLabels && (
-                    <div className="mt-0.5 ml-3 pl-6 border-l border-slate-700/50 space-y-0.5 pb-1">
+                    <div className="mt-0.5 ml-3 pl-6 border-l border-dashed border-brand-cream/25 space-y-0.5 pb-1">
                       {item.children.map(child => (
                         <Link
                           key={child.path}
                           to={child.path}
                           className={[
-                            "flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors",
+                            "flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl text-[15px] transition-colors",
                             location.pathname === child.path
-                              ? "bg-emerald-500/15 text-emerald-400 font-medium"
-                              : "text-slate-400 hover:text-white hover:bg-slate-800",
+                              ? "bg-brand-yellow/15 text-brand-yellow font-bold"
+                              : "text-brand-cream/65 hover:text-brand-cream hover:bg-brand-cream/8",
                           ].join(" ")}
                         >
                           {child.icon && <child.icon size={14} className="shrink-0" />}
@@ -250,16 +250,16 @@ const AdminLayout = ({ children }) => {
                 to={item.path}
                 title={!showLabels ? item.label : undefined}
                 className={[
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium",
+                  "flex min-h-11 items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] font-semibold",
                   "transition-colors group",
                   active
-                    ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/20"
-                    : "text-slate-400 hover:bg-slate-800 hover:text-white",
+                    ? "bg-brand-cream text-brand-moss shadow-[0_12px_26px_-14px_rgb(0_0_0/0.6)]"
+                    : "text-brand-cream/65 hover:bg-brand-cream/8 hover:text-brand-cream",
                 ].join(" ")}
               >
                 <Icon
                   size={18}
-                  className={`shrink-0 ${active ? "text-white" : "group-hover:text-emerald-400"}`}
+                  className={`shrink-0 ${active ? "text-brand-terracotta" : "group-hover:text-brand-yellow"}`}
                 />
                 {showLabels && <span className="truncate">{item.label}</span>}
               </Link>
@@ -268,17 +268,17 @@ const AdminLayout = ({ children }) => {
         </nav>
 
         {/* ── Footer ── */}
-        <div className="shrink-0 border-t border-slate-700/60 p-3">
+        <div className="shrink-0 border-t border-dashed border-brand-cream/25 p-3">
           {showLabels && (
             <div className="flex items-center gap-3 px-2 py-2 mb-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-brand-yellow/60 bg-brand-black/30 font-serif text-base font-semibold text-brand-yellow">
                 A
               </div>
               <div className="overflow-hidden flex-1">
-                <p className="text-sm font-medium text-white truncate">Admin</p>
+                <p className="font-serif text-base font-semibold truncate">The Keeper</p>
                 <div className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
-                  <span className="text-xs text-slate-400">Online</span>
+                  <span className="w-1.5 h-1.5 bg-brand-yellow rounded-full" />
+                  <span className="text-xs text-brand-cream/55">Ledger open</span>
                 </div>
               </div>
             </div>
@@ -287,9 +287,9 @@ const AdminLayout = ({ children }) => {
             type="button"
             onClick={handleLogout}
             title={!showLabels ? "Logout" : undefined}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-red-500/10 hover:text-red-400 transition-colors text-sm font-medium group"
+            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-brand-cream/65 transition-colors hover:bg-brand-terracotta/20 hover:text-brand-cream group"
           >
-            <LogOut size={18} className="shrink-0 group-hover:text-red-400" />
+            <LogOut size={18} className="shrink-0 group-hover:text-brand-yellow" />
             {showLabels && <span>Logout</span>}
           </button>
         </div>
@@ -309,7 +309,7 @@ const AdminLayout = ({ children }) => {
 
   /* ──────────────────────────────────────────────────────── */
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden">
+    <div className="flex h-dvh bg-brand-cream overflow-hidden">
 
       {/* ─── Desktop sidebar (always in flow) ─────────────── */}
       <aside
@@ -325,7 +325,7 @@ const AdminLayout = ({ children }) => {
       {/* ─── Mobile: overlay ──────────────────────────────── */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 bg-brand-black/55 backdrop-blur-[2px] z-40 lg:hidden"
           onClick={() => setDrawerOpen(false)}
         />
       )}
@@ -343,7 +343,7 @@ const AdminLayout = ({ children }) => {
           <button
             type="button"
             onClick={() => setDrawerOpen(false)}
-            className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
+            className="grid h-11 w-11 place-items-center rounded-full bg-brand-cream/10 text-brand-cream transition-colors hover:bg-brand-terracotta" aria-label="Close menu"
           >
             <X size={16} />
           </button>
@@ -355,80 +355,76 @@ const AdminLayout = ({ children }) => {
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
 
         {/* Top header */}
-        <header className="shrink-0 h-14 bg-white border-b border-slate-200 flex items-center px-4 gap-3 shadow-sm z-30">
+        <header className="z-30 flex h-16 shrink-0 items-center gap-2 border-b-2 border-brand-earth/40 bg-brand-cream/95 px-3 backdrop-blur-md sm:px-4">
 
           {/* Burger button */}
           <button
             type="button"
             onClick={() => isMobile ? setDrawerOpen(d => !d) : setCollapsed(c => !c)}
-            className="p-2 rounded-lg hover:bg-slate-100 transition-colors text-slate-600"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand-sage/40 bg-white/70 text-brand-moss transition-colors hover:bg-brand-moss hover:text-brand-cream"
             aria-label="Toggle sidebar"
           >
             <Menu size={20} />
           </button>
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm text-slate-500 flex-1 min-w-0">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 text-[15px] text-brand-earth/65">
             <Link
               to="/admin/dashboard"
-              className="hover:text-emerald-600 transition-colors font-medium shrink-0"
+              className="shrink-0 font-serif font-semibold text-brand-moss transition-colors hover:text-brand-terracotta"
             >
               Admin
             </Link>
-            <ChevronRight size={14} className="shrink-0 text-slate-400" />
-            <span className="text-slate-800 font-semibold truncate">
+            <ChevronRight size={14} className="shrink-0 text-brand-sage" />
+            <span className="truncate font-serif text-lg font-semibold text-brand-moss">
               {currentPageLabel}
             </span>
           </div>
 
           {/* Right side */}
           <div className="flex items-center gap-1 shrink-0">
-            {/* Bell */}
-            <button
-              type="button"
-              className="relative p-2 rounded-lg hover:bg-slate-100 transition-colors text-slate-600"
-            >
-              <Bell size={18} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white" />
-            </button>
+            {/* View storefront */}
+            <Link to="/" className="hidden min-h-11 items-center gap-2 rounded-full border border-brand-sage/40 bg-white/70 px-4 text-sm font-bold text-brand-moss transition-colors hover:bg-brand-moss hover:text-brand-cream sm:inline-flex">
+              <Store size={16} /> View shop
+            </Link>
 
             {/* User menu */}
             <div className="relative" ref={userMenuRef}>
               <button
                 type="button"
                 onClick={() => setUserMenuOpen(o => !o)}
-                className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+                className="flex min-h-11 items-center gap-2 rounded-full px-2 py-1 transition-colors hover:bg-brand-sand" aria-label="Account menu" aria-expanded={userMenuOpen}
               >
-                <div className="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                <div className="grid h-10 w-10 place-items-center rounded-full bg-brand-moss font-serif text-base font-semibold text-brand-yellow">
                   A
                 </div>
                 <ChevronDown
                   size={14}
-                  className={`text-slate-500 transition-transform hidden sm:block ${userMenuOpen ? "rotate-180" : ""}`}
+                  className={`text-brand-earth/65 transition-transform hidden sm:block ${userMenuOpen ? "rotate-180" : ""}`}
                 />
               </button>
 
               {userMenuOpen && (
-                <div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50">
-                  <div className="px-4 py-3 border-b border-slate-100">
-                    <p className="text-sm font-semibold text-slate-900">Admin User</p>
-                    <p className="text-xs text-slate-500">Super Administrator</p>
+                <div className="ledger-card absolute right-0 z-50 mt-2 w-60 overflow-hidden py-1.5">
+                  <div className="px-4 py-3 border-b border-brand-sage/30">
+                    <p className="font-serif text-base font-semibold text-brand-moss">The Keeper</p>
+                    <p className="label-caption mt-0.5">Anjaneya Herbals · Since 2003</p>
                   </div>
                   <div className="py-1">
                     <button
                       type="button"
                       onClick={() => { navigate("/admin/settings"); setUserMenuOpen(false); }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors text-left"
+                      className="flex min-h-11 w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] font-semibold text-brand-earth transition-colors hover:bg-brand-sand/70"
                     >
                       <Settings size={15} />
                       Settings
                     </button>
                   </div>
-                  <div className="border-t border-slate-100 pt-1">
+                  <div className="border-t border-brand-sage/30 pt-1">
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors text-left"
+                      className="flex min-h-11 w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] font-semibold text-red-800 transition-colors hover:bg-red-50"
                     >
                       <LogOut size={15} />
                       Logout
@@ -441,9 +437,27 @@ const AdminLayout = ({ children }) => {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
-          {children}
+        <main className="grain flex-1 overflow-y-auto px-4 pb-28 pt-5 lg:p-7 lg:pb-10">
+          <div className="mx-auto w-full max-w-[1400px]">{children}</div>
         </main>
+
+        {/* Mobile bottom tab bar — the ledger, thumb-first */}
+        <nav aria-label="Admin" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-brand-earth/40 bg-brand-moss/97 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
+          <div className="grid grid-cols-5">
+            {NAV_ITEMS.map(item => {
+              const Icon = item.icon;
+              const active = isActivePath(item.path, item.exact) ||
+                (item.children && item.children.some(c => location.pathname.startsWith(c.path)));
+              return (
+                <Link key={item.id} to={item.path} aria-current={active ? "page" : undefined}
+                  className={`flex min-h-[60px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-bold transition-colors ${active ? "bg-brand-cream/12 text-brand-yellow shadow-[inset_0_2px_0_#C9A227]" : "text-brand-cream/65"}`}>
+                  <Icon size={21} />
+                  <span className="leading-none">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
       </div>
     </div>
   );

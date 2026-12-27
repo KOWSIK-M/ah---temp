@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { LeafSprig, PacketLabelHead, SpiceScatter } from '../../components/Apothecary';
 
 const AdminLoginPage = () => {
     const navigate = useNavigate();
@@ -37,53 +38,57 @@ const AdminLoginPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-brand-black via-gray-900 to-brand-black flex items-center justify-center p-4">
-            <div className="w-full max-w-md">
-                <div className="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-white/20">
-                    <div className="text-center mb-8">
-                        <h1 className="text-3xl font-serif font-bold text-brand-yellow mb-2">Admin Login</h1>
-                        <p className="text-gray-400">Anjaneya Herbals Management</p>
+        <div className="grain relative flex min-h-dvh items-center justify-center overflow-hidden bg-brand-moss px-4 py-10">
+            <SpiceScatter opacity="opacity-[0.22]" />
+            <LeafSprig className="pointer-events-none absolute -bottom-14 -right-8 h-72 w-72 -rotate-[140deg] text-brand-yellow/10" strokeWidth={0.7} />
+            <div className="relative w-full max-w-md">
+                <div className="letter-paper relative rounded-[1.6rem] px-6 py-8 sm:px-9 sm:py-10">
+                    <span className="stamp stamp-terracotta stamp-in absolute -right-2 top-6 bg-[#FDFAF1] sm:right-5">Keeper only</span>
+                    <PacketLabelHead />
+                    <div className="label-rule mt-4 pt-6 text-center">
+                        <p className="eyebrow">The apothecary's ledger</p>
+                        <h1 className="mt-2 font-serif text-4xl font-semibold text-brand-moss">Open the ledger</h1>
+                        <p className="hand-note mt-2 text-[15px]">Raw herbs, packed by hand since 2003 —<br />the register book is yours, keeper.</p>
                     </div>
 
                     {error && (
-                        <div className="mb-6 p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-sm">
-                            {error}
+                        <div className="alert-letter mt-6" role="alert">
+                            <span>{error}</span>
                         </div>
                     )}
 
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                    <form onSubmit={handleSubmit} className="mt-7 space-y-5">
                         <div>
-                            <label className="block text-gray-300 text-sm font-medium mb-2">Email</label>
+                            <label htmlFor="admin-email" className="ledger-label">Email</label>
                             <input
+                                id="admin-email"
                                 type="email"
+                                autoComplete="username"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-transparent"
+                                className="input-field"
                                 placeholder="admin@anjaneyaherbals.com"
                                 required
                             />
                         </div>
-
                         <div>
-                            <label className="block text-gray-300 text-sm font-medium mb-2">Password</label>
+                            <label htmlFor="admin-password" className="ledger-label">Password</label>
                             <input
+                                id="admin-password"
                                 type="password"
+                                autoComplete="current-password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-transparent"
+                                className="input-field"
                                 placeholder="••••••••"
                                 required
                             />
                         </div>
-
-                        <button
-                            type="submit"
-                            disabled={loading}
-                            className="w-full py-3 bg-brand-yellow text-brand-black font-semibold rounded-lg hover:bg-yellow-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                            {loading ? 'Signing in...' : 'Sign In'}
+                        <button type="submit" disabled={loading} className="btn-primary w-full text-base">
+                            {loading ? 'Opening…' : 'Sign in to the ledger'}
                         </button>
                     </form>
+                    <p className="label-caption mt-8 text-center">Vijayawada · Delivered across India</p>
                 </div>
             </div>
         </div>

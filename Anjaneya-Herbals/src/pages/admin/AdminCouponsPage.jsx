@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import AdminLayout from "../../components/admin/AdminLayout";
+import { LedgerHead, LedgerEmpty, LedgerLoading } from "../../components/admin/AdminUI";
 import { couponApi } from "../../services/api";
 import {
   Tag, Plus, Search, Edit2, Trash2, X, Check, AlertCircle,
@@ -31,30 +32,30 @@ const EMPTY_FORM = {
 /* ── StatusBadge ──────────────────────────────────────────────── */
 const StatusBadge = ({ coupon }) => {
   if (!coupon.active)
-    return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">Inactive</span>;
+    return <span className="status-pill status-neutral">Inactive</span>;
   if (isExpired(coupon.expiresAt))
-    return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Expired</span>;
+    return <span className="status-pill status-gold">Expired</span>;
   if (coupon.maxUses && coupon.usedCount >= coupon.maxUses)
-    return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-600">Exhausted</span>;
-  return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Active</span>;
+    return <span className="status-pill status-red">Exhausted</span>;
+  return <span className="status-pill status-moss">Active</span>;
 };
 
 /* ── Modal ────────────────────────────────────────────────────── */
 const Modal = ({ title, onClose, children }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-    <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-        <h2 className="text-lg font-bold text-slate-800">{title}</h2>
+  <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
+    <div className="absolute inset-0 bg-brand-black/55 backdrop-blur-[2px]" onClick={onClose} />
+    <div className="ledger-modal relative max-h-[92dvh] max-w-lg overflow-y-auto rounded-b-none sm:rounded-b-[1.4rem]">
+      <div className="ledger-modal-head sticky top-0 z-10 flex items-center justify-between gap-3">
+        <div><p className="label-caption">Coupon ticket</p><h2 className="font-serif text-2xl font-semibold text-brand-moss">{title}</h2></div>
         <button
           type="button"
           onClick={onClose}
-          className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-700 transition-colors"
+          className="admin-icon-btn" aria-label="Close"
         >
           <X size={18} />
         </button>
       </div>
-      <div className="px-6 py-5">{children}</div>
+      <div className="px-5 py-5 sm:px-6">{children}</div>
     </div>
   </div>
 );
@@ -109,18 +110,16 @@ const CouponForm = ({ initial, onSave, onCancel, saving }) => {
 
   const field = (label, name, type = "text", placeholder = "", extra = {}) => (
     <div>
-      <label className="block text-sm font-medium text-slate-700 mb-1">{label}</label>
+      <label className="ledger-label">{label}</label>
       <input
         type={type}
         value={form[name]}
         onChange={e => set(name, type === "checkbox" ? e.target.checked : e.target.value)}
         placeholder={placeholder}
-        className={`w-full px-3 py-2 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
-          errors[name] ? "border-red-400 bg-red-50" : "border-slate-200 bg-white hover:border-slate-300"
-        }`}
+        className={`input-field ${errors[name] ? "field-invalid" : ""}`}
         {...extra}
       />
-      {errors[name] && <p className="mt-1 text-xs text-red-500">{errors[name]}</p>}
+      {errors[name] && <p className="field-error">{errors[name]}</p>}
     </div>
   );
 
@@ -128,44 +127,42 @@ const CouponForm = ({ initial, onSave, onCancel, saving }) => {
     <form onSubmit={handleSubmit} className="space-y-4">
       {/* Code */}
       <div>
-        <label className="block text-sm font-medium text-slate-700 mb-1">Coupon Code <span className="text-red-500">*</span></label>
+        <label className="ledger-label">Coupon Code <span className="text-red-700">*</span></label>
         <input
           value={form.code}
           onChange={e => set("code", e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ""))}
           placeholder="e.g. SAVE20"
-          className={`w-full px-3 py-2 rounded-lg border text-sm font-mono transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
-            errors.code ? "border-red-400 bg-red-50" : "border-slate-200 bg-white hover:border-slate-300"
-          }`}
+          className={`input-field font-mono font-bold uppercase tracking-widest ${errors.code ? "field-invalid" : ""}`}
           disabled={!!initial}
         />
-        {initial && <p className="mt-1 text-xs text-slate-400">Coupon code cannot be changed after creation.</p>}
-        {errors.code && <p className="mt-1 text-xs text-red-500">{errors.code}</p>}
+        {initial && <p className="mt-1 text-xs text-brand-earth/45">Coupon code cannot be changed after creation.</p>}
+        {errors.code && <p className="field-error">{errors.code}</p>}
       </div>
 
       {field("Description (optional)", "description", "text", "e.g. New user discount")}
 
       {/* Discount type + value */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Discount Type <span className="text-red-500">*</span></label>
+          <label className="ledger-label">Discount Type <span className="text-red-700">*</span></label>
           <div className="relative">
             <select
               value={form.discountType}
               onChange={e => set("discountType", e.target.value)}
-              className="w-full px-3 py-2 pr-8 rounded-lg border border-slate-200 bg-white text-sm appearance-none focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+              className="input-field appearance-none pr-10 font-semibold"
             >
               <option value="PERCENTAGE">Percentage (%)</option>
               <option value="FIXED">Fixed (₹)</option>
             </select>
-            <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-brand-earth/45 pointer-events-none" />
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
-            Value <span className="text-red-500">*</span>
+          <label className="ledger-label">
+            Value <span className="text-red-700">*</span>
           </label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-earth/45 text-sm">
               {form.discountType === "PERCENTAGE" ? "%" : "₹"}
             </span>
             <input
@@ -175,74 +172,72 @@ const CouponForm = ({ initial, onSave, onCancel, saving }) => {
               value={form.discountValue}
               onChange={e => set("discountValue", e.target.value)}
               placeholder="e.g. 20"
-              className={`w-full pl-7 pr-3 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
-                errors.discountValue ? "border-red-400 bg-red-50" : "border-slate-200 bg-white hover:border-slate-300"
-              }`}
+              className={`input-field pl-9 ${errors.discountValue ? "field-invalid" : ""}`}
             />
           </div>
-          {errors.discountValue && <p className="mt-1 text-xs text-red-500">{errors.discountValue}</p>}
+          {errors.discountValue && <p className="field-error">{errors.discountValue}</p>}
         </div>
       </div>
 
       {/* Min order + max discount */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Min Order (₹)</label>
+          <label className="ledger-label">Min Order (₹)</label>
           <input
             type="number" min="0" step="1"
             value={form.minOrderAmount}
             onChange={e => set("minOrderAmount", e.target.value)}
             placeholder="0"
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            className="input-field"
           />
         </div>
         {form.discountType === "PERCENTAGE" && (
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Max Discount (₹)</label>
+            <label className="ledger-label">Max Discount (₹)</label>
             <input
               type="number" min="0" step="1"
               value={form.maxDiscountAmount}
               onChange={e => set("maxDiscountAmount", e.target.value)}
               placeholder="No cap"
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+              className="input-field"
             />
           </div>
         )}
       </div>
 
       {/* Max uses + expiry */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Max Uses</label>
+          <label className="ledger-label">Max Uses</label>
           <input
             type="number" min="1" step="1"
             value={form.maxUses}
             onChange={e => set("maxUses", e.target.value)}
             placeholder="Unlimited"
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            className="input-field"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Expires At</label>
+          <label className="ledger-label">Expires At</label>
           <input
             type="datetime-local"
             value={form.expiresAt}
             onChange={e => set("expiresAt", e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            className="input-field"
           />
         </div>
       </div>
 
       {/* Active toggle */}
-      <div className="flex items-center gap-3 py-1">
+      <div className="flex min-h-11 items-center gap-3 rounded-2xl border border-dashed border-brand-sage/50 bg-brand-cream/70 px-4 py-2">
         <button
           type="button"
           onClick={() => set("active", !form.active)}
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${form.active ? "bg-emerald-500" : "bg-slate-200"}`}
+          className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-colors ${form.active ? "bg-brand-moss" : "bg-brand-sand"}`} role="switch" aria-checked={form.active} aria-label="Coupon active"
         >
-          <span className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${form.active ? "translate-x-6" : "translate-x-1"}`} />
+          <span className={`inline-block h-6 w-6 rounded-full bg-brand-cream shadow transition-transform ${form.active ? "translate-x-7" : "translate-x-1"}`} />
         </button>
-        <span className="text-sm font-medium text-slate-700">
+        <span className="text-[15px] font-semibold text-brand-earth">
           {form.active ? "Active — customers can use this coupon" : "Inactive — coupon disabled"}
         </span>
       </div>
@@ -252,14 +247,14 @@ const CouponForm = ({ initial, onSave, onCancel, saving }) => {
         <button
           type="button"
           onClick={onCancel}
-          className="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
+          className="btn-outline flex-1"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={saving}
-          className="flex-1 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+          className="btn-primary flex-1"
         >
           {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />}
           {initial ? "Save Changes" : "Create Coupon"}
@@ -382,8 +377,8 @@ const AdminCouponsPage = () => {
     <AdminLayout>
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-5 right-5 z-[100] flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium transition-all ${
-          toast.type === "error" ? "bg-red-500 text-white" : "bg-emerald-500 text-white"
+        <div role="status" className={`fixed bottom-24 left-4 right-4 z-[100] flex items-center gap-3 rounded-2xl px-5 py-4 text-[15px] font-bold shadow-2xl transition-all sm:bottom-auto sm:left-auto sm:right-5 sm:top-5 ${
+          toast.type === "error" ? "bg-red-700 text-white" : "bg-brand-moss text-brand-cream"
         }`}>
           {toast.type === "error" ? <AlertCircle size={16} /> : <Check size={16} />}
           {toast.msg}
@@ -393,14 +388,12 @@ const AdminCouponsPage = () => {
       {/* Delete confirm */}
       {deleteId && (
         <Modal title="Delete Coupon" onClose={() => setDeleteId(null)}>
-          <p className="text-slate-600 text-sm mb-6">
-            Are you sure you want to delete this coupon? This action cannot be undone.
-          </p>
+          <p className="hand-note mb-6 text-[17px]">Tear this ticket out of the register? This cannot be undone.</p>
           <div className="flex gap-3">
             <button
               type="button"
               onClick={() => setDeleteId(null)}
-              className="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
+              className="btn-outline flex-1"
             >
               Cancel
             </button>
@@ -408,9 +401,9 @@ const AdminCouponsPage = () => {
               type="button"
               onClick={handleDelete}
               disabled={deleting}
-              className="flex-1 px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-red-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-red-800 disabled:opacity-60"
             >
-              {deleting ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
+              {deleting ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={17} />}
               Delete
             </button>
           </div>
@@ -433,66 +426,56 @@ const AdminCouponsPage = () => {
       )}
 
       <div className="space-y-6">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-800">Coupons</h1>
-            <p className="text-sm text-slate-500 mt-0.5">Create and manage discount coupons</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => { setEditTarget(null); setModal("create"); }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm shadow-emerald-500/20 transition-colors"
-          >
-            <Plus size={16} />
-            New Coupon
+        <LedgerHead title="Coupon tickets" sub="A little kindness, torn from the register — discounts for the family's orders.">
+          <button type="button" onClick={() => { setEditTarget(null); setModal("create"); }} className="btn-accent">
+            <Plus size={18} /> New coupon
           </button>
-        </div>
+        </LedgerHead>
 
         {/* Stats row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
-            { label: "Total Coupons", value: stats.total, icon: Tag, color: "from-violet-500 to-purple-600" },
-            { label: "Active Coupons", value: stats.active, icon: Check, color: "from-emerald-500 to-teal-500" },
-            { label: "Total Redemptions", value: stats.totalUses, icon: Users, color: "from-blue-500 to-cyan-500" },
-          ].map(({ label, value, icon: Icon, color }) => (
-            <div key={label} className="bg-white rounded-2xl border border-slate-100 p-5 flex items-center gap-4 shadow-sm">
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center shadow-sm shrink-0`}>
-                <Icon size={20} className="text-white" />
+            { label: "Total coupons", value: stats.total, icon: Tag, tone: "bg-brand-moss text-brand-yellow" },
+            { label: "Active coupons", value: stats.active, icon: Check, tone: "bg-brand-terracotta text-brand-cream" },
+            { label: "Total redemptions", value: stats.totalUses, icon: Users, tone: "bg-brand-yellow text-brand-black" },
+          ].map(({ label, value, icon: Icon, tone }) => (
+            <div key={label} className="ledger-card ledger-lines flex items-center gap-4 p-5">
+              <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${tone}`}>
+                <Icon size={20} />
               </div>
               <div>
-                <p className="text-2xl font-bold text-slate-800">{value}</p>
-                <p className="text-sm text-slate-500">{label}</p>
+                <p className="ledger-num text-3xl">{value}</p>
+                <p className="label-caption mt-1">{label}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+        <div className="admin-toolbar">
           <div className="flex gap-3 flex-wrap items-center">
             {/* Search */}
             <div className="relative flex-1 min-w-[200px]">
-              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-earth/45" />
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Search by code or description…"
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                className="input-field pl-12"
               />
             </div>
 
             {/* Status filter */}
-            <div className="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1">
+            <div className="flex flex-wrap items-center gap-1 rounded-full border border-brand-sage/40 bg-white/80 p-1" role="group" aria-label="Filter by status">
               {["all", "active", "inactive", "expired"].map(s => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => setFilterStatus(s)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
+                  className={`min-h-11 rounded-full px-4 py-2 text-sm font-bold capitalize transition-colors ${
                     filterStatus === s
-                      ? "bg-white text-slate-800 shadow-sm"
-                      : "text-slate-500 hover:text-slate-700"
+                      ? "bg-brand-moss text-brand-cream"
+                      : "text-brand-earth/65 hover:text-brand-moss"
                   }`}
                 >
                   {s}
@@ -503,8 +486,8 @@ const AdminCouponsPage = () => {
             <button
               type="button"
               onClick={load}
-              className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition-colors"
-              title="Refresh"
+              className="admin-icon-btn"
+              title="Refresh" aria-label="Refresh coupons"
             >
               <RefreshCw size={15} />
             </button>
@@ -512,112 +495,101 @@ const AdminCouponsPage = () => {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+        <div className="ledger-card overflow-hidden">
           {loading ? (
-            <div className="flex items-center justify-center py-20 gap-3 text-slate-400">
-              <Loader2 size={20} className="animate-spin" />
-              <span className="text-sm">Loading coupons…</span>
-            </div>
+<LedgerLoading label="Counting the coupon tickets…" />
           ) : error ? (
-            <div className="flex flex-col items-center justify-center py-20 gap-3">
-              <AlertCircle size={32} className="text-red-400" />
-              <p className="text-sm font-medium text-slate-600">{error}</p>
-              <button
-                type="button"
-                onClick={load}
-                className="text-sm text-emerald-600 hover:underline"
-              >
-                Try again
-              </button>
+            <div className="p-4 sm:p-6">
+              <div className="alert-letter" role="alert">
+                <AlertCircle size={20} className="mt-0.5 shrink-0 text-brand-terracotta" />
+                <div>
+                  <p className="font-bold">{error}</p>
+                  <button type="button" onClick={load} className="btn-outline mt-3 px-5 py-2">Try again</button>
+                </div>
+              </div>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 gap-3">
-              <Tag size={36} className="text-slate-200" />
-              <p className="text-sm font-medium text-slate-500">
-                {search || filterStatus !== "all" ? "No coupons match your filters" : "No coupons yet"}
-              </p>
-              {!search && filterStatus === "all" && (
-                <button
-                  type="button"
-                  onClick={() => { setEditTarget(null); setModal("create"); }}
-                  className="text-sm text-emerald-600 hover:underline"
-                >
-                  Create your first coupon
-                </button>
-              )}
+            <div className="p-4 sm:p-6">
+              <LedgerEmpty
+                title="No coupon tickets here"
+                sub={search || filterStatus !== "all" ? "Nothing matches those filters. Loosen them and the register opens again." : "The ticket book is fresh. Tear out the first coupon for your customers."}
+              >
+                {!search && filterStatus === "all" && (
+                  <button type="button" onClick={() => { setEditTarget(null); setModal("create"); }} className="btn-accent">
+                    <Plus size={18} /> Create your first coupon
+                  </button>
+                )}
+              </LedgerEmpty>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+            <div className="admin-table-wrap">
+              <table className="admin-table min-w-[720px]">
                 <thead>
-                  <tr className="border-b border-slate-100 bg-slate-50/60">
-                    <th className="text-left px-5 py-3.5 font-semibold text-xs text-slate-500 uppercase tracking-wide">Code</th>
-                    <th className="text-left px-4 py-3.5 font-semibold text-xs text-slate-500 uppercase tracking-wide hidden md:table-cell">Discount</th>
-                    <th className="text-left px-4 py-3.5 font-semibold text-xs text-slate-500 uppercase tracking-wide hidden lg:table-cell">Min Order</th>
-                    <th className="text-left px-4 py-3.5 font-semibold text-xs text-slate-500 uppercase tracking-wide">Usage</th>
-                    <th className="text-left px-4 py-3.5 font-semibold text-xs text-slate-500 uppercase tracking-wide hidden lg:table-cell">Expires</th>
-                    <th className="text-left px-4 py-3.5 font-semibold text-xs text-slate-500 uppercase tracking-wide">Status</th>
-                    <th className="px-4 py-3.5" />
+                  <tr>
+                    <th>Code</th>
+                    <th className="hidden md:table-cell">Discount</th>
+                    <th className="hidden lg:table-cell">Min Order</th>
+                    <th>Usage</th>
+                    <th className="hidden lg:table-cell">Expires</th>
+                    <th>Status</th>
+                    <th><span className="sr-only">Actions</span></th>
                   </tr>
                 </thead>
                 <tbody>
                   {filtered.map((coupon, idx) => (
-                    <tr
-                      key={coupon.id}
-                      className={`border-b border-slate-50 hover:bg-slate-50/60 transition-colors ${idx % 2 === 0 ? "" : "bg-slate-50/30"}`}
-                    >
+<tr key={coupon.id}>
                       {/* Code */}
-                      <td className="px-5 py-4">
+                      <td>
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
-                            <Tag size={15} className="text-emerald-600" />
+                          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-moss">
+                            <Tag size={17} className="text-brand-yellow" />
                           </div>
                           <div>
-                            <p className="font-semibold text-slate-800 font-mono tracking-wide">{coupon.code}</p>
+                            <p className="inline-block rounded-md border border-dashed border-brand-terracotta/60 bg-brand-cream px-2 py-0.5 font-mono text-[15px] font-bold tracking-widest text-brand-terracotta">{coupon.code}</p>
                             {coupon.description && (
-                              <p className="text-xs text-slate-400 truncate max-w-[160px]">{coupon.description}</p>
+                              <p className="mt-1 max-w-[180px] truncate text-sm text-brand-earth/55">{coupon.description}</p>
                             )}
                           </div>
                         </div>
                       </td>
 
                       {/* Discount */}
-                      <td className="px-4 py-4 hidden md:table-cell">
+                      <td className="hidden md:table-cell">
                         <div className="flex items-center gap-1.5">
                           {coupon.discountType === "PERCENTAGE" ? (
-                            <Percent size={13} className="text-violet-500" />
+                            <Percent size={13} className="text-brand-terracotta" />
                           ) : (
-                            <DollarSign size={13} className="text-blue-500" />
+                            <DollarSign size={13} className="text-brand-terracotta" />
                           )}
-                          <span className="font-medium text-slate-700">
+                          <span className="ledger-num text-lg">
                             {coupon.discountType === "PERCENTAGE"
                               ? `${coupon.discountValue}%`
                               : fmt(coupon.discountValue)}
                           </span>
                           {coupon.discountType === "PERCENTAGE" && coupon.maxDiscountAmount && (
-                            <span className="text-xs text-slate-400">(max {fmt(coupon.maxDiscountAmount)})</span>
+                            <span className="text-xs text-brand-earth/45">(max {fmt(coupon.maxDiscountAmount)})</span>
                           )}
                         </div>
                       </td>
 
                       {/* Min order */}
-                      <td className="px-4 py-4 hidden lg:table-cell text-slate-600">
-                        {coupon.minOrderAmount > 0 ? fmt(coupon.minOrderAmount) : <span className="text-slate-300">—</span>}
+                      <td className="hidden text-brand-earth/65 lg:table-cell">
+                        {coupon.minOrderAmount > 0 ? fmt(coupon.minOrderAmount) : <span className="text-brand-sage/70">—</span>}
                       </td>
 
                       {/* Usage */}
-                      <td className="px-4 py-4">
+                      <td>
                         <div className="flex items-center gap-2">
                           <div>
-                            <span className="font-medium text-slate-700">{coupon.usedCount ?? 0}</span>
+                            <span className="ledger-num text-lg">{coupon.usedCount ?? 0}</span>
                             {coupon.maxUses && (
-                              <span className="text-slate-400"> / {coupon.maxUses}</span>
+                              <span className="text-brand-earth/45"> / {coupon.maxUses}</span>
                             )}
                           </div>
                           {coupon.maxUses && (
-                            <div className="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div className="h-2 w-16 overflow-hidden rounded-full bg-brand-sand">
                               <div
-                                className="h-full rounded-full bg-emerald-400 transition-all"
+                                className="h-full rounded-full bg-brand-olive transition-all"
                                 style={{ width: `${Math.min(100, ((coupon.usedCount ?? 0) / coupon.maxUses) * 100)}%` }}
                               />
                             </div>
@@ -626,59 +598,56 @@ const AdminCouponsPage = () => {
                       </td>
 
                       {/* Expires */}
-                      <td className="px-4 py-4 hidden lg:table-cell">
+                      <td className="hidden lg:table-cell">
                         {coupon.expiresAt ? (
                           <div className="flex items-center gap-1.5">
-                            <Calendar size={13} className={isExpired(coupon.expiresAt) ? "text-red-400" : "text-slate-400"} />
-                            <span className={isExpired(coupon.expiresAt) ? "text-red-500 text-xs" : "text-slate-600 text-xs"}>
+                            <Calendar size={13} className={isExpired(coupon.expiresAt) ? "text-red-700" : "text-brand-earth/45"} />
+                            <span className={isExpired(coupon.expiresAt) ? "font-bold text-red-800" : "text-brand-earth/65"}>
                               {fmtDate(coupon.expiresAt)}
                             </span>
                           </div>
                         ) : (
-                          <span className="text-slate-300 text-xs">Never</span>
+                          <span className="hand-note">Never</span>
                         )}
                       </td>
 
                       {/* Status */}
-                      <td className="px-4 py-4">
+                      <td>
                         <StatusBadge coupon={coupon} />
                       </td>
 
                       {/* Actions */}
-                      <td className="px-4 py-4">
+                      <td>
                         <div className="flex items-center gap-1 justify-end">
                           {/* Toggle active */}
                           <button
                             type="button"
                             onClick={() => toggleActive(coupon)}
                             title={coupon.active ? "Deactivate" : "Activate"}
-                            className={`p-1.5 rounded-lg transition-colors ${
-                              coupon.active
-                                ? "text-emerald-500 hover:bg-emerald-50"
-                                : "text-slate-400 hover:bg-slate-100"
-                            }`}
+                            aria-label={coupon.active ? "Deactivate coupon" : "Activate coupon"}
+                            className={`admin-icon-btn ${coupon.active ? "border-brand-moss bg-brand-moss text-brand-yellow" : ""}`}
                           >
-                            {coupon.active ? <ToggleRight size={18} /> : <ToggleLeft size={18} />}
+                            {coupon.active ? <ToggleRight size={20} /> : <ToggleLeft size={20} />}
                           </button>
 
                           {/* Edit */}
                           <button
                             type="button"
                             onClick={() => { setEditTarget(coupon); setModal("edit"); }}
-                            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+                            className="admin-icon-btn" aria-label="Edit coupon"
                             title="Edit"
                           >
-                            <Edit2 size={15} />
+                            <Edit2 size={17} />
                           </button>
 
                           {/* Delete */}
                           <button
                             type="button"
                             onClick={() => setDeleteId(coupon.id)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-500 transition-colors"
+                            className="admin-icon-btn admin-icon-btn-danger" aria-label="Delete coupon"
                             title="Delete"
                           >
-                            <Trash2 size={15} />
+                            <Trash2 size={17} />
                           </button>
                         </div>
                       </td>
@@ -688,7 +657,7 @@ const AdminCouponsPage = () => {
               </table>
 
               {/* Footer */}
-              <div className="px-5 py-3 bg-slate-50/60 border-t border-slate-100 text-xs text-slate-400">
+              <div className="border-t border-dashed border-brand-sage/40 bg-brand-sand/50 px-5 py-3 text-sm text-brand-earth/60">
                 Showing {filtered.length} of {coupons.length} coupon{coupons.length !== 1 ? "s" : ""}
               </div>
             </div>
