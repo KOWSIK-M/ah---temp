@@ -226,7 +226,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {curated.map((p, i) => (
               <motion.div key={p.id} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 4) * 0.08 }}>
-                <ProductCard product={{ ...p, category: p.categoryName }} priority={i < 4} />
+                <ProductCard product={{ ...p, category: p.categoryName }} priority={i < 4} showLike />
               </motion.div>
             ))}
           </div>
@@ -254,7 +254,7 @@ export default function HomePage() {
             <div ref={(el) => { railRefs.current[rail.slug] = el; }} className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-2 sm:gap-4 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]" aria-label={`${rail.name} products, scrollable`} style={{ maskImage: 'linear-gradient(to right, black 92%, transparent)', WebkitMaskImage: 'linear-gradient(to right, black 92%, transparent)' }}>
               {items.map((p) => (
                 <div key={p.id} className="w-[9.75rem] shrink-0 snap-start min-[420px]:w-52 sm:w-64">
-                  <ProductCard product={{ ...p, category: p.categoryName }} />
+                  <ProductCard product={{ ...p, category: p.categoryName }} showLike />
                 </div>
               ))}
               {loading && [...Array(4)].map((_, i) => <div key={i} className="h-72 w-[9.75rem] shrink-0 animate-pulse rounded-3xl bg-brand-sand min-[420px]:w-52 sm:w-64" />)}

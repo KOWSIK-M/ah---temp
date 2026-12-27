@@ -1,13 +1,41 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Check, ShoppingCart, Star } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Check, Heart, ShoppingCart, Star } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
+import { useAuth } from '../contexts/AuthContext';
+import { useWishlist } from '../hooks/useWishlist';
 import toast from 'react-hot-toast';
 
 const fallbackImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='560'%3E%3Crect width='100%25' height='100%25' fill='%23EAE0C8'/%3E%3Cpath d='M245 145c68 28 82 99 15 151-49-51-56-105-15-151Zm-8 157c-30-53-76-69-126-44 22 61 69 78 126 44Z' fill='%237E9B7A'/%3E%3Ctext x='50%25' y='72%25' text-anchor='middle' font-family='Georgia' font-size='24' fill='%2317382B'%3EAnjaneya Herbals%3C/text%3E%3C/svg%3E";
 
-export default function ProductCard({ product, priority = false }) {
+export default function ProductCard({ product, priority = false, showLike = false }) {
   const { addToCart } = useCart();
+  const { isAuthenticated } = useAuth();
+  const { likedIds, toggle } = useWishlist();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [liking, setLiking] = useState(false);
+  const liked = likedIds.has(String(product.id));
+
+  const handleLike = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (liking) return;
+    if (!isAuthenticated) {
+      toast('Login to save favourites', { id: 'wishlist-login', icon: '🤍' });
+      navigate('/login', { state: { from: location.pathname + location.search } });
+      return;
+    }
+    setLiking(true);
+    try {
+      const nowLiked = await toggle(product.id);
+      toast.success(nowLiked ? 'Saved to favourites' : 'Removed from favourites', { id: `wishlist-${product.id}` });
+    } catch (error) {
+      toast.error(error.message || 'Could not update favourites', { id: `wishlist-${product.id}` });
+    } finally {
+      setLiking(false);
+    }
+  };
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
   const oldPrice = Number(product.oldPrice || 0);
@@ -39,6 +67,7 @@ export default function ProductCard({ product, priority = false }) {
 
   return (
     <article className="group surface-card flex h-full min-w-0 flex-col overflow-hidden rounded-[1.35rem] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_54px_-22px_rgba(23,56,43,0.38)] sm:rounded-[1.6rem]">
+      <div className="relative">
       <Link
         to={`/product/${product.id}`}
         aria-label={`${product.name}, ₹${price.toLocaleString('en-IN')}`}
@@ -63,6 +92,18 @@ export default function ProductCard({ product, priority = false }) {
           <span className="absolute inset-x-3 bottom-3 z-10 rounded-full bg-white/95 py-2 text-center text-xs font-bold text-red-700 shadow">Out of stock</span>
         )}
       </Link>
+      {showLike && (
+        <button
+          type="button"
+          onClick={handleLike}
+          aria-label={liked ? `Remove ${product.name} from favourites` : `Save ${product.name} to favourites`}
+          aria-pressed={liked}
+          className={`absolute right-2 top-2 z-20 grid h-11 w-11 place-items-center rounded-full shadow-md backdrop-blur transition-all duration-200 active:scale-90 sm:right-3 sm:top-3 ${liked ? 'bg-brand-terracotta text-white' : 'bg-brand-cream/92 text-brand-moss hover:bg-brand-cream hover:text-brand-terracotta'}`}
+        >
+          <Heart size={20} className={liked ? 'fill-current scale-110 transition-transform' : 'transition-transform'} aria-hidden="true" />
+        </button>
+      )}
+      </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <p className="mb-1 truncate text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-terracotta sm:text-[11px]">

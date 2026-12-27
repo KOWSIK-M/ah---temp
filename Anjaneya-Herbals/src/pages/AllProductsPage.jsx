@@ -782,6 +782,7 @@ const AllProductsPage = () => {
                                         key={product.id} 
                                         product={mapProductToCard(product)}
                                         viewMode={viewMode}
+                                        showLike
                                     />
                                 ))}
                             </div>
