@@ -1,8 +1,8 @@
 -- Seed 72 Anjaneya Herbals powder products extracted from packet labels (name, net weight, MRP).
 -- Idempotent: safe to re-run; updates price/weight/image for existing SKUs.
 
-INSERT INTO categories (name, slug, description, display_order, created_at, updated_at)
-VALUES ('Herbal Powders', 'herbal-powders', 'Traditional Ayurvedic herbal powders', 7, NOW(), NOW())
+INSERT INTO categories (name, slug, description, display_order)
+VALUES ('Herbal Powders', 'herbal-powders', 'Traditional Ayurvedic herbal powders', 7)
 ON CONFLICT (slug) DO NOTHING;
 
 INSERT INTO products (name, description, short_description, sku, price, stock, weight, unit, image_url, rating, review_count, on_sale, featured, category_id, created_at, updated_at) VALUES ('Arjuna Bark Powder', 'Arjuna Bark Powder by Anjaneya Herbals. Net weight 100 g. MRP Rs. 60 (incl. of all taxes). Best before 24 months from manufacture. Mfg. Lic. No. A-1511/Ayur.', 'Arjuna Bark Powder - 100 g pack', 'AH-ARJUNA-BARK-POWDER', 60.00, 100, 100, 'g', '/products/arjuna-bark-powder.webp', 0, 0, FALSE, FALSE, (SELECT id FROM categories WHERE slug='herbal-powders'), NOW(), NOW()) ON CONFLICT (sku) DO UPDATE SET name=EXCLUDED.name, price=EXCLUDED.price, weight=EXCLUDED.weight, unit=EXCLUDED.unit, image_url=EXCLUDED.image_url, category_id=EXCLUDED.category_id, updated_at=NOW();
