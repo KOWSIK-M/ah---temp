@@ -102,7 +102,7 @@
   }
   .chip-active { @apply border-brand-moss bg-brand-moss text-brand-cream; }
   .eyebrow {
-    @apply text-[11px] font-extrabold uppercase tracking-[0.22em] text-brand-terracotta;
+    @apply text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#9A3B17];
   }
 
   /* ---- Surfaces ---- */

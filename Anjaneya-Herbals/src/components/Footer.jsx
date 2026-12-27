@@ -34,7 +34,7 @@ const Footer = () => {
   return (
     <footer className="grain relative overflow-hidden bg-brand-moss text-brand-cream">
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-sage/15 blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-5 pb-24 pt-10 sm:px-8 sm:pb-12 lg:pt-14">
+      <div className="relative mx-auto max-w-7xl px-5 pb-28 pt-10 sm:px-8 sm:pb-28 lg:pt-14">
         {/* Masthead */}
         <div className="mb-8 flex flex-col gap-6 border-b border-brand-cream/15 pb-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">

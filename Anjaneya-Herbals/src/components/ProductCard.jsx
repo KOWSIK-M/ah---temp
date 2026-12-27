@@ -82,7 +82,7 @@ export default function ProductCard({ product, priority = false, showLike = fals
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
             decoding="async"
-            className="h-full w-full object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = fallbackImage; }}
           />
           {discount > 0 && (
