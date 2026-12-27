@@ -2,15 +2,15 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://anjaneya-herbals-api-964046018095.asia-south1.run.app/api/:path*"
+      "destination": "https://ah-backend-3g20.onrender.com/api/:path*"
     },
     {
       "source": "/oauth2/authorization/:path*",
-      "destination": "https://anjaneya-herbals-api-964046018095.asia-south1.run.app/oauth2/authorization/:path*"
+      "destination": "https://ah-backend-3g20.onrender.com/oauth2/authorization/:path*"
     },
     {
       "source": "/login/oauth2/:path*",
-      "destination": "https://anjaneya-herbals-api-964046018095.asia-south1.run.app/login/oauth2/:path*"
+      "destination": "https://ah-backend-3g20.onrender.com/login/oauth2/:path*"
     },
     {
       "source": "/(.*)",

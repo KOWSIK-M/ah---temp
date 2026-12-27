@@ -66,7 +66,19 @@ spring:
           auth: true
           starttls:
             enable: true
-  ai: # ── Chat: Groq (100% free, no credit card required) ──────────────────
+  ai:
+      # Unused Spring AI model autoconfigurations are disabled so the app
+      # boots without GROQ/OpenAI keys (the product assistant is
+      # deterministic and embeddings use the manual Jina bean in AiConfig).
+      # Re-enable chat (spring.ai.model.chat=openai) if a GROQ_API_KEY is set.
+      model:
+        chat: none
+        image: none
+        moderation: none
+        audio:
+          speech: none
+          transcription: none
+      # ── Chat: Groq (100% free, no credit card required) ──────────────────
       # Free key → https://console.groq.com → API Keys → Create
       # Free tier: 14,400 req/day · 6,000 tokens/min · no CC needed ever
       openai:
