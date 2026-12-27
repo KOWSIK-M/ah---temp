@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Leaf, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
+const HerbScene3D = React.lazy(() => import('../components/HerbScene3D'));
 import StoreLocator from '../components/StoreLocator';
 import Footer from '../components/Footer';
 import { productsApi } from '../services/api';
@@ -176,6 +177,35 @@ export default function HomePage() {
               </motion.div>
             );
           })}
+        </div>
+      </section>
+
+      {/* ---------- INTERACTIVE 3D MORTAR ---------- */}
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:pb-28">
+        <div className="grain relative overflow-hidden rounded-[2.5rem] bg-brand-moss text-brand-cream shadow-[0_40px_80px_-40px_rgba(23,56,43,0.7)]">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-yellow/15 blur-3xl" />
+          <div className="relative grid items-center lg:grid-cols-2">
+            <motion.div {...fadeUp} className="p-8 pb-2 sm:p-12 lg:pb-12">
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-brand-yellow">The apothecary, in your hands</p>
+              <h2 className="font-serif text-4xl leading-[1.02] sm:text-5xl">Ground the way<br /><em className="font-light italic text-brand-yellow">it always was.</em></h2>
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-brand-cream/75 sm:text-base">
+                Before powders came in packets, they came from a stone mortar — one herb at a time, ground slow so the oils stay. Turn ours over. Then shop the seventy-two it inspired.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/category/health-wellness" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-yellow px-6 py-3 text-sm font-bold text-brand-black transition-colors hover:bg-brand-cream">
+                  Shop the tonics <ArrowRight size={16} />
+                </Link>
+                <Link to="/products" className="inline-flex min-h-11 items-center rounded-full border border-brand-cream/35 px-6 py-3 text-sm font-semibold text-brand-cream transition-colors hover:bg-brand-cream hover:text-brand-moss">
+                  All 76 products
+                </Link>
+              </div>
+            </motion.div>
+            <div className="relative min-h-80 lg:min-h-[30rem]">
+              <React.Suspense fallback={<div className="grid min-h-80 place-items-center"><p className="animate-pulse font-serif text-xl italic text-brand-cream/60">Grinding the herbs…</p></div>}>
+                <HerbScene3D />
+              </React.Suspense>
+            </div>
+          </div>
         </div>
       </section>
 
