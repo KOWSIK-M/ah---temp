@@ -108,7 +108,7 @@ const CheckoutPage = () => {
     `${compact ? 'px-3 py-2 text-sm' : 'px-4 py-2'} w-full rounded-lg border outline-none focus:ring-2 ${
       addressErrors[field]
         ? 'field-invalid focus:ring-red-200'
-        : 'border-gray-300 focus:border-transparent focus:ring-green-500'
+        : 'border-brand-sage/40 focus:border-transparent focus:ring-brand-sage/50'
     }`;
 
   const AddressError = ({ field }) => addressErrors[field]
@@ -314,20 +314,20 @@ const CheckoutPage = () => {
 
   if (items.length === 0 && !orderComplete) {
     return (
-      <div className="min-h-screen bg-gray-50 pt-4 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-brand-sand/50 pt-4 flex items-center justify-center px-4">
         <div className="max-w-md w-full text-center">
           <div className="w-20 h-20 mx-auto bg-gradient-to-br from-green-50 to-yellow-50 rounded-full flex items-center justify-center mb-4">
-            <Package size={40} className="text-green-500" />
+            <Package size={40} className="text-brand-moss" />
           </div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">
+          <h2 className="text-xl font-bold text-brand-moss mb-2">
             Your cart is empty
           </h2>
-          <p className="text-gray-600 mb-6">
+          <p className="text-brand-earth/75 mb-6">
             Add some wellness products to your cart first!
           </p>
           <button
             onClick={() => navigate("/")}
-            className="w-full py-3 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-xl"
+            className="w-full py-3 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-xl"
           >
             Continue Shopping
           </button>
@@ -371,14 +371,14 @@ const CheckoutPage = () => {
       <div className="flex items-center justify-between">
         <button
           onClick={() => navigate(-1)}
-          className="p-2 -ml-2 rounded-lg hover:bg-gray-100"
+          className="p-2 -ml-2 rounded-lg hover:bg-brand-sand/70"
         >
           <ArrowLeft size={20} />
         </button>
-        <h1 className="text-lg font-bold text-gray-900">Checkout</h1>
+        <h1 className="text-lg font-bold text-brand-moss">Checkout</h1>
         <button
           onClick={() => setShowOrderSummary(!showOrderSummary)}
-          className="p-2 -mr-2 rounded-lg hover:bg-gray-100"
+          className="p-2 -mr-2 rounded-lg hover:bg-brand-sand/70"
         >
           {showOrderSummary ? (
             <ChevronUp size={20} />
@@ -395,17 +395,17 @@ const CheckoutPage = () => {
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center border-2 text-sm ${
                 step > index + 1
-                  ? "bg-green-500 border-green-500 text-white"
+                  ? "bg-brand-moss border-brand-moss text-white"
                   : step === index + 1
-                  ? "bg-white border-green-500 text-green-500"
-                  : "bg-white border-gray-300 text-gray-400"
+                  ? "bg-white border-brand-moss text-brand-moss"
+                  : "bg-white border-brand-sage/40 text-brand-earth/45"
               }`}
             >
               {step > index + 1 ? <Check size={16} /> : index + 1}
             </div>
             <div
               className={`ml-2 ${
-                step >= index + 1 ? "text-gray-900" : "text-gray-400"
+                step >= index + 1 ? "text-brand-moss" : "text-brand-earth/45"
               }`}
             >
               <p className="font-medium text-xs">{label}</p>
@@ -413,7 +413,7 @@ const CheckoutPage = () => {
             {index < 2 && (
               <div
                 className={`w-12 h-1 mx-2 ${
-                  step > index + 1 ? "bg-green-500" : "bg-gray-300"
+                  step > index + 1 ? "bg-brand-moss" : "bg-brand-sand"
                 }`}
               />
             )}
@@ -430,14 +430,14 @@ const CheckoutPage = () => {
             exit={{ opacity: 0, height: 0 }}
             className="mt-4 overflow-hidden"
           >
-            <div className="bg-gray-50 rounded-lg p-3">
+            <div className="bg-brand-sand/50 rounded-lg p-3">
               <div className="space-y-2">
                 {items.slice(0, 2).map((item) => (
                   <div
                     key={item.id}
                     className="flex items-center justify-between"
                   >
-                    <span className="text-sm text-gray-900">
+                    <span className="text-sm text-brand-moss">
                       {item.productName || item.name} × {item.quantity}
                     </span>
                     <span className="text-sm font-medium">
@@ -449,14 +449,14 @@ const CheckoutPage = () => {
                   </div>
                 ))}
                 {items.length > 2 && (
-                  <div className="text-center text-sm text-gray-500">
+                  <div className="text-center text-sm text-brand-earth/60">
                     + {items.length - 2} more items
                   </div>
                 )}
                 <div className="border-t pt-2">
                   <div className="flex justify-between font-bold">
                     <span>Total</span>
-                    <span className="text-green-600">₹{calculateTotal()}</span>
+                    <span className="text-brand-moss">₹{calculateTotal()}</span>
                   </div>
                 </div>
               </div>
@@ -470,7 +470,7 @@ const CheckoutPage = () => {
   return (
     <>
       {/* Mobile View */}
-      <div className="lg:hidden min-h-screen bg-gray-50 pb-24">
+      <div className="lg:hidden min-h-screen bg-brand-sand/50 pb-24">
         <MobileHeader />
 
         <div className="px-4">
@@ -480,7 +480,7 @@ const CheckoutPage = () => {
               {/* Saved Addresses */}
               {addresses.length > 0 && (
                 <div className="bg-white rounded-xl shadow-sm p-4">
-                  <h3 className="font-bold text-gray-900 mb-3">
+                  <h3 className="font-bold text-brand-moss mb-3">
                     Saved Addresses
                   </h3>
                   <div className="space-y-3">
@@ -489,18 +489,18 @@ const CheckoutPage = () => {
                         key={address.id}
                         className={`p-3 rounded-lg border-2 ${
                           selectedAddress?.id === address.id
-                            ? "border-green-500 bg-green-50"
-                            : "border-gray-200"
+                            ? "border-brand-moss bg-brand-sand/70"
+                            : "border-brand-sage/30"
                         }`}
                         onClick={() => setSelectedAddress(address)}
                       >
                         <div className="flex justify-between items-start mb-2">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-gray-900">
+                            <span className="text-sm font-medium text-brand-moss">
                               {address.addressType}
                             </span>
                             {address.isDefault && (
-                              <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">
+                              <span className="px-2 py-0.5 bg-brand-sand text-brand-moss text-xs rounded-full">
                                 Default
                               </span>
                             )}
@@ -511,19 +511,19 @@ const CheckoutPage = () => {
                                 e.stopPropagation();
                                 deleteAddress(address.id);
                               }}
-                              className="p-1 text-gray-400 hover:text-red-500"
+                              className="p-1 text-brand-earth/45 hover:text-red-500"
                             >
                               <Trash2 size={16} />
                             </button>
                           </div>
                         </div>
                         <div className="text-sm">
-                          <p className="font-medium text-gray-900">
+                          <p className="font-medium text-brand-moss">
                             {address.firstName} {address.lastName}
                           </p>
-                          <p className="text-gray-600">{address.phone}</p>
-                          <p className="text-gray-600">{address.address}</p>
-                          <p className="text-gray-600">
+                          <p className="text-brand-earth/75">{address.phone}</p>
+                          <p className="text-brand-earth/75">{address.address}</p>
+                          <p className="text-brand-earth/75">
                             {address.city}, {address.state} - {address.pincode}
                           </p>
                         </div>
@@ -536,10 +536,10 @@ const CheckoutPage = () => {
               {/* Add New Address */}
               <div className="bg-white rounded-xl shadow-sm p-4">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-gray-900">Add New Address</h3>
+                  <h3 className="font-bold text-brand-moss">Add New Address</h3>
                   <button
                     onClick={() => setIsAddingNewAddress(!isAddingNewAddress)}
-                    className="flex items-center gap-1 text-green-600 text-sm"
+                    className="flex items-center gap-1 text-brand-moss text-sm"
                   >
                     {isAddingNewAddress ? <X size={18} /> : <Plus size={18} />}
                     <span>{isAddingNewAddress ? "Cancel" : "New"}</span>
@@ -550,7 +550,7 @@ const CheckoutPage = () => {
                   <div className="space-y-4">
                     {/* Address Type */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-brand-earth mb-2">
                         Address Type
                       </label>
                       <div className="grid grid-cols-3 gap-2">
@@ -563,8 +563,8 @@ const CheckoutPage = () => {
                             }
                             className={`flex flex-col items-center justify-center p-2 rounded-lg border ${
                               formData.addressType === type.id
-                                ? "border-green-500 bg-green-50 text-green-700"
-                                : "border-gray-200"
+                                ? "border-brand-moss bg-brand-sand/70 text-brand-moss"
+                                : "border-brand-sage/30"
                             }`}
                           >
                             {type.icon}
@@ -577,7 +577,7 @@ const CheckoutPage = () => {
                     {/* Personal Details */}
                     <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-brand-earth mb-1">
                           First Name *
                         </label>
                         <input
@@ -590,7 +590,7 @@ const CheckoutPage = () => {
                         <AddressError field="firstName" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-brand-earth mb-1">
                           Last Name *
                         </label>
                         <input
@@ -605,7 +605,7 @@ const CheckoutPage = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-brand-earth mb-1">
                         Email *
                       </label>
                       <input
@@ -619,7 +619,7 @@ const CheckoutPage = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-brand-earth mb-1">
                         Phone *
                       </label>
                       <input
@@ -633,7 +633,7 @@ const CheckoutPage = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-brand-earth mb-1">
                         Address *
                       </label>
                       <textarea
@@ -648,7 +648,7 @@ const CheckoutPage = () => {
 
                     <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-brand-earth mb-1">
                           City *
                         </label>
                         <input
@@ -661,7 +661,7 @@ const CheckoutPage = () => {
                         <AddressError field="city" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-brand-earth mb-1">
                           State *
                         </label>
                         <input
@@ -676,7 +676,7 @@ const CheckoutPage = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-brand-earth mb-1">
                         Pincode *
                       </label>
                       <input
@@ -691,7 +691,7 @@ const CheckoutPage = () => {
 
                     <button
                       onClick={handleAddressSubmit}
-                      className="w-full py-3 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-lg"
+                      className="w-full py-3 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-lg"
                     >
                       Save Address
                     </button>
@@ -699,19 +699,19 @@ const CheckoutPage = () => {
                 ) : (
                   selectedAddress && (
                     <div className="mt-4">
-                      <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="p-3 bg-brand-sand/70 rounded-lg border border-green-200">
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="font-medium text-gray-900 text-sm">
+                            <p className="font-medium text-brand-moss text-sm">
                               Selected Address
                             </p>
-                            <p className="text-xs text-gray-600">
+                            <p className="text-xs text-brand-earth/75">
                               {selectedAddress.addressType}
                             </p>
                           </div>
                           <button
                             onClick={() => setIsAddingNewAddress(true)}
-                            className="text-green-600 text-sm"
+                            className="text-brand-moss text-sm"
                           >
                             Change
                           </button>
@@ -719,7 +719,7 @@ const CheckoutPage = () => {
                       </div>
                       <button
                         onClick={() => setStep(2)}
-                        className="w-full mt-4 py-3 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-lg"
+                        className="w-full mt-4 py-3 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-lg"
                       >
                         Continue to Payment
                       </button>
@@ -734,7 +734,7 @@ const CheckoutPage = () => {
           {step === 2 && (
             <div className="space-y-4">
               <div className="bg-white rounded-xl shadow-sm p-4">
-                <h3 className="font-bold text-gray-900 mb-4">Payment Method</h3>
+                <h3 className="font-bold text-brand-moss mb-4">Payment Method</h3>
 
                 <div className="space-y-3 mb-4">
                   {paymentMethods.map((method) => (
@@ -742,8 +742,8 @@ const CheckoutPage = () => {
                       key={method.id}
                       className={`flex items-start p-3 rounded-lg border-2 ${
                         paymentMethod === method.id
-                          ? "border-green-500 bg-green-50"
-                          : "border-gray-200"
+                          ? "border-brand-moss bg-brand-sand/70"
+                          : "border-brand-sage/30"
                       }`}
                     >
                       <input
@@ -751,15 +751,15 @@ const CheckoutPage = () => {
                         name="paymentMethod"
                         checked={paymentMethod === method.id}
                         onChange={() => setPaymentMethod(method.id)}
-                        className="mt-0.5 mr-3 text-green-600"
+                        className="mt-0.5 mr-3 text-brand-moss"
                       />
                       <div className="flex items-center flex-1">
-                        <div className="mr-3 text-gray-700">{method.icon}</div>
+                        <div className="mr-3 text-brand-earth">{method.icon}</div>
                         <div className="flex-1">
-                          <p className="font-medium text-gray-900 text-sm">
+                          <p className="font-medium text-brand-moss text-sm">
                             {method.name}
                           </p>
-                          <p className="text-xs text-gray-600">
+                          <p className="text-xs text-brand-earth/75">
                             {method.description}
                           </p>
                         </div>
@@ -776,10 +776,10 @@ const CheckoutPage = () => {
                         className="text-yellow-600 mt-0.5"
                       />
                       <div>
-                        <p className="font-medium text-gray-900 text-sm">
+                        <p className="font-medium text-brand-moss text-sm">
                           Cash on Delivery
                         </p>
-                        <p className="text-xs text-gray-600">
+                        <p className="text-xs text-brand-earth/75">
                           Additional ₹29 charges apply. Please keep exact change
                           ready.
                         </p>
@@ -791,14 +791,14 @@ const CheckoutPage = () => {
                 <div className="flex gap-3">
                   <button
                     onClick={() => setStep(1)}
-                    className="flex-1 py-2.5 border border-gray-300 text-gray-700 rounded-lg text-sm"
+                    className="flex-1 py-2.5 border border-brand-sage/40 text-brand-earth rounded-lg text-sm"
                   >
                     Back
                   </button>
                   <button
                     onClick={handlePayment}
                     disabled={loading || !selectedAddress}
-                    className="flex-1 py-2.5 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-lg disabled:opacity-50"
+                    className="flex-1 py-2.5 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-lg disabled:opacity-50"
                   >
                     {loading ? (
                       <span className="flex items-center justify-center gap-1">
@@ -818,32 +818,32 @@ const CheckoutPage = () => {
           {step === 3 && orderDetails && (
             <div className="bg-white rounded-xl shadow-sm p-4 text-center">
               <div className="w-16 h-16 mx-auto bg-gradient-to-br from-green-100 to-yellow-100 rounded-full flex items-center justify-center mb-4">
-                <Check size={32} className="text-green-600" />
+                <Check size={32} className="text-brand-moss" />
               </div>
 
-              <h2 className="text-xl font-bold text-gray-900 mb-2">
+              <h2 className="text-xl font-bold text-brand-moss mb-2">
                 Order Confirmed!
               </h2>
-              <p className="text-gray-600 mb-6 text-sm">
+              <p className="text-brand-earth/75 mb-6 text-sm">
                 Thank you for your purchase.
               </p>
 
-              <div className="bg-gray-50 rounded-lg p-3 mb-6">
+              <div className="bg-brand-sand/50 rounded-lg p-3 mb-6">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-600 text-sm">Order ID</span>
-                  <span className="font-bold text-gray-900 text-sm">
+                  <span className="text-brand-earth/75 text-sm">Order ID</span>
+                  <span className="font-bold text-brand-moss text-sm">
                     {orderDetails.id}
                   </span>
                 </div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-600 text-sm">Amount Paid</span>
-                  <span className="font-bold text-green-600 text-sm">
+                  <span className="text-brand-earth/75 text-sm">Amount Paid</span>
+                  <span className="font-bold text-brand-moss text-sm">
                     ₹{orderDetails.payment?.amount || calculateTotal()}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-gray-600 text-sm">Payment Method</span>
-                  <span className="font-medium text-gray-900 text-sm capitalize">
+                  <span className="text-brand-earth/75 text-sm">Payment Method</span>
+                  <span className="font-medium text-brand-moss text-sm capitalize">
                     {orderDetails.payment?.method || paymentMethod}
                   </span>
                 </div>
@@ -852,13 +852,13 @@ const CheckoutPage = () => {
               <div className="space-y-2">
                 <button
                   onClick={() => navigate("/")}
-                  className="w-full py-2.5 border border-green-600 text-green-600 rounded-lg text-sm"
+                  className="w-full py-2.5 border border-green-600 text-brand-moss rounded-lg text-sm"
                 >
                   Continue Shopping
                 </button>
                 <button
                   onClick={() => navigate(`/orders/${orderDetails.id}`)}
-                  className="w-full py-2.5 bg-green-600 text-white rounded-lg text-sm"
+                  className="w-full py-2.5 bg-brand-moss text-white rounded-lg text-sm"
                 >
                   View Order Details
                 </button>
@@ -872,22 +872,22 @@ const CheckoutPage = () => {
           <div className="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <div>
-                <p className="text-lg font-bold text-gray-900">
+                <p className="text-lg font-bold text-brand-moss">
                   ₹{calculateTotal()}
                 </p>
-                <p className="text-xs text-gray-600">{items.length} items</p>
+                <p className="text-xs text-brand-earth/75">{items.length} items</p>
               </div>
               <button
                 onClick={step === 1 ? () => setStep(2) : handlePayment}
                 disabled={step === 1 ? !selectedAddress : loading}
-                className="px-6 py-2.5 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-lg text-sm"
+                className="px-6 py-2.5 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-lg text-sm"
               >
                 {step === 1
                   ? "Continue to Payment"
                   : `Pay ₹${calculateTotal()}`}
               </button>
             </div>
-            <div className="flex items-center justify-center gap-4 text-xs text-gray-500">
+            <div className="flex items-center justify-center gap-4 text-xs text-brand-earth/60">
               <div className="flex items-center gap-1">
                 <ShieldCheck size={12} />
                 <span>Secure</span>
@@ -906,18 +906,18 @@ const CheckoutPage = () => {
       </div>
 
       {/* Desktop View */}
-      <div className="hidden lg:block min-h-screen bg-gradient-to-b from-gray-50 to-white pt-20">
+      <div className="hidden lg:block min-h-screen bg-brand-cream grain pt-20">
         <div className="max-w-7xl mx-auto px-4 py-8">
           {/* Desktop Header */}
           <div className="mb-8">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Checkout</h1>
-                <p className="text-gray-600">Complete your purchase</p>
+                <h1 className="text-2xl font-bold text-brand-moss">Checkout</h1>
+                <p className="text-brand-earth/75">Complete your purchase</p>
               </div>
               <button
                 onClick={() => navigate("/cart")}
-                className="flex items-center gap-2 text-gray-600 hover:text-green-600"
+                className="flex items-center gap-2 text-brand-earth/75 hover:text-brand-moss"
               >
                 <ArrowLeft size={18} />
                 Back to Cart
@@ -931,17 +931,17 @@ const CheckoutPage = () => {
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
                       step > index + 1
-                        ? "bg-green-500 border-green-500 text-white"
+                        ? "bg-brand-moss border-brand-moss text-white"
                         : step === index + 1
-                        ? "bg-white border-green-500 text-green-500"
-                        : "bg-white border-gray-300 text-gray-400"
+                        ? "bg-white border-brand-moss text-brand-moss"
+                        : "bg-white border-brand-sage/40 text-brand-earth/45"
                     }`}
                   >
                     {step > index + 1 ? <Check size={20} /> : index + 1}
                   </div>
                   <div
                     className={`ml-3 ${
-                      step >= index + 1 ? "text-gray-900" : "text-gray-400"
+                      step >= index + 1 ? "text-brand-moss" : "text-brand-earth/45"
                     }`}
                   >
                     <p className="font-medium">{label}</p>
@@ -950,7 +950,7 @@ const CheckoutPage = () => {
                   {index < 2 && (
                     <div
                       className={`w-24 h-1 mx-6 ${
-                        step > index + 1 ? "bg-green-500" : "bg-gray-300"
+                        step > index + 1 ? "bg-brand-moss" : "bg-brand-sand"
                       }`}
                     />
                   )}
@@ -968,36 +968,36 @@ const CheckoutPage = () => {
                   {/* Saved Addresses */}
                   {addresses.length > 0 && (
                     <div className="bg-white rounded-2xl shadow-sm p-6">
-                      <h3 className="text-lg font-bold text-gray-900 mb-4">Saved Addresses</h3>
+                      <h3 className="text-lg font-bold text-brand-moss mb-4">Saved Addresses</h3>
                       <div className="grid gap-4">
                         {addresses.map((address) => (
                           <div
                             key={address.id}
                             className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                               selectedAddress?.id === address.id
-                                ? "border-green-500 bg-green-50"
-                                : "border-gray-200 hover:border-green-300"
+                                ? "border-brand-moss bg-brand-sand/70"
+                                : "border-brand-sage/30 hover:border-green-300"
                             }`}
                             onClick={() => setSelectedAddress(address)}
                           >
                             <div className="flex justify-between items-start mb-2">
                               <div className="flex items-center gap-2">
-                                <span className="font-medium text-gray-900 capitalize">{address.addressType}</span>
+                                <span className="font-medium text-brand-moss capitalize">{address.addressType}</span>
                                 {address.isDefault && (
-                                  <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">Default</span>
+                                  <span className="px-2 py-0.5 bg-brand-sand text-brand-moss text-xs rounded-full">Default</span>
                                 )}
                               </div>
                               <button
                                 onClick={(e) => { e.stopPropagation(); deleteAddress(address.id); }}
-                                className="p-1 text-gray-400 hover:text-red-500"
+                                className="p-1 text-brand-earth/45 hover:text-red-500"
                               >
                                 <Trash2 size={16} />
                               </button>
                             </div>
-                            <p className="font-medium text-gray-900">{address.firstName} {address.lastName}</p>
-                            <p className="text-gray-600">{address.phone}</p>
-                            <p className="text-gray-600">{address.addressLine1 || address.address}</p>
-                            <p className="text-gray-600">{address.city}, {address.state} - {address.pincode}</p>
+                            <p className="font-medium text-brand-moss">{address.firstName} {address.lastName}</p>
+                            <p className="text-brand-earth/75">{address.phone}</p>
+                            <p className="text-brand-earth/75">{address.addressLine1 || address.address}</p>
+                            <p className="text-brand-earth/75">{address.city}, {address.state} - {address.pincode}</p>
                           </div>
                         ))}
                       </div>
@@ -1007,13 +1007,13 @@ const CheckoutPage = () => {
                   {/* Add New Address Form */}
                   <div className="bg-white rounded-2xl shadow-sm p-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-lg font-bold text-gray-900">
+                      <h3 className="text-lg font-bold text-brand-moss">
                         {addresses.length === 0 ? "Shipping Address" : "Add New Address"}
                       </h3>
                       {addresses.length > 0 && (
                         <button
                           onClick={() => setIsAddingNewAddress(!isAddingNewAddress)}
-                          className="flex items-center gap-1 text-green-600"
+                          className="flex items-center gap-1 text-brand-moss"
                         >
                           {isAddingNewAddress ? <X size={18} /> : <Plus size={18} />}
                           <span>{isAddingNewAddress ? "Cancel" : "Add New"}</span>
@@ -1025,7 +1025,7 @@ const CheckoutPage = () => {
                       <div className="space-y-4">
                         {/* Address Type */}
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">Address Type</label>
+                          <label className="block text-sm font-medium text-brand-earth mb-2">Address Type</label>
                           <div className="flex gap-3">
                             {addressTypes.map((type) => (
                               <button
@@ -1034,8 +1034,8 @@ const CheckoutPage = () => {
                                 onClick={() => setFormData({ ...formData, addressType: type.id })}
                                 className={`flex items-center gap-2 px-4 py-2 rounded-lg border-2 ${
                                   formData.addressType === type.id
-                                    ? "border-green-500 bg-green-50 text-green-700"
-                                    : "border-gray-200 hover:border-green-300"
+                                    ? "border-brand-moss bg-brand-sand/70 text-brand-moss"
+                                    : "border-brand-sage/30 hover:border-green-300"
                                 }`}
                               >
                                 {type.icon}
@@ -1048,7 +1048,7 @@ const CheckoutPage = () => {
                         {/* Name Fields */}
                         <div className="grid grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+                            <label className="block text-sm font-medium text-brand-earth mb-1">First Name *</label>
                             <input
                               type="text"
                               value={formData.firstName}
@@ -1058,7 +1058,7 @@ const CheckoutPage = () => {
                             <AddressError field="firstName" />
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+                            <label className="block text-sm font-medium text-brand-earth mb-1">Last Name *</label>
                             <input
                               type="text"
                               value={formData.lastName}
@@ -1072,7 +1072,7 @@ const CheckoutPage = () => {
                         {/* Contact Fields */}
                         <div className="grid grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                            <label className="block text-sm font-medium text-brand-earth mb-1">Email *</label>
                             <input
                               type="email"
                               value={formData.email}
@@ -1082,7 +1082,7 @@ const CheckoutPage = () => {
                             <AddressError field="email" />
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+                            <label className="block text-sm font-medium text-brand-earth mb-1">Phone *</label>
                             <input
                               type="tel"
                               value={formData.phone}
@@ -1095,7 +1095,7 @@ const CheckoutPage = () => {
 
                         {/* Address */}
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Address *</label>
+                          <label className="block text-sm font-medium text-brand-earth mb-1">Address *</label>
                           <textarea
                             value={formData.address}
                             onChange={(e) => updateAddressField('address', e.target.value)}
@@ -1108,7 +1108,7 @@ const CheckoutPage = () => {
                         {/* City, State, Pincode */}
                         <div className="grid grid-cols-3 gap-4">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">City *</label>
+                            <label className="block text-sm font-medium text-brand-earth mb-1">City *</label>
                             <input
                               type="text"
                               value={formData.city}
@@ -1118,7 +1118,7 @@ const CheckoutPage = () => {
                             <AddressError field="city" />
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">State *</label>
+                            <label className="block text-sm font-medium text-brand-earth mb-1">State *</label>
                             <input
                               type="text"
                               value={formData.state}
@@ -1128,7 +1128,7 @@ const CheckoutPage = () => {
                             <AddressError field="state" />
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Pincode *</label>
+                            <label className="block text-sm font-medium text-brand-earth mb-1">Pincode *</label>
                             <input
                               type="text"
                               value={formData.pincode}
@@ -1142,7 +1142,7 @@ const CheckoutPage = () => {
                         <button
                           onClick={handleAddressSubmit}
                           disabled={loading}
-                          className="w-full py-3 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-xl hover:shadow-lg transition-all disabled:opacity-50"
+                          className="w-full py-3 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-xl hover:shadow-lg transition-all disabled:opacity-50"
                         >
                           {loading ? "Saving..." : "Save & Continue"}
                         </button>
@@ -1152,7 +1152,7 @@ const CheckoutPage = () => {
                     {!isAddingNewAddress && addresses.length > 0 && selectedAddress && (
                       <button
                         onClick={() => setStep(2)}
-                        className="w-full py-3 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-xl hover:shadow-lg transition-all"
+                        className="w-full py-3 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-xl hover:shadow-lg transition-all"
                       >
                         Continue to Payment
                       </button>
@@ -1164,7 +1164,7 @@ const CheckoutPage = () => {
               {/* Step 2: Payment */}
               {step === 2 && (
                 <div className="bg-white rounded-2xl shadow-sm p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-6">Select Payment Method</h3>
+                  <h3 className="text-lg font-bold text-brand-moss mb-6">Select Payment Method</h3>
                   
                   <div className="space-y-4 mb-6">
                     {paymentMethods.map((method) => (
@@ -1172,8 +1172,8 @@ const CheckoutPage = () => {
                         key={method.id}
                         className={`flex items-center p-4 rounded-xl border-2 cursor-pointer transition-all ${
                           paymentMethod === method.id
-                            ? "border-green-500 bg-green-50"
-                            : "border-gray-200 hover:border-green-300"
+                            ? "border-brand-moss bg-brand-sand/70"
+                            : "border-brand-sage/30 hover:border-green-300"
                         }`}
                       >
                         <input
@@ -1181,12 +1181,12 @@ const CheckoutPage = () => {
                           name="paymentMethod"
                           checked={paymentMethod === method.id}
                           onChange={() => setPaymentMethod(method.id)}
-                          className="mr-4 text-green-600 w-5 h-5"
+                          className="mr-4 text-brand-moss w-5 h-5"
                         />
-                        <div className="mr-4 text-gray-700">{method.icon}</div>
+                        <div className="mr-4 text-brand-earth">{method.icon}</div>
                         <div className="flex-1">
-                          <p className="font-medium text-gray-900">{method.name}</p>
-                          <p className="text-sm text-gray-600">{method.description}</p>
+                          <p className="font-medium text-brand-moss">{method.name}</p>
+                          <p className="text-sm text-brand-earth/75">{method.description}</p>
                         </div>
                       </label>
                     ))}
@@ -1197,8 +1197,8 @@ const CheckoutPage = () => {
                       <div className="flex items-start gap-3">
                         <AlertCircle size={20} className="text-yellow-600 mt-0.5" />
                         <div>
-                          <p className="font-medium text-gray-900">Cash on Delivery</p>
-                          <p className="text-sm text-gray-600">Additional ₹29 charges apply. Please keep exact change ready.</p>
+                          <p className="font-medium text-brand-moss">Cash on Delivery</p>
+                          <p className="text-sm text-brand-earth/75">Additional ₹29 charges apply. Please keep exact change ready.</p>
                         </div>
                       </div>
                     </div>
@@ -1207,14 +1207,14 @@ const CheckoutPage = () => {
                   <div className="flex gap-4">
                     <button
                       onClick={() => setStep(1)}
-                      className="flex-1 py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-all"
+                      className="flex-1 py-3 border border-brand-sage/40 text-brand-earth rounded-xl hover:bg-brand-sand/50 transition-all"
                     >
                       Back to Address
                     </button>
                     <button
                       onClick={handlePayment}
                       disabled={loading || !selectedAddress}
-                      className="flex-1 py-3 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-xl hover:shadow-lg transition-all disabled:opacity-50"
+                      className="flex-1 py-3 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-xl hover:shadow-lg transition-all disabled:opacity-50"
                     >
                       {loading ? (
                         <span className="flex items-center justify-center gap-2">
@@ -1233,25 +1233,25 @@ const CheckoutPage = () => {
               {step === 3 && orderDetails && (
                 <div className="bg-white rounded-2xl shadow-sm p-8 text-center">
                   <div className="w-20 h-20 mx-auto bg-gradient-to-br from-green-100 to-yellow-100 rounded-full flex items-center justify-center mb-6">
-                    <Check size={40} className="text-green-600" />
+                    <Check size={40} className="text-brand-moss" />
                   </div>
                   
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Order Confirmed!</h2>
-                  <p className="text-gray-600 mb-8">Thank you for your purchase. Your order has been placed successfully.</p>
+                  <h2 className="text-2xl font-bold text-brand-moss mb-2">Order Confirmed!</h2>
+                  <p className="text-brand-earth/75 mb-8">Thank you for your purchase. Your order has been placed successfully.</p>
                   
-                  <div className="bg-gray-50 rounded-xl p-6 mb-8 text-left">
+                  <div className="bg-brand-sand/50 rounded-xl p-6 mb-8 text-left">
                     <div className="grid grid-cols-3 gap-4">
                       <div>
-                        <p className="text-sm text-gray-600">Order ID</p>
-                        <p className="font-bold text-gray-900">{orderDetails.id}</p>
+                        <p className="text-sm text-brand-earth/75">Order ID</p>
+                        <p className="font-bold text-brand-moss">{orderDetails.id}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600">Amount Paid</p>
-                        <p className="font-bold text-green-600">₹{orderDetails.payment?.amount || calculateTotal()}</p>
+                        <p className="text-sm text-brand-earth/75">Amount Paid</p>
+                        <p className="font-bold text-brand-moss">₹{orderDetails.payment?.amount || calculateTotal()}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600">Payment Method</p>
-                        <p className="font-medium text-gray-900 capitalize">{orderDetails.payment?.method || paymentMethod}</p>
+                        <p className="text-sm text-brand-earth/75">Payment Method</p>
+                        <p className="font-medium text-brand-moss capitalize">{orderDetails.payment?.method || paymentMethod}</p>
                       </div>
                     </div>
                   </div>
@@ -1259,13 +1259,13 @@ const CheckoutPage = () => {
                   <div className="flex gap-4">
                     <button
                       onClick={() => navigate("/")}
-                      className="flex-1 py-3 border border-green-600 text-green-600 rounded-xl hover:bg-green-50 transition-all"
+                      className="flex-1 py-3 border border-green-600 text-brand-moss rounded-xl hover:bg-brand-sand/70 transition-all"
                     >
                       Continue Shopping
                     </button>
                     <button
                       onClick={() => navigate(`/orders/${orderDetails.id}`)}
-                      className="flex-1 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all"
+                      className="flex-1 py-3 bg-brand-moss text-white rounded-xl hover:bg-brand-terracotta transition-all"
                     >
                       View Order Details
                     </button>
@@ -1277,7 +1277,7 @@ const CheckoutPage = () => {
             {/* Order Summary Sidebar */}
             <div className="lg:col-span-1">
               <div className="bg-white rounded-2xl shadow-sm p-6 sticky top-24">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Order Summary</h3>
+                <h3 className="text-lg font-bold text-brand-moss mb-4">Order Summary</h3>
                 
                 {/* Items List */}
                 <div className="space-y-3 mb-4 max-h-64 overflow-y-auto">
@@ -1289,10 +1289,10 @@ const CheckoutPage = () => {
                         className="w-12 h-12 rounded-lg object-cover"
                       />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">{item.productName || item.name}</p>
-                        <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
+                        <p className="text-sm font-medium text-brand-moss truncate">{item.productName || item.name}</p>
+                        <p className="text-xs text-brand-earth/60">Qty: {item.quantity}</p>
                       </div>
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-sm font-medium text-brand-moss">
                         ₹{((item.productPrice || item.price || 0) * item.quantity).toLocaleString()}
                       </p>
                     </div>
@@ -1300,45 +1300,45 @@ const CheckoutPage = () => {
                 </div>
                 
                 <div className="border-t pt-4 space-y-2">
-                  <div className="flex justify-between text-gray-600">
+                  <div className="flex justify-between text-brand-earth/75">
                     <span>Subtotal</span>
                     <span>₹{calculateSubtotal().toLocaleString()}</span>
                   </div>
                   {quote?.discount > 0 && (
-                    <div className="flex justify-between text-green-600">
+                    <div className="flex justify-between text-brand-moss">
                       <span>Discount</span>
                       <span>-₹{location.state.discount.toLocaleString()}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-gray-600">
+                  <div className="flex justify-between text-brand-earth/75">
                     <span>Delivery</span>
                     <span>{Number(quote?.shippingCharges ?? 0) === 0 ? "FREE" : `₹${quote.shippingCharges}`}</span>
                   </div>
                   {paymentMethod === "cod" && (
-                    <div className="flex justify-between text-gray-600">
+                    <div className="flex justify-between text-brand-earth/75">
                       <span>COD Charges</span>
                       <span>₹{quote?.codCharges ?? 29}</span>
                     </div>
                   )}
                   <div className="border-t pt-2 flex justify-between font-bold text-lg">
                     <span>Total</span>
-                    <span className="text-green-600">₹{calculateTotal().toLocaleString()}</span>
+                    <span className="text-brand-moss">₹{calculateTotal().toLocaleString()}</span>
                   </div>
                 </div>
                 
                 {/* Trust Badges */}
                 <div className="mt-6 pt-4 border-t">
-                  <div className="grid grid-cols-3 gap-2 text-center text-xs text-gray-500">
+                  <div className="grid grid-cols-3 gap-2 text-center text-xs text-brand-earth/60">
                     <div className="flex flex-col items-center gap-1">
-                      <ShieldCheck size={16} className="text-green-600" />
+                      <ShieldCheck size={16} className="text-brand-moss" />
                       <span>Secure</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
-                      <TruckIcon size={16} className="text-green-600" />
+                      <TruckIcon size={16} className="text-brand-moss" />
                       <span>Free Delivery</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
-                      <CheckCircle size={16} className="text-green-600" />
+                      <CheckCircle size={16} className="text-brand-moss" />
                       <span>30-Day Return</span>
                     </div>
                   </div>

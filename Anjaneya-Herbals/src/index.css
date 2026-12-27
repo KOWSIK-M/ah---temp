@@ -1,73 +1,156 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+/*
+  Anjaneya Herbals — design system
+  Editorial Ayurvedic apothecary: warm parchment, deep forest moss,
+  terracotta, antique gold. Fraunces (display serif) + Manrope (UI sans).
+  Token names (brand-*) are kept stable so every existing page inherits
+  the new palette without class changes.
+*/
 @theme {
-  /* Updated Natural Ayurvedic Color Palette */
-  --color-brand-sand: #E6E2D6;
-  --color-brand-cream: #F2F0E9;
-  --color-brand-terracotta: #C05621;
-  --color-brand-moss: #1E3A2F;
-  --color-brand-sage: #9CAF88;
-  --color-brand-clay: #D4A574;
-  --color-brand-earth: #3E2723;
-  --color-brand-olive: #6B8E23;
+  --color-brand-cream: #F6F0E2;      /* parchment page background */
+  --color-brand-sand: #EAE0C8;       /* warm sand surface */
+  --color-brand-moss: #17382B;       /* deep forest — primary */
+  --color-brand-green: #17382B;
+  --color-brand-black: #10231B;      /* ink */
+  --color-brand-sage: #7E9B7A;       /* muted sage */
+  --color-brand-terracotta: #B44A21; /* accent / CTA hover */
+  --color-brand-orange: #B44A21;
+  --color-brand-clay: #C99B5F;       /* soft clay */
+  --color-brand-yellow: #C9A227;     /* antique gold */
+  --color-brand-earth: #33241A;      /* warm brown text */
+  --color-brand-olive: #5F7434;
+  --color-brand-gray: #D9D1BE;       /* warm divider */
 
-  /* Legacy colors for compatibility */
-  --color-brand-yellow: #D6AD60;
-  --color-brand-orange: #C05621;
-  --color-brand-green: #1E3A2F;
-  --color-brand-black: #122620;
-  --color-brand-gray: #D4D4D8;
+  --font-sans: 'Manrope', ui-sans-system, system-ui, sans-serif;
+  --font-serif: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
 
-  --font-sans: 'Poppins', sans-serif;
-  --font-serif: 'Cormorant Garamond', serif;
+  --shadow-card: 0 10px 34px -14px rgb(23 56 43 / 0.22);
+  --shadow-card-hover: 0 26px 54px -22px rgb(23 56 43 / 0.38);
+  --shadow-lift: 0 34px 70px -30px rgb(16 35 27 / 0.5);
 }
-
-
 
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    /* Offset anchored sections below the fixed navbar */
+    scroll-padding-top: 5.5rem;
   }
+  /* Lenis owns smoothing on desktop pointers; native smooth would fight it */
+  html.lenis { scroll-behavior: auto; }
 
   body {
-    @apply bg-brand-cream text-brand-black;
+    @apply bg-brand-cream text-brand-black font-sans;
     margin: 0;
     min-width: 320px;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+
+  ::selection { background: #B44A21; color: #F6F0E2; }
 
   button, a, input, textarea, select {
     -webkit-tap-highlight-color: transparent;
   }
 
-  img {
-    max-width: 100%;
+  /* Visible, on-brand keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-terracotta);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: 700;
+  img { max-width: 100%; }
+
+  h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.01em; }
+
+  /* Prevent iOS focus-zoom on form fields */
+  @media (max-width: 640px) {
+    input, select, textarea { font-size: 16px; }
   }
 }
 
 @layer components {
-  .glass-effect {
-    @apply backdrop-blur-md bg-white/80 border border-white/20 shadow-lg;
-  }
-
+  /* ---- Buttons (44px+ touch targets) ---- */
   .btn-primary {
-    @apply px-6 py-3 bg-brand-terracotta text-white rounded-full hover:bg-brand-earth transition-all duration-300 font-medium shadow-md hover:shadow-lg;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-moss px-6 py-3 text-sm font-bold text-brand-cream transition-all duration-300 hover:bg-brand-terracotta active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 0 14px 30px -14px rgb(23 56 43 / 0.55);
+  }
+  .btn-accent {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-terracotta px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-brand-moss active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 0 14px 30px -14px rgb(180 74 33 / 0.6);
+  }
+  .btn-outline {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-brand-moss/35 px-6 py-3 text-sm font-bold text-brand-moss transition-all duration-300 hover:border-brand-moss hover:bg-brand-moss hover:text-brand-cream active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-yellow px-6 py-3 text-sm font-bold text-brand-black transition-all duration-300 hover:bg-brand-cream active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
-  .btn-secondary {
-    @apply px-6 py-3 border-2 border-brand-sage text-brand-sage rounded-full hover:bg-brand-sage hover:text-white transition-all duration-300 font-medium;
+  /* ---- Forms ---- */
+  .input-field {
+    @apply min-h-11 w-full rounded-xl border border-brand-sage/40 bg-white/90 px-4 py-3 text-brand-black placeholder:text-brand-earth/40 transition-all focus:border-brand-moss focus:outline-none focus:ring-2 focus:ring-brand-sage/40;
+  }
+  .field-error { @apply mt-1.5 text-xs font-medium text-red-700; }
+  .field-invalid { @apply border-red-500 bg-red-50/40 ring-2 ring-red-100; }
+
+  /* ---- Chips / eyebrows ---- */
+  .chip {
+    @apply inline-flex min-h-11 shrink-0 snap-start items-center gap-1.5 rounded-full border border-brand-moss/25 bg-white/70 px-4 py-2 text-[13px] font-bold text-brand-moss transition-all hover:border-brand-moss active:scale-[0.97];
+  }
+  .chip-active { @apply border-brand-moss bg-brand-moss text-brand-cream; }
+  .eyebrow {
+    @apply text-[11px] font-extrabold uppercase tracking-[0.32em] text-brand-terracotta;
+  }
+
+  /* ---- Surfaces ---- */
+  .surface-card {
+    @apply border border-brand-sage/25 bg-white/90;
+    box-shadow: var(--shadow-card);
+  }
+  .glass-effect {
+    @apply border border-white/50 bg-brand-cream/90 shadow-xl backdrop-blur-xl;
+  }
+
+  /*
+    Packet-photo stage: unifies the varied photo backgrounds of the 72
+    packets behind one warm sand backdrop with a soft vignette + inner
+    shadow, so every card reads as shot in the same apothecary light.
+  */
+  .packet-stage {
+    position: relative;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #FBF6E9 0%, #F1E7CF 55%, #E4D5B4 100%);
+  }
+  .packet-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 -28px 36px -24px rgb(51 36 26 / 0.35),
+                inset 0 0 0 1px rgb(51 36 26 / 0.06);
+  }
+  .packet-stage img {
+    /* Gentle warm grade so pink/white/patterned packet photos sit together */
+    filter: saturate(1.04) contrast(1.02) sepia(0.08);
+  }
+
+  /* Grain + botanical wash for section backgrounds */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
   }
 
   .botanical-section {
@@ -75,12 +158,11 @@
     isolation: isolate;
     overflow: hidden;
     background:
-      radial-gradient(ellipse 75px 34px at 4% 18%, rgb(156 175 136 / 0.18) 0 48%, transparent 50%),
-      radial-gradient(ellipse 95px 40px at 96% 72%, rgb(92 122 89 / 0.13) 0 48%, transparent 50%),
-      radial-gradient(circle at 82% 5%, rgb(214 173 96 / 0.12), transparent 24%),
-      linear-gradient(145deg, #f7f5ee 0%, #eef2e7 52%, #f2f0e9 100%);
+      radial-gradient(ellipse 75px 34px at 4% 18%, rgb(126 155 122 / 0.16) 0 48%, transparent 50%),
+      radial-gradient(ellipse 95px 40px at 96% 72%, rgb(126 155 122 / 0.12) 0 48%, transparent 50%),
+      radial-gradient(circle at 82% 5%, rgb(201 162 39 / 0.12), transparent 24%),
+      linear-gradient(150deg, #FAF4E6 0%, #F0EAD8 52%, #F6F0E2 100%);
   }
-
   .botanical-section::before,
   .botanical-section::after {
     content: '';
@@ -88,38 +170,40 @@
     z-index: -1;
     width: 180px;
     height: 76px;
-    border: 1px solid rgb(92 122 89 / 0.2);
+    border: 1px solid rgb(126 155 122 / 0.22);
     border-radius: 100% 0 100% 0;
     transform: rotate(-28deg);
     pointer-events: none;
   }
-
   .botanical-section::before { left: -75px; top: 14%; }
   .botanical-section::after { right: -78px; bottom: 12%; transform: rotate(152deg); }
 
-  .surface-card {
-    @apply bg-white/90 border border-brand-sage/25 shadow-[0_14px_45px_rgba(30,58,47,0.08)];
+  /* Range sliders (price filter) */
+  .range-brand {
+    @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-brand-sand;
   }
-
-  .field-error {
-    @apply mt-1.5 text-xs font-medium text-red-600;
+  .range-brand::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 26px;
+    width: 26px;
+    border-radius: 999px;
+    background: var(--color-brand-moss);
+    border: 3px solid #fff;
+    box-shadow: 0 4px 14px rgb(23 56 43 / 0.4);
   }
-
-  .field-invalid {
-    @apply border-red-500 bg-red-50/40 ring-2 ring-red-100;
+  .range-brand::-moz-range-thumb {
+    height: 22px;
+    width: 22px;
+    border-radius: 999px;
+    background: var(--color-brand-moss);
+    border: 3px solid #fff;
+    box-shadow: 0 4px 14px rgb(23 56 43 / 0.4);
   }
-
-
-}
-/* Add to your existing CSS */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
 
 .line-clamp-2 {
   display: -webkit-box;
@@ -128,37 +212,24 @@
   overflow: hidden;
 }
 
-.prose {
-  line-height: 1.6;
-}
+.prose { line-height: 1.65; }
+.prose ul { list-style-type: disc; padding-left: 1.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+.prose li { margin-bottom: 0.25rem; }
 
-.prose ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-}
+* { box-sizing: border-box; }
 
-.prose li {
-  margin-bottom: 0.25rem;
-}
-
-/* Smooth transitions */
-* {
-  box-sizing: border-box;
-}
-
-/* Responsive adjustments */
 @media (max-width: 768px) {
-  .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  
-  .sticky {
-    position: static;
-  }
+  .container { padding-left: 1rem; padding-right: 1rem; }
 }
+
+/* Homepage marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 36s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Filter drawer slide-in (AllProductsPage mobile filters) */
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.animate-slideInRight { animation: slideInRight 0.3s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -167,9 +238,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .marquee-track { animation: none; }
 }
-
-/* Homepage marquee */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 36s linear infinite; }
-.marquee-track:hover { animation-play-state: paused; }

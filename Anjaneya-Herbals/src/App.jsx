@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect, useRef } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
@@ -51,6 +51,37 @@ const PageLoader = () => (
 
 function App() {
   const location = useLocation();
+  const lenisRef = useRef(null);
+
+  // Lenis smooth scroll — fine pointers (desktop) only. Touch devices keep
+  // native momentum scrolling; reduced-motion users are never hijacked.
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let rafId;
+    let lenis;
+    let cancelled = false;
+    import('lenis').then(({ default: Lenis }) => {
+      if (cancelled) return;
+      lenis = new Lenis({ duration: 1.15, anchors: { offset: -88 } });
+      lenisRef.current = lenis;
+      const raf = (time) => { lenis.raf(time); rafId = requestAnimationFrame(raf); };
+      rafId = requestAnimationFrame(raf);
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      lenis?.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Route changes start at the top (hash links keep their anchor target).
+  useEffect(() => {
+    if (location.hash) return;
+    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
   return (
     <AuthProvider>
       <CartProvider>
@@ -74,7 +105,7 @@ function App() {
 
             {/* Main Site Routes */}
             <Route path="/*" element={
-              <div className="min-h-screen bg-gray-50 flex flex-col">
+              <div className="min-h-screen bg-brand-cream flex flex-col">
                 <Navbar />
                 <main className="flex-1">
                   <Routes>
@@ -125,9 +156,9 @@ function App() {
                   position="top-right"
                   toastOptions={{
                     duration: 4000,
-                    style: { background: '#1A1A1A', color: '#fff', border: '1px solid #5C7A59' },
-                    success: { duration: 3000, iconTheme: { primary: '#5C7A59', secondary: '#fff' } },
-                    error: { duration: 4000, style: { border: '1px solid #B3543D' }, iconTheme: { primary: '#B3543D', secondary: '#fff' } },
+                    style: { background: '#17382B', color: '#F6F0E2', border: '1px solid #7E9B7A', borderRadius: '14px', fontFamily: 'Manrope, sans-serif' },
+                    success: { duration: 3000, iconTheme: { primary: '#C9A227', secondary: '#17382B' } },
+                    error: { duration: 4000, style: { border: '1px solid #B44A21' }, iconTheme: { primary: '#B44A21', secondary: '#fff' } },
                   }}
                 />
                 {location.pathname === '/' && (

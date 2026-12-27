@@ -97,30 +97,30 @@ const ReviewForm = ({ productId, onSubmitted }) => {
             <h3 className="font-serif text-xl font-bold text-brand-black">Your Review</h3>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Rating *</label>
+                <label className="block text-sm font-medium text-brand-earth mb-1">Rating *</label>
                 <StarInput value={rating} onChange={setRating} />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                <label className="block text-sm font-medium text-brand-earth mb-1">Title</label>
                 <input
                     type="text"
                     value={title}
                     onChange={e => setTitle(e.target.value)}
                     placeholder="Summarise your experience (optional)"
                     maxLength={120}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta/50"
+                    className="w-full border border-brand-sage/40 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta/50"
                 />
             </div>
 
             <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Review *</label>
+                <label className="block text-sm font-medium text-brand-earth mb-1">Review *</label>
                 <textarea
                     value={body}
                     onChange={e => setBody(e.target.value)}
                     placeholder="Share your experience with this product..."
                     rows={4}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta/50 resize-none"
+                    className="w-full border border-brand-sage/40 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta/50 resize-none"
                 />
             </div>
 
@@ -136,7 +136,7 @@ const ReviewForm = ({ productId, onSubmitted }) => {
                 <button
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="px-6 py-2.5 border border-gray-300 rounded-xl text-gray-600 hover:bg-gray-50 transition-colors"
+                    className="px-6 py-2.5 border border-brand-sage/40 rounded-xl text-brand-earth/75 hover:bg-brand-sand/50 transition-colors"
                 >
                     Cancel
                 </button>
@@ -246,8 +246,8 @@ const ProductReviews = ({ productId }) => {
                 <div className="lg:col-span-1 space-y-6">
                     {loadingSummary ? (
                         <div className="animate-pulse space-y-3">
-                            <div className="h-16 bg-gray-200 rounded-xl" />
-                            <div className="h-32 bg-gray-200 rounded-xl" />
+                            <div className="h-16 bg-brand-sand rounded-xl" />
+                            <div className="h-32 bg-brand-sand rounded-xl" />
                         </div>
                     ) : summary ? (
                         <>
@@ -257,7 +257,7 @@ const ProductReviews = ({ productId }) => {
                                     {(summary.averageRating || 0).toFixed(1)}
                                 </div>
                                 <StarDisplay value={summary.averageRating || 0} size={22} />
-                                <p className="text-gray-500 text-sm mt-2">
+                                <p className="text-brand-earth/60 text-sm mt-2">
                                     {(summary.totalReviews || 0).toLocaleString()} review{summary.totalReviews !== 1 ? 's' : ''}
                                 </p>
                             </div>
@@ -274,18 +274,18 @@ const ProductReviews = ({ productId }) => {
                                             key={stars}
                                             onClick={() => setRatingFilter(ratingFilter == stars ? '' : String(stars))}
                                             className={`flex items-center w-full gap-2 rounded-lg px-2 py-1 transition-colors ${
-                                                ratingFilter == stars ? 'bg-yellow-50 ring-1 ring-yellow-300' : 'hover:bg-gray-50'
+                                                ratingFilter == stars ? 'bg-yellow-50 ring-1 ring-yellow-300' : 'hover:bg-brand-sand/50'
                                             }`}
                                         >
-                                            <span className="text-sm w-3 text-gray-600">{stars}</span>
+                                            <span className="text-sm w-3 text-brand-earth/75">{stars}</span>
                                             <Star size={13} className="fill-yellow-400 text-yellow-400 flex-shrink-0" />
-                                            <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                            <div className="flex-1 h-2 bg-brand-sand rounded-full overflow-hidden">
                                                 <div
                                                     className="h-full bg-yellow-400 rounded-full transition-all duration-500"
                                                     style={{ width: `${pct}%` }}
                                                 />
                                             </div>
-                                            <span className="text-xs text-gray-500 w-8 text-right">{count}</span>
+                                            <span className="text-xs text-brand-earth/60 w-8 text-right">{count}</span>
                                         </button>
                                     );
                                 })}
@@ -298,10 +298,10 @@ const ProductReviews = ({ productId }) => {
                         <ReviewForm productId={productId} onSubmitted={onReviewSubmitted} />
                     )}
                     {user && summary?.currentUserReviewed && (
-                        <p className="text-sm text-gray-500 italic">You've already reviewed this product.</p>
+                        <p className="text-sm text-brand-earth/60 italic">You've already reviewed this product.</p>
                     )}
                     {!user && (
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-brand-earth/60">
                             <a href="/login" className="text-brand-terracotta font-medium hover:underline">Log in</a> to write a review.
                         </p>
                     )}
@@ -318,7 +318,7 @@ const ProductReviews = ({ productId }) => {
                                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
                                     sort === s
                                         ? 'bg-brand-terracotta text-white'
-                                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                        : 'bg-brand-sand/70 text-brand-earth/75 hover:bg-brand-sand'
                                 }`}
                             >
                                 {s === 'recent' ? 'Most Recent' : 'Most Helpful'}
@@ -338,14 +338,14 @@ const ProductReviews = ({ productId }) => {
                         <div className="space-y-4">
                             {[...Array(3)].map((_, i) => (
                                 <div key={i} className="animate-pulse border-b pb-6">
-                                    <div className="h-4 bg-gray-200 rounded w-1/3 mb-2" />
-                                    <div className="h-3 bg-gray-200 rounded w-1/4 mb-3" />
-                                    <div className="h-16 bg-gray-200 rounded" />
+                                    <div className="h-4 bg-brand-sand rounded w-1/3 mb-2" />
+                                    <div className="h-3 bg-brand-sand rounded w-1/4 mb-3" />
+                                    <div className="h-16 bg-brand-sand rounded" />
                                 </div>
                             ))}
                         </div>
                     ) : reviews.length === 0 ? (
-                        <div className="text-center py-16 text-gray-400">
+                        <div className="text-center py-16 text-brand-earth/45">
                             <Star size={40} className="mx-auto mb-3 opacity-30" />
                             <p className="font-medium">No reviews yet</p>
                             <p className="text-sm mt-1">Be the first to share your experience!</p>
@@ -361,7 +361,7 @@ const ProductReviews = ({ productId }) => {
                                     className="space-y-6"
                                 >
                                     {reviews.map((review) => (
-                                        <div key={review.id} className="border-b border-gray-100 pb-6">
+                                        <div key={review.id} className="border-b border-brand-sage/20 pb-6">
                                             <div className="flex items-start justify-between mb-1">
                                                 <div className="flex items-center gap-2">
                                                     {/* Avatar initial */}
@@ -370,9 +370,9 @@ const ProductReviews = ({ productId }) => {
                                                     </div>
                                                     <div>
                                                         <div className="flex items-center gap-2">
-                                                            <span className="font-semibold text-sm text-gray-900">{review.userName}</span>
+                                                            <span className="font-semibold text-sm text-brand-moss">{review.userName}</span>
                                                             {review.verifiedPurchase && (
-                                                                <span className="flex items-center gap-1 text-xs text-green-600 font-medium">
+                                                                <span className="flex items-center gap-1 text-xs text-brand-moss font-medium">
                                                                     <CheckCircle size={12} />
                                                                     Verified Purchase
                                                                 </span>
@@ -381,7 +381,7 @@ const ProductReviews = ({ productId }) => {
                                                         <div className="flex items-center gap-2 mt-0.5">
                                                             <StarDisplay value={review.rating} size={13} />
                                                             {review.title && (
-                                                                <span className="text-sm font-medium text-gray-800">
+                                                                <span className="text-sm font-medium text-brand-earth">
                                                                     {review.title}
                                                                 </span>
                                                             )}
@@ -389,7 +389,7 @@ const ProductReviews = ({ productId }) => {
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-2 flex-shrink-0">
-                                                    <span className="text-xs text-gray-400">
+                                                    <span className="text-xs text-brand-earth/45">
                                                         {review.createdAt
                                                             ? new Date(review.createdAt).toLocaleDateString('en-IN', {
                                                                 day: 'numeric', month: 'short', year: 'numeric'
@@ -399,7 +399,7 @@ const ProductReviews = ({ productId }) => {
                                                     {user && user.id === review.userId && (
                                                         <button
                                                             onClick={() => handleDelete(review.id)}
-                                                            className="p-1 text-gray-400 hover:text-red-500 transition-colors"
+                                                            className="p-1 text-brand-earth/45 hover:text-red-500 transition-colors"
                                                             title="Delete review"
                                                         >
                                                             <Trash2 size={14} />
@@ -408,15 +408,15 @@ const ProductReviews = ({ productId }) => {
                                                 </div>
                                             </div>
 
-                                            <p className="text-gray-700 text-sm leading-relaxed mt-3 ml-11">
+                                            <p className="text-brand-earth text-sm leading-relaxed mt-3 ml-11">
                                                 {review.body}
                                             </p>
 
                                             <div className="flex items-center gap-3 mt-3 ml-11">
-                                                <span className="text-xs text-gray-500">Helpful?</span>
+                                                <span className="text-xs text-brand-earth/60">Helpful?</span>
                                                 <button
                                                     onClick={() => handleHelpful(review.id)}
-                                                    className="flex items-center gap-1 text-xs text-gray-500 hover:text-brand-terracotta transition-colors"
+                                                    className="flex items-center gap-1 text-xs text-brand-earth/60 hover:text-brand-terracotta transition-colors"
                                                 >
                                                     <ThumbsUp size={13} />
                                                     {review.helpfulCount > 0 && (
@@ -433,21 +433,21 @@ const ProductReviews = ({ productId }) => {
                             {/* Pagination */}
                             {totalPages > 1 && (
                                 <div className="flex items-center justify-between mt-8">
-                                    <span className="text-sm text-gray-500">
+                                    <span className="text-sm text-brand-earth/60">
                                         Page {page + 1} of {totalPages} &nbsp;·&nbsp; {totalElements} reviews
                                     </span>
                                     <div className="flex gap-2">
                                         <button
                                             onClick={() => setPage(p => p - 1)}
                                             disabled={page === 0}
-                                            className="p-2 rounded-lg border border-gray-200 disabled:opacity-40 hover:bg-gray-50 transition-colors"
+                                            className="p-2 rounded-lg border border-brand-sage/30 disabled:opacity-40 hover:bg-brand-sand/50 transition-colors"
                                         >
                                             <ChevronLeft size={16} />
                                         </button>
                                         <button
                                             onClick={() => setPage(p => p + 1)}
                                             disabled={page >= totalPages - 1}
-                                            className="p-2 rounded-lg border border-gray-200 disabled:opacity-40 hover:bg-gray-50 transition-colors"
+                                            className="p-2 rounded-lg border border-brand-sage/30 disabled:opacity-40 hover:bg-brand-sand/50 transition-colors"
                                         >
                                             <ChevronRight size={16} />
                                         </button>

@@ -24,19 +24,21 @@ const Navbar = () => {
 
     const menuItems = [
         { label: 'HOME', href: '/' },
-        { 
-            label: 'SHOPS', 
-            href: '/#products',
+        {
+            label: 'SHOP',
+            href: '/products',
             dropdown: [
-                { label: 'Spices (Premium)', href: '/category/spices' },
-                { label: 'Herbal Powders', href: '/category/herbal-powders' },
+                { label: 'Health & Wellness', href: '/category/health-wellness' },
                 { label: 'Hair Care', href: '/category/hair-care' },
-                { label: 'Wellness', href: '/category/wellness' },
-                { label: 'Dry Fruits', href: '/category/dry-fruits' }
+                { label: 'Face Care', href: '/category/face-care' },
+                { label: 'Body Care', href: '/category/body-care' },
+                { label: 'Spices', href: '/category/spices' },
+                { label: 'Dry Fruits', href: '/category/dry-fruits' },
+                { label: 'All Products', href: '/products' }
             ]
         },
-        { label: 'SPICES', href: '/category/spices' },
-        { label: 'HERBAL POWDERS', href: '/category/herbal-powders' },
+        { label: 'HEALTH', href: '/category/health-wellness' },
+        { label: 'HAIR CARE', href: '/category/hair-care' },
         { label: 'ABOUT', href: '/about' },
         { label: 'CONTACT', href: '/contact' },
     ];
@@ -62,7 +64,7 @@ const Navbar = () => {
     };
 
     return (
-        <nav className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ${scrolled ? 'bg-brand-cream/95 backdrop-blur-xl border-brand-sage/30 shadow-lg py-2' : 'bg-brand-cream/90 backdrop-blur-md border-brand-sage/20 py-2.5 sm:py-3'}`}>
+        <nav className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ${scrolled ? 'bg-brand-cream/95 backdrop-blur-xl border-brand-yellow/40 shadow-[0_16px_40px_-24px_rgba(23,56,43,0.45)] py-1.5' : 'bg-brand-cream/85 backdrop-blur-md border-brand-sage/20 py-2 sm:py-2.5'}`}>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
@@ -90,11 +92,11 @@ const Navbar = () => {
                                 </div>
                             </div>
                             <div className="flex flex-col min-w-0">
-                                <h1 className="text-base sm:text-xl font-serif font-bold text-brand-earth group-hover:text-brand-terracotta transition-colors whitespace-nowrap">
+                                <h1 className="text-base sm:text-xl font-serif font-semibold text-brand-moss group-hover:text-brand-terracotta transition-colors whitespace-nowrap">
                                     Anjaneya Herbals
                                 </h1>
-                                <span className="hidden min-[380px]:block text-[9px] sm:text-xs text-brand-sage font-medium tracking-[0.16em] whitespace-nowrap">
-                                    Pure • Traditional • Natural
+                                <span className="hidden min-[380px]:block text-[9px] sm:text-xs text-brand-terracotta font-bold tracking-[0.22em] uppercase whitespace-nowrap">
+                                    Ayurvedic Apothecary
                                 </span>
                             </div>
                         </motion.div>
@@ -108,20 +110,20 @@ const Navbar = () => {
                                 <Link
                                     to={item.href}
                                     onClick={(e) => handleProductClick(e, item.href)}
-                                    className="px-4 py-2 text-sm font-medium text-brand-black hover:text-brand-terracotta transition-colors flex items-center"
+                                    className="px-3.5 py-2.5 text-[13px] font-extrabold tracking-[0.14em] text-brand-moss hover:text-brand-terracotta transition-colors flex items-center"
                                 >
                                     {item.label}
                                     {item.dropdown && <ChevronDown size={16} className="ml-1" />}
                                 </Link>
 
                                 {item.dropdown && (
-                                    <div className={`absolute top-full left-0 w-48 pt-2 transition-all duration-300 ${isDropdownOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+                                    <div className={`absolute top-full left-0 w-56 pt-2 transition-all duration-300 ${isDropdownOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                                         <div className="glass-effect rounded-xl p-3 shadow-2xl border border-white/20">
                                             {item.dropdown.map((subItem) => (
                                                 <Link
                                                     key={subItem.label}
                                                     to={subItem.href}
-                                                    className="block px-4 py-2 text-sm text-brand-black hover:bg-brand-sand hover:text-brand-terracotta rounded-lg transition-all"
+                                                    className="block px-4 py-2.5 text-sm font-semibold text-brand-moss hover:bg-brand-sand hover:text-brand-terracotta rounded-lg transition-all"
                                                     onClick={() => setIsDropdownOpen(false)}
                                                 >
                                                     {subItem.label}
@@ -137,11 +139,11 @@ const Navbar = () => {
                     </div>
 
                     {/* Action Icons */}
-                    <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-1 sm:space-x-2">
                         <motion.button
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.95 }}
-                            className="hidden sm:block p-2 rounded-full hover:bg-brand-sand transition-colors"
+                            className="hidden sm:grid h-11 w-11 place-items-center rounded-full hover:bg-brand-sand transition-colors" aria-label="Search products"
                             onClick={() => {
                                 // Implement search functionality
                                 navigate('/products');
@@ -155,7 +157,7 @@ const Navbar = () => {
                             {isAuthenticated ? (
                                 <div className="relative group">
                                     <button
-                                        className="p-2 rounded-full hover:bg-brand-sand transition-colors flex items-center"
+                                        className="grid h-11 w-11 place-items-center rounded-full hover:bg-brand-sand transition-colors" aria-label="Your account" aria-haspopup="menu"
                                         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                                     >
                                         <User size={20} className="text-brand-earth" />
@@ -211,7 +213,7 @@ const Navbar = () => {
                             ) : (
                                 <Link
                                     to="/login"
-                                    className="p-2 rounded-full hover:bg-brand-sand transition-colors flex items-center text-brand-earth"
+                                    className="grid h-11 w-11 place-items-center rounded-full hover:bg-brand-sand transition-colors text-brand-earth" aria-label="Sign in"
                                 >
                                     <User size={20} />
                                 </Link>
@@ -219,11 +221,11 @@ const Navbar = () => {
                         </div>
 
                         {/* Cart */}
-                        <Link to="/cart" className="relative">
+                        <Link to="/cart" className="relative" aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : 'Cart'}>
                             <motion.button
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="p-2 rounded-full hover:bg-brand-sand transition-colors"
+                                className="grid h-11 w-11 place-items-center rounded-full hover:bg-brand-sand transition-colors"
                             >
                                 <ShoppingBag size={20} className="text-brand-earth" />
                             </motion.button>
@@ -231,7 +233,7 @@ const Navbar = () => {
                                 <motion.span
                                     initial={{ scale: 0 }}
                                     animate={{ scale: 1 }}
-                                    className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center"
+                                    className="absolute -top-0.5 -right-0.5 bg-brand-terracotta text-white text-[11px] font-extrabold min-w-5 h-5 px-1 rounded-full flex items-center justify-center ring-2 ring-brand-cream"
                                 >
                                     {cartCount > 99 ? '99+' : cartCount}
                                 </motion.span>
@@ -241,7 +243,7 @@ const Navbar = () => {
                         {/* Mobile Menu Button */}
                         <button
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            className="lg:hidden p-2 rounded-lg hover:bg-brand-sand transition-colors"
+                            className="lg:hidden grid h-11 w-11 place-items-center rounded-full hover:bg-brand-sand transition-colors" aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMenuOpen}
                         >
                             {isMenuOpen ? (
                                 <X size={24} className="text-brand-earth" />
@@ -260,11 +262,11 @@ const Navbar = () => {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="lg:hidden fixed inset-0 top-20 bg-white z-40"
+                        className="lg:hidden fixed inset-0 top-[68px] bg-brand-cream z-40"
                     >
                         <div className="h-full overflow-y-auto">
                             {/* User Info in Mobile Menu */}
-                            <div className="p-4 border-b bg-brand-sand">
+                            <div className="p-4 border-b border-brand-sage/25 bg-brand-sand/60">
                                 {isAuthenticated ? (
                                     <div>
                                         <p className="font-bold text-brand-earth">Welcome, {user?.name}</p>
@@ -274,14 +276,14 @@ const Navbar = () => {
                                     <div className="flex space-x-3">
                                         <Link
                                             to="/login"
-                                            className="flex-1 py-2 text-center border border-brand-terracotta text-brand-terracotta rounded-lg hover:bg-brand-terracotta hover:text-white transition-colors"
+                                            className="flex-1 inline-flex min-h-11 items-center justify-center border border-brand-moss text-brand-moss font-bold rounded-full hover:bg-brand-moss hover:text-brand-cream transition-colors"
                                             onClick={() => setIsMenuOpen(false)}
                                         >
                                             Login
                                         </Link>
                                         <Link
                                             to="/register"
-                                            className="flex-1 py-2 text-center bg-brand-terracotta text-white rounded-lg hover:bg-brand-earth transition-colors"
+                                            className="flex-1 inline-flex min-h-11 items-center justify-center bg-brand-moss text-brand-cream font-bold rounded-full hover:bg-brand-terracotta transition-colors"
                                             onClick={() => setIsMenuOpen(false)}
                                         >
                                             Register
@@ -300,7 +302,7 @@ const Navbar = () => {
                                                 setIsMenuOpen(false);
                                                 handleProductClick({ preventDefault: () => { } }, item.href);
                                             }}
-                                            className="block py-3 px-4 rounded-xl text-brand-black hover:bg-brand-sand hover:text-brand-terracotta transition-colors font-semibold text-lg"
+                                            className="block py-3 px-4 rounded-2xl font-serif text-2xl font-semibold text-brand-moss hover:bg-brand-sand hover:text-brand-terracotta transition-colors"
                                         >
                                             {item.label}
                                         </Link>
@@ -313,7 +315,7 @@ const Navbar = () => {
                                                         key={subItem.label}
                                                         to={subItem.href}
                                                         onClick={() => setIsMenuOpen(false)}
-                                                        className="block py-3 px-4 text-base text-brand-sage hover:text-brand-terracotta transition-colors"
+                                                        className="flex min-h-11 items-center py-2 px-4 text-[15px] font-semibold text-brand-earth/75 hover:text-brand-terracotta transition-colors"
                                                     >
                                                         {subItem.label}
                                                     </Link>
@@ -366,14 +368,14 @@ const Navbar = () => {
                             <div className="p-4 border-t">
                                 <Link
                                     to="/cart"
-                                    className="flex items-center justify-between py-3 px-4 rounded-lg bg-brand-sand hover:bg-brand-sage/10 transition-colors"
+                                    className="flex min-h-12 items-center justify-between py-3 px-5 rounded-full bg-brand-moss text-brand-cream hover:bg-brand-terracotta transition-colors"
                                     onClick={() => setIsMenuOpen(false)}
                                 >
                                     <span className="font-medium">View Cart</span>
                                     <div className="flex items-center">
                                         <ShoppingBag size={20} className="mr-2" />
                                         {cartCount > 0 && (
-                                            <span className="bg-red-500 text-white text-xs px-2 py-1 rounded-full">
+                                            <span className="bg-brand-terracotta text-white text-xs font-bold px-2.5 py-1 rounded-full">
                                                 {cartCount} items
                                             </span>
                                         )}

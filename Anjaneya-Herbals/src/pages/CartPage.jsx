@@ -169,10 +169,10 @@ const CartPage = () => {
         className="max-w-md w-full text-center px-4"
       >
         <div className="w-24 h-24 mx-auto bg-gradient-to-br from-green-50 to-yellow-50 rounded-full flex items-center justify-center mb-4">
-          <ShoppingBag size={48} className="text-green-500" />
+          <ShoppingBag size={48} className="text-brand-moss" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h2>
-        <p className="text-gray-600 mb-6">
+        <h2 className="text-2xl font-bold text-brand-moss mb-2">Your cart is empty</h2>
+        <p className="text-brand-earth/75 mb-6">
           Looks like you haven't added any items to your cart yet
         </p>
         <div className="space-y-3">
@@ -180,7 +180,7 @@ const CartPage = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('/')}
-            className="w-full py-3 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-medium rounded-xl shadow-md"
+            className="w-full py-3 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-medium rounded-xl shadow-md"
           >
             <Home size={20} className="inline mr-2 -mt-1" />
             Continue Shopping
@@ -189,7 +189,7 @@ const CartPage = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('/category/best-sellers')}
-            className="w-full py-3 border border-green-500 text-green-600 font-medium rounded-xl hover:bg-green-50"
+            className="w-full py-3 border border-brand-moss text-brand-moss font-medium rounded-xl hover:bg-brand-sand/70"
           >
             View Best Sellers
           </motion.button>
@@ -204,22 +204,22 @@ const CartPage = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50 pt-4 pb-24">
+      <div className="min-h-screen bg-brand-sand/50 pt-4 pb-24">
         {/* Mobile Header */}
         <div className="bg-white shadow-sm px-4 py-3 mb-4">
           <div className="flex items-center justify-between">
             <button
               onClick={() => navigate(-1)}
-              className="p-2 -ml-2 rounded-lg hover:bg-gray-100"
+              className="p-2 -ml-2 rounded-lg hover:bg-brand-sand/70"
             >
               <ArrowLeft size={20} />
             </button>
-            <h1 className="text-lg font-bold text-gray-900">Shopping Cart</h1>
+            <h1 className="text-lg font-bold text-brand-moss">Shopping Cart</h1>
             <div className="w-10"></div>
           </div>
-          <p className="text-sm text-gray-600 text-center mt-1">
+          <p className="text-sm text-brand-earth/75 text-center mt-1">
             {cartItems.length} item{cartItems.length !== 1 ? 's' : ''} • 
-            <span className="font-medium text-green-600 ml-2">
+            <span className="font-medium text-brand-moss ml-2">
               ₹{calculateTotal().toLocaleString()}
             </span>
           </p>
@@ -241,7 +241,7 @@ const CartPage = () => {
                 <div key={itemId} className="bg-white rounded-xl shadow-sm p-3">
                   <div className="flex gap-3">
                     {/* Product Image */}
-                    <div className="w-20 h-20 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                    <div className="w-20 h-20 rounded-lg overflow-hidden bg-brand-sand/70 flex-shrink-0">
                       <img
                         src={productImage}
                         alt={productName}
@@ -253,17 +253,17 @@ const CartPage = () => {
                     <div className="flex-1">
                       <Link
                         to={`/product/${productId}`}
-                        className="font-medium text-gray-900 line-clamp-2 text-sm"
+                        className="font-medium text-brand-moss line-clamp-2 text-sm"
                       >
                         {productName}
                       </Link>
                       
                       <div className="mt-1">
-                        <span className="text-base font-bold text-gray-900">
+                        <span className="text-base font-bold text-brand-moss">
                           ₹{productPrice.toLocaleString()}
                         </span>
                         {item.originalPrice && item.originalPrice > productPrice && (
-                          <span className="text-xs text-gray-500 line-through ml-2">
+                          <span className="text-xs text-brand-earth/60 line-through ml-2">
                             ₹{item.originalPrice.toLocaleString()}
                           </span>
                         )}
@@ -272,7 +272,7 @@ const CartPage = () => {
                       {/* Stock Status */}
                       <div className="mt-2">
                         {maxStock - item.quantity > 10 ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">
+                          <span className="inline-flex items-center gap-1 px-2 py-1 bg-brand-sand text-brand-moss text-xs rounded-full">
                             <CheckCircle size={10} />
                             In Stock
                           </span>
@@ -286,11 +286,11 @@ const CartPage = () => {
 
                       {/* Quantity Controls */}
                       <div className="mt-3 flex items-center justify-between">
-                        <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
+                        <div className="flex items-center border border-brand-sage/40 rounded-lg overflow-hidden">
                           <button
                             onClick={() => handleUpdateQuantity(itemId, item.quantity - 1)}
                             disabled={updating === itemId || item.quantity <= 1}
-                            className="px-3 py-1 bg-gray-50 text-gray-700 disabled:opacity-50"
+                            className="px-3 py-1 bg-brand-sand/50 text-brand-earth disabled:opacity-50"
                           >
                             <Minus size={16} />
                           </button>
@@ -304,7 +304,7 @@ const CartPage = () => {
                           <button
                             onClick={() => handleUpdateQuantity(itemId, item.quantity + 1)}
                             disabled={updating === itemId || item.quantity >= maxStock}
-                            className="px-3 py-1 bg-gray-50 text-gray-700 disabled:opacity-50"
+                            className="px-3 py-1 bg-brand-sand/50 text-brand-earth disabled:opacity-50"
                           >
                             <Plus size={16} />
                           </button>
@@ -313,14 +313,14 @@ const CartPage = () => {
                         <div className="flex gap-2">
                           <button
                             onClick={() => saveForLater(item)}
-                            className="p-1.5 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg"
+                            className="p-1.5 text-brand-earth/60 hover:text-brand-moss hover:bg-brand-sand/70 rounded-lg"
                           >
                             <Heart size={16} />
                           </button>
                           <button
                             onClick={() => handleRemoveItem(itemId)}
                             disabled={updating === itemId}
-                            className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                            className="p-1.5 text-brand-earth/60 hover:text-red-600 hover:bg-red-50 rounded-lg"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -328,11 +328,11 @@ const CartPage = () => {
                       </div>
 
                       {/* Item Total */}
-                      <div className="mt-3 pt-3 border-t border-gray-100 text-right">
-                        <span className="text-sm font-bold text-gray-900">
+                      <div className="mt-3 pt-3 border-t border-brand-sage/20 text-right">
+                        <span className="text-sm font-bold text-brand-moss">
                           ₹{(productPrice * item.quantity).toLocaleString()}
                         </span>
-                        <span className="text-xs text-gray-600 ml-2">
+                        <span className="text-xs text-brand-earth/75 ml-2">
                           ({item.quantity} × ₹{productPrice})
                         </span>
                       </div>
@@ -345,8 +345,8 @@ const CartPage = () => {
 
           {/* Delivery Options */}
           <div className="bg-white rounded-xl shadow-sm p-4 mb-4">
-            <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
-              <TruckIcon size={18} className="text-green-600" />
+            <h3 className="font-bold text-brand-moss mb-3 flex items-center gap-2">
+              <TruckIcon size={18} className="text-brand-moss" />
               Delivery Options
             </h3>
             <div className="space-y-2">
@@ -357,14 +357,14 @@ const CartPage = () => {
                     name="delivery"
                     checked={deliveryOption === 'standard'}
                     onChange={() => setDeliveryOption('standard')}
-                    className="w-4 h-4 text-green-600"
+                    className="w-4 h-4 text-brand-moss"
                   />
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Standard Delivery</p>
-                    <p className="text-xs text-gray-600">Tomorrow, 10 AM - 8 PM</p>
+                    <p className="font-medium text-brand-moss text-sm">Standard Delivery</p>
+                    <p className="text-xs text-brand-earth/75">Tomorrow, 10 AM - 8 PM</p>
                   </div>
                 </div>
-                <span className={`text-sm font-medium ${calculateSubtotal() > 999 ? 'text-green-600' : ''}`}>
+                <span className={`text-sm font-medium ${calculateSubtotal() > 999 ? 'text-brand-moss' : ''}`}>
                   {calculateSubtotal() > 999 ? 'FREE' : '₹49'}
                 </span>
               </label>
@@ -376,11 +376,11 @@ const CartPage = () => {
                     name="delivery"
                     checked={deliveryOption === 'express'}
                     onChange={() => setDeliveryOption('express')}
-                    className="w-4 h-4 text-blue-600"
+                    className="w-4 h-4 text-brand-moss"
                   />
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Express Delivery</p>
-                    <p className="text-xs text-gray-600">Within 2 hours</p>
+                    <p className="font-medium text-brand-moss text-sm">Express Delivery</p>
+                    <p className="text-xs text-brand-earth/75">Within 2 hours</p>
                   </div>
                 </div>
                 <span className="text-sm font-bold">₹99</span>
@@ -391,8 +391,8 @@ const CartPage = () => {
           {/* Coupon Section */}
           <div className="bg-white rounded-xl shadow-sm p-4 mb-4">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-gray-900 flex items-center gap-2">
-                <TagIcon size={18} className="text-green-600" />
+              <h3 className="font-bold text-brand-moss flex items-center gap-2">
+                <TagIcon size={18} className="text-brand-moss" />
                 Apply Coupon
               </h3>
               {appliedCoupon ? (
@@ -405,7 +405,7 @@ const CartPage = () => {
               ) : (
                 <button
                   onClick={() => setShowCouponInput(!showCouponInput)}
-                  className="text-xs text-green-600 hover:text-green-700"
+                  className="text-xs text-brand-moss hover:text-brand-moss"
                 >
                   {showCouponInput ? 'Cancel' : 'Apply'}
                 </button>
@@ -416,8 +416,8 @@ const CartPage = () => {
               <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-green-700 text-sm">{appliedCoupon.code} applied</p>
-                    <p className="text-xs text-green-600">
+                    <p className="font-medium text-brand-moss text-sm">{appliedCoupon.code} applied</p>
+                    <p className="text-xs text-brand-moss">
                       You save ₹{calculateDiscount().toLocaleString('en-IN')}
                     </p>
                   </div>
@@ -427,9 +427,9 @@ const CartPage = () => {
               <div className="space-y-2">
                 <div className="grid grid-cols-2 gap-2">
                   {SUGGESTED_COUPONS.map((coupon) => (
-                    <button key={coupon.code} type="button" onClick={() => setCouponCode(coupon.code)} className="rounded-lg border border-dashed border-green-300 bg-green-50 p-2 text-left">
+                    <button key={coupon.code} type="button" onClick={() => setCouponCode(coupon.code)} className="rounded-lg border border-dashed border-green-300 bg-brand-sand/70 p-2 text-left">
                       <span className="block text-xs font-bold text-green-800">{coupon.code}</span>
-                      <span className="block text-[10px] text-green-700">{coupon.label}</span>
+                      <span className="block text-[10px] text-brand-moss">{coupon.label}</span>
                     </button>
                   ))}
                 </div>
@@ -440,25 +440,25 @@ const CartPage = () => {
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                     onKeyDown={(e) => e.key === 'Enter' && applyCoupon()}
-                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 text-sm uppercase"
+                    className="flex-1 px-3 py-2 border border-brand-sage/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-sage/50 text-sm uppercase"
                   />
                   <button
                     onClick={applyCoupon}
                     disabled={couponLoading || !couponCode.trim()}
-                    className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm font-medium disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
+                    className="px-3 py-2 bg-brand-moss text-white rounded-lg hover:bg-brand-terracotta text-sm font-medium disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
                   >
                     {couponLoading ? <Loader2 size={14} className="animate-spin" /> : null}
                     Apply
                   </button>
                 </div>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-brand-earth/75">
                   Enter a valid coupon code to get a discount
                 </p>
               </div>
             ) : (
               <button
                 onClick={() => setShowCouponInput(true)}
-                className="w-full py-2.5 border-2 border-dashed border-gray-300 text-gray-600 rounded-lg hover:border-green-500 hover:text-green-600 text-sm"
+                className="w-full py-2.5 border-2 border-dashed border-brand-sage/40 text-brand-earth/75 rounded-lg hover:border-brand-moss hover:text-brand-moss text-sm"
               >
                 + Add coupon code
               </button>
@@ -467,25 +467,25 @@ const CartPage = () => {
 
           {/* Order Summary */}
           <div className="bg-white rounded-xl shadow-sm p-4 mb-4">
-            <h3 className="font-bold text-gray-900 mb-4">Order Summary</h3>
+            <h3 className="font-bold text-brand-moss mb-4">Order Summary</h3>
             
             <div className="space-y-3">
               <div className="flex justify-between">
-                <span className="text-gray-600">Subtotal</span>
+                <span className="text-brand-earth/75">Subtotal</span>
                 <span className="font-medium">₹{calculateSubtotal().toLocaleString()}</span>
               </div>
 
               <div className="flex justify-between">
-                <span className="text-gray-600">Delivery</span>
-                <span className={`font-medium ${getDeliveryCharge() === 0 ? 'text-green-600' : ''}`}>
+                <span className="text-brand-earth/75">Delivery</span>
+                <span className={`font-medium ${getDeliveryCharge() === 0 ? 'text-brand-moss' : ''}`}>
                   {getDeliveryCharge() === 0 ? 'FREE' : `₹${getDeliveryCharge()}`}
                 </span>
               </div>
 
               {appliedCoupon && (
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Discount</span>
-                  <span className="font-medium text-green-600">
+                  <span className="text-brand-earth/75">Discount</span>
+                  <span className="font-medium text-brand-moss">
                     -₹{calculateDiscount().toLocaleString()}
                   </span>
                 </div>
@@ -494,9 +494,9 @@ const CartPage = () => {
               <div className="border-t pt-3">
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total Amount</span>
-                  <span className="text-green-600">₹{calculateTotal().toLocaleString()}</span>
+                  <span className="text-brand-moss">₹{calculateTotal().toLocaleString()}</span>
                 </div>
-                <p className="text-xs text-gray-600 mt-1">Inclusive of all taxes</p>
+                <p className="text-xs text-brand-earth/75 mt-1">Inclusive of all taxes</p>
               </div>
             </div>
           </div>
@@ -504,24 +504,24 @@ const CartPage = () => {
           {/* Saved for Later */}
           {savingForLater.length > 0 && (
             <div className="bg-white rounded-xl shadow-sm p-4 mb-4">
-              <h3 className="font-bold text-gray-900 mb-3">Saved for Later</h3>
+              <h3 className="font-bold text-brand-moss mb-3">Saved for Later</h3>
               <div className="space-y-3">
                 {savingForLater.map((item, index) => (
-                  <div key={index} className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
+                  <div key={index} className="flex items-center gap-3 p-2 bg-brand-sand/50 rounded-lg">
                     <img
                       src={item.productImageUrl || item.imageUrl}
                       alt={item.productName || item.name}
                       className="w-12 h-12 rounded-lg object-cover"
                     />
                     <div className="flex-1">
-                      <p className="font-medium text-gray-900 text-sm line-clamp-1">
+                      <p className="font-medium text-brand-moss text-sm line-clamp-1">
                         {item.productName || item.name}
                       </p>
-                      <p className="text-xs text-gray-600">₹{item.productPrice || item.price}</p>
+                      <p className="text-xs text-brand-earth/75">₹{item.productPrice || item.price}</p>
                     </div>
                     <button
                       onClick={() => moveToCart(item, index)}
-                      className="px-3 py-1.5 bg-green-600 text-white rounded-lg hover:bg-green-700 text-xs font-medium"
+                      className="px-3 py-1.5 bg-brand-moss text-white rounded-lg hover:bg-brand-terracotta text-xs font-medium"
                     >
                       Move to Cart
                     </button>
@@ -533,29 +533,29 @@ const CartPage = () => {
 
           {/* Continue Shopping */}
           <div className="bg-white rounded-xl shadow-sm p-4">
-            <h3 className="font-bold text-gray-900 mb-3">Continue Shopping</h3>
+            <h3 className="font-bold text-brand-moss mb-3">Continue Shopping</h3>
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => navigate('/category/herbal-supplements')}
-                className="py-2 border border-gray-300 text-gray-700 rounded-lg hover:border-green-500 hover:text-green-600 hover:bg-green-50 text-sm"
+                className="py-2 border border-brand-sage/40 text-brand-earth rounded-lg hover:border-brand-moss hover:text-brand-moss hover:bg-brand-sand/70 text-sm"
               >
                 Herbal Supplements
               </button>
               <button
                 onClick={() => navigate('/category/dry-fruits')}
-                className="py-2 border border-gray-300 text-gray-700 rounded-lg hover:border-green-500 hover:text-green-600 hover:bg-green-50 text-sm"
+                className="py-2 border border-brand-sage/40 text-brand-earth rounded-lg hover:border-brand-moss hover:text-brand-moss hover:bg-brand-sand/70 text-sm"
               >
                 Dry Fruits
               </button>
               <button
                 onClick={() => navigate('/category/ayurvedic')}
-                className="py-2 border border-gray-300 text-gray-700 rounded-lg hover:border-green-500 hover:text-green-600 hover:bg-green-50 text-sm"
+                className="py-2 border border-brand-sage/40 text-brand-earth rounded-lg hover:border-brand-moss hover:text-brand-moss hover:bg-brand-sand/70 text-sm"
               >
                 Ayurvedic
               </button>
               <button
                 onClick={() => navigate('/category/spices')}
-                className="py-2 border border-gray-300 text-gray-700 rounded-lg hover:border-green-500 hover:text-green-600 hover:bg-green-50 text-sm"
+                className="py-2 border border-brand-sage/40 text-brand-earth rounded-lg hover:border-brand-moss hover:text-brand-moss hover:bg-brand-sand/70 text-sm"
               >
                 Premium Spices
               </button>
@@ -569,38 +569,38 @@ const CartPage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-lg font-bold text-gray-900">
+                  <span className="text-lg font-bold text-brand-moss">
                     ₹{calculateTotal().toLocaleString()}
                   </span>
                   {calculateSubtotal() <= 999 && (
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-brand-earth/60">
                       + ₹{getDeliveryCharge()} delivery
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-green-600">
+                <p className="text-xs text-brand-moss">
                   {cartItems.length} item{cartItems.length !== 1 ? 's' : ''}
                 </p>
               </div>
               <button
                 onClick={proceedToCheckout}
-                className="px-6 py-3 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-xl shadow-lg text-sm"
+                className="px-6 py-3 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-xl shadow-lg text-sm"
               >
                 Checkout
               </button>
             </div>
             
             {/* Trust Badges */}
-            <div className="flex items-center justify-center gap-4 mt-3 pt-3 border-t border-gray-100">
-              <div className="flex items-center gap-1 text-xs text-gray-600">
-                <ShieldCheck size={12} className="text-green-600" />
+            <div className="flex items-center justify-center gap-4 mt-3 pt-3 border-t border-brand-sage/20">
+              <div className="flex items-center gap-1 text-xs text-brand-earth/75">
+                <ShieldCheck size={12} className="text-brand-moss" />
                 <span>Secure</span>
               </div>
-              <div className="flex items-center gap-1 text-xs text-gray-600">
-                <Clock size={12} className="text-blue-600" />
+              <div className="flex items-center gap-1 text-xs text-brand-earth/75">
+                <Clock size={12} className="text-brand-moss" />
                 <span>30-day Return</span>
               </div>
-              <div className="flex items-center gap-1 text-xs text-gray-600">
+              <div className="flex items-center gap-1 text-xs text-brand-earth/75">
                 <Truck size={12} className="text-purple-600" />
                 <span>Free Delivery</span>
               </div>
@@ -612,7 +612,7 @@ const CartPage = () => {
         {window.scrollY > 300 && (
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-20 right-4 w-12 h-12 bg-green-600 text-white rounded-full shadow-lg flex items-center justify-center z-30"
+            className="fixed bottom-20 right-4 w-12 h-12 bg-brand-moss text-white rounded-full shadow-lg flex items-center justify-center z-30"
           >
             <ArrowUp size={20} />
           </button>
@@ -620,28 +620,28 @@ const CartPage = () => {
       </div>
 
       {/* Desktop Layout */}
-      <div className="hidden lg:block min-h-screen bg-gradient-to-b from-gray-50 to-white pt-20">
+      <div className="hidden lg:block min-h-screen bg-brand-cream grain pt-20">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Left Column - Cart Items */}
             <div className="lg:col-span-2 space-y-6">
               {/* Cart Items */}
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-200">
-                <div className="p-6 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+              <div className="bg-white rounded-2xl shadow-sm border border-brand-sage/30">
+                <div className="p-6 border-b border-brand-sage/30 bg-gradient-to-r from-gray-50 to-white">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-yellow-500 rounded-lg flex items-center justify-center">
+                      <div className="w-10 h-10 bg-brand-moss rounded-lg flex items-center justify-center">
                         <ShoppingBag size={20} className="text-white" />
                       </div>
                       <div>
-                        <h2 className="font-bold text-gray-900">Your Cart Items</h2>
-                        <p className="text-sm text-gray-500">Manage your products</p>
+                        <h2 className="font-bold text-brand-moss">Your Cart Items</h2>
+                        <p className="text-sm text-brand-earth/60">Manage your products</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => navigate('/')}
-                        className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-green-600 hover:bg-gray-100 rounded-lg"
+                        className="flex items-center gap-2 px-4 py-2 text-brand-earth/75 hover:text-brand-moss hover:bg-brand-sand/70 rounded-lg"
                       >
                         <ArrowLeft size={18} />
                         Continue Shopping
@@ -658,11 +658,11 @@ const CartPage = () => {
                   </div>
                 </div>
 
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-brand-sage/20">
                   {cartItems.map((item) => (
                     <div key={item.id} className="p-6">
                       <div className="flex gap-6">
-                        <div className="w-32 h-32 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
+                        <div className="w-32 h-32 rounded-xl overflow-hidden bg-brand-sand/70 flex-shrink-0">
                           <img
                             src={item.productImageUrl || item.imageUrl}
                             alt={item.productName || item.name}
@@ -675,23 +675,23 @@ const CartPage = () => {
                             <div>
                               <Link
                                 to={`/product/${item.productId}`}
-                                className="text-xl font-semibold text-gray-900 hover:text-green-600"
+                                className="text-xl font-semibold text-brand-moss hover:text-brand-moss"
                               >
                                 {item.productName || item.name}
                               </Link>
                               <div className="mt-2">
-                                <span className="text-2xl font-bold text-gray-900">
+                                <span className="text-2xl font-bold text-brand-moss">
                                   ₹{(item.productPrice || item.price).toLocaleString()}
                                 </span>
                               </div>
                             </div>
                             
                             <div className="flex items-center gap-4">
-                              <div className="flex items-center border-2 border-gray-200 rounded-xl overflow-hidden">
+                              <div className="flex items-center border-2 border-brand-sage/30 rounded-xl overflow-hidden">
                                 <button
                                   onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
                                   disabled={updating === item.id || item.quantity <= 1}
-                                  className="px-4 py-2 bg-gray-50 hover:bg-gray-100 text-gray-700 disabled:opacity-50"
+                                  className="px-4 py-2 bg-brand-sand/50 hover:bg-brand-sand/70 text-brand-earth disabled:opacity-50"
                                 >
                                   <Minus size={18} />
                                 </button>
@@ -705,7 +705,7 @@ const CartPage = () => {
                                 <button
                                   onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
                                   disabled={updating === item.id || item.quantity >= (item.maxStock || 50)}
-                                  className="px-4 py-2 bg-gray-50 hover:bg-gray-100 text-gray-700 disabled:opacity-50"
+                                  className="px-4 py-2 bg-brand-sand/50 hover:bg-brand-sand/70 text-brand-earth disabled:opacity-50"
                                 >
                                   <Plus size={18} />
                                 </button>
@@ -714,13 +714,13 @@ const CartPage = () => {
                               <div className="flex gap-2">
                                 <button
                                   onClick={() => saveForLater(item)}
-                                  className="p-2 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg"
+                                  className="p-2 text-brand-earth/60 hover:text-brand-moss hover:bg-brand-sand/70 rounded-lg"
                                 >
                                   <Heart size={18} />
                                 </button>
                                 <button
                                   onClick={() => handleRemoveItem(item.id)}
-                                  className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                                  className="p-2 text-brand-earth/60 hover:text-red-600 hover:bg-red-50 rounded-lg"
                                 >
                                   <Trash2 size={18} />
                                 </button>
@@ -728,10 +728,10 @@ const CartPage = () => {
                             </div>
                           </div>
                           
-                          <div className="mt-6 pt-6 border-t border-gray-100 flex justify-between items-center">
-                            <div className="text-sm text-gray-600">
+                          <div className="mt-6 pt-6 border-t border-brand-sage/20 flex justify-between items-center">
+                            <div className="text-sm text-brand-earth/75">
                               {item.quantity} × ₹{item.productPrice || item.price} = 
-                              <span className="font-bold text-gray-900 ml-2">
+                              <span className="font-bold text-brand-moss ml-2">
                                 ₹{(item.productPrice * item.quantity).toLocaleString()}
                               </span>
                             </div>
@@ -748,39 +748,39 @@ const CartPage = () => {
             <div className="lg:col-span-1">
               <div className="sticky top-24 space-y-6">
                 <div className="surface-card rounded-2xl p-5">
-                  <div className="mb-3 flex items-center gap-2 font-bold text-gray-900"><TagIcon size={18} className="text-brand-moss" /> Apply coupon</div>
+                  <div className="mb-3 flex items-center gap-2 font-bold text-brand-moss"><TagIcon size={18} className="text-brand-moss" /> Apply coupon</div>
                   {!appliedCoupon ? (
                     <>
                       <div className="mb-3 grid grid-cols-2 gap-2">
                         {SUGGESTED_COUPONS.map((coupon) => (
-                          <button key={coupon.code} type="button" onClick={() => setCouponCode(coupon.code)} className="rounded-xl border border-dashed border-green-300 bg-green-50 p-2 text-left">
+                          <button key={coupon.code} type="button" onClick={() => setCouponCode(coupon.code)} className="rounded-xl border border-dashed border-green-300 bg-brand-sand/70 p-2 text-left">
                             <span className="block text-xs font-bold text-green-800">{coupon.code}</span>
-                            <span className="block text-[10px] text-green-700">{coupon.label}</span>
+                            <span className="block text-[10px] text-brand-moss">{coupon.label}</span>
                           </button>
                         ))}
                       </div>
                       <div className="flex gap-2">
-                        <input value={couponCode} onChange={(event) => setCouponCode(event.target.value.toUpperCase())} onKeyDown={(event) => event.key === 'Enter' && applyCoupon()} placeholder="Coupon code" className="min-w-0 flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm uppercase focus:border-brand-moss focus:outline-none" />
+                        <input value={couponCode} onChange={(event) => setCouponCode(event.target.value.toUpperCase())} onKeyDown={(event) => event.key === 'Enter' && applyCoupon()} placeholder="Coupon code" className="min-w-0 flex-1 rounded-xl border border-brand-sage/40 px-3 py-2 text-sm uppercase focus:border-brand-moss focus:outline-none" />
                         <button onClick={applyCoupon} disabled={!couponCode.trim() || couponLoading} className="rounded-xl bg-brand-moss px-4 text-sm font-semibold text-white disabled:opacity-50">Apply</button>
                       </div>
                     </>
                   ) : (
-                    <div className="flex items-center justify-between rounded-xl bg-green-50 p-3 text-sm text-green-800"><span><strong>{appliedCoupon.code}</strong> applied</span><button onClick={() => setAppliedCoupon(null)} className="text-red-600">Remove</button></div>
+                    <div className="flex items-center justify-between rounded-xl bg-brand-sand/70 p-3 text-sm text-green-800"><span><strong>{appliedCoupon.code}</strong> applied</span><button onClick={() => setAppliedCoupon(null)} className="text-red-600">Remove</button></div>
                   )}
                 </div>
                 {/* Order Summary Card */}
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-                  <h3 className="font-bold text-gray-900 mb-6 text-lg">Order Summary</h3>
+                <div className="bg-white rounded-2xl shadow-sm border border-brand-sage/30 p-6">
+                  <h3 className="font-bold text-brand-moss mb-6 text-lg">Order Summary</h3>
                   
                   <div className="space-y-4 mb-6">
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Subtotal</span>
+                      <span className="text-brand-earth/75">Subtotal</span>
                       <span className="font-medium">₹{calculateSubtotal().toLocaleString()}</span>
                     </div>
 
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Delivery</span>
-                      <span className={`font-medium ${getDeliveryCharge() === 0 ? 'text-green-600' : ''}`}>
+                      <span className="text-brand-earth/75">Delivery</span>
+                      <span className={`font-medium ${getDeliveryCharge() === 0 ? 'text-brand-moss' : ''}`}>
                         {getDeliveryCharge() === 0 ? 'FREE' : `₹${getDeliveryCharge()}`}
                       </span>
                     </div>
@@ -789,14 +789,14 @@ const CartPage = () => {
                       <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="font-medium text-green-700">{appliedCoupon.code} applied</p>
-                            <p className="text-sm text-green-600">
+                            <p className="font-medium text-brand-moss">{appliedCoupon.code} applied</p>
+                            <p className="text-sm text-brand-moss">
                               You save ₹{calculateDiscount().toLocaleString('en-IN')}
                             </p>
                           </div>
                           <button
                             onClick={() => setAppliedCoupon(null)}
-                            className="text-gray-400 hover:text-gray-600"
+                            className="text-brand-earth/45 hover:text-brand-earth/75"
                           >
                             <X size={18} />
                           </button>
@@ -808,13 +808,13 @@ const CartPage = () => {
                   <div className="border-t pt-4 mb-6">
                     <div className="flex justify-between text-xl font-bold">
                       <span>Total Amount</span>
-                      <span className="text-green-600">₹{calculateTotal().toLocaleString()}</span>
+                      <span className="text-brand-moss">₹{calculateTotal().toLocaleString()}</span>
                     </div>
                   </div>
 
                   <button
                     onClick={proceedToCheckout}
-                    className="w-full py-4 bg-gradient-to-r from-green-500 to-yellow-500 text-white font-bold rounded-xl shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
+                    className="w-full py-4 bg-brand-moss hover:bg-brand-terracotta transition-colors text-white font-bold rounded-xl shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
                   >
                     <Lock size={20} />
                     Proceed to Checkout

@@ -53,13 +53,13 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-brand-cream flex items-center justify-center p-4">
+    <div className="botanical-section grain min-h-screen flex items-center justify-center px-4 pb-10 pt-24">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md"
       >
-        <div className="bg-white rounded-2xl shadow-xl p-8 border border-brand-sand">
+        <div className="surface-card rounded-[1.8rem] p-6 sm:p-8">
           {/* Header */}
           <div className="text-center mb-8">
             <Link
@@ -69,10 +69,10 @@ const LoginPage = () => {
               <ArrowLeft size={20} className="mr-2" />
               Back to store
             </Link>
-            <h2 className="text-3xl font-serif font-bold text-brand-black mb-2">
+            <h2 className="font-serif text-4xl font-medium text-brand-moss mb-2">
               Welcome Back
             </h2>
-            <p className="text-gray-600">Sign in to your account to continue</p>
+            <p className="text-brand-earth/75">Sign in to your account to continue</p>
           </div>
 
           {/* Login Form */}
@@ -83,7 +83,7 @@ const LoginPage = () => {
               </label>
               <div className="relative">
                 <Mail
-                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-brand-earth/45"
                   size={20}
                 />
                 <input
@@ -93,7 +93,7 @@ const LoginPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full pl-10 pr-3 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-sage focus:border-brand-sage outline-none transition-all"
+                  className="w-full pl-10 pr-3 py-3 border border-brand-sage/30 rounded-full focus:ring-2 focus:ring-brand-sage focus:border-brand-sage outline-none transition-all"
                   placeholder="you@example.com"
                 />
               </div>
@@ -105,7 +105,7 @@ const LoginPage = () => {
               </label>
               <div className="relative">
                 <Lock
-                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-brand-earth/45"
                   size={20}
                 />
                 <input
@@ -115,13 +115,13 @@ const LoginPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, password: e.target.value })
                   }
-                  className="w-full pl-10 pr-10 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-sage focus:border-brand-sage outline-none transition-all"
+                  className="w-full pl-10 pr-10 py-3 border border-brand-sage/30 rounded-full focus:ring-2 focus:ring-brand-sage focus:border-brand-sage outline-none transition-all"
                   placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-brand-earth/45 hover:text-brand-earth/75"
                 >
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
@@ -154,16 +154,16 @@ const LoginPage = () => {
 
           {/* Divider */}
           <div className="my-6 flex items-center">
-            <div className="flex-1 h-px bg-gray-200"></div>
-            <span className="px-4 text-sm text-gray-500">Or continue with</span>
-            <div className="flex-1 h-px bg-gray-200"></div>
+            <div className="flex-1 h-px bg-brand-sand"></div>
+            <span className="px-4 text-sm text-brand-earth/60">Or continue with</span>
+            <div className="flex-1 h-px bg-brand-sand"></div>
           </div>
 
           {/* Social Login */}
           <div className="space-y-3">
             <button
               onClick={handleGoogleLogin}
-              className="w-full py-3 border border-gray-200 rounded-lg hover:bg-brand-cream flex items-center justify-center transition-colors"
+              className="w-full py-3 border border-brand-sage/30 rounded-lg hover:bg-brand-cream flex items-center justify-center transition-colors"
             >
               <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
                 <path
@@ -190,7 +190,7 @@ const LoginPage = () => {
 
           {/* Sign Up Link */}
           <div className="mt-8 text-center">
-            <p className="text-gray-600">
+            <p className="text-brand-earth/75">
               Don't have an account?{" "}
               <Link
                 to="/register"
@@ -204,7 +204,7 @@ const LoginPage = () => {
 
         {/* Security Notice */}
         <div className="mt-6 text-center">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-brand-earth/60">
             By signing in, you agree to our{" "}
             <Link
               to="/information/terms"

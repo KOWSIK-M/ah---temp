@@ -70,9 +70,9 @@ const ProductGrid = ({ title = "Best Sellers", categoryId }) => {
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-8">
                         {[...Array(4)].map((_, i) => (
                             <div key={i} className="animate-pulse">
-                                <div className="bg-gray-200 h-64 rounded-lg"></div>
-                                <div className="h-4 bg-gray-200 mt-4 rounded w-3/4"></div>
-                                <div className="h-4 bg-gray-200 mt-2 rounded w-1/2"></div>
+                                <div className="bg-brand-sand h-64 rounded-lg"></div>
+                                <div className="h-4 bg-brand-sand mt-4 rounded w-3/4"></div>
+                                <div className="h-4 bg-brand-sand mt-2 rounded w-1/2"></div>
                             </div>
                         ))}
                     </div>
@@ -87,7 +87,7 @@ const ProductGrid = ({ title = "Best Sellers", categoryId }) => {
                 <div className="container mx-auto px-4 text-center">
                     <h2 className="text-3xl font-serif font-bold text-brand-black mb-3">{categoryId ? categoryName : title}</h2>
                     <div className="w-20 h-1 bg-brand-yellow mx-auto rounded-full mb-6"></div>
-                    <p className="text-gray-700">We couldn&apos;t load products right now.</p>
+                    <p className="text-brand-earth">We couldn&apos;t load products right now.</p>
                     <button type="button" onClick={() => setRetryCount((count) => count + 1)} className="btn-secondary mt-5 min-h-11 px-6">
                         Try Again
                     </button>
@@ -102,7 +102,7 @@ const ProductGrid = ({ title = "Best Sellers", categoryId }) => {
                 <div className="container mx-auto px-4 text-center">
                     <h2 className="text-3xl font-serif font-bold text-brand-black mb-3">{categoryId ? categoryName : title}</h2>
                     <div className="w-20 h-1 bg-brand-yellow mx-auto rounded-full mb-6"></div>
-                    <p className="text-gray-600">No products found in this category.</p>
+                    <p className="text-brand-earth/75">No products found in this category.</p>
                 </div>
             </section>
         );
@@ -133,7 +133,7 @@ const ProductGrid = ({ title = "Best Sellers", categoryId }) => {
                     <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-terracotta">Rooted in nature</p>
                     <h2 className="text-3xl sm:text-4xl font-serif font-bold text-brand-black mt-2 mb-3">{categoryId ? categoryName : title}</h2>
                     <div className="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
-                    <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    <p className="mt-4 text-brand-earth/75 max-w-2xl mx-auto">
                         Explore our top-rated natural products curated just for your wellness journey.
                     </p>
                 </div>

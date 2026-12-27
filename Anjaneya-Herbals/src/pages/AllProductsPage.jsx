@@ -166,36 +166,45 @@ const AllProductsPage = () => {
     ].filter(Boolean).length;
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-20 pb-16">
+        <div className="min-h-screen bg-brand-cream grain pb-16 pt-[76px] sm:pt-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Enhanced Header */}
-                <div className="text-center mb-10 relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-green-50/50 to-yellow-50/50 rounded-3xl -rotate-1 transform scale-105"></div>
-                    <div className="relative z-10 py-12 px-6">
-                        <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4 tracking-tight">
-                            Discover Natural Wellness
-                        </h1>
-                        <div className="w-32 h-1.5 bg-gradient-to-r from-green-400 to-yellow-400 mx-auto rounded-full mb-6"></div>
-                        <p className="text-gray-600 max-w-2xl mx-auto text-lg md:text-xl leading-relaxed">
-                            Explore our curated collection of premium herbs, organic oils, and holistic remedies for your wellness journey.
-                        </p>
-                    </div>
+                {/* Editorial header */}
+                <header className="relative mb-8 pt-8 sm:mb-12 sm:pt-12">
+                    <p className="eyebrow mb-3">The apothecary shelf</p>
+                    <h1 className="max-w-3xl font-serif text-4xl font-medium leading-[1.02] text-brand-moss sm:text-6xl">
+                        {selectedCategory !== 'ALL'
+                            ? categories.find(c => c.id === selectedCategory)?.name || 'Products'
+                            : <>Every herb, <em className="font-light italic text-brand-terracotta">honestly</em> priced.</>}
+                    </h1>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-brand-earth/70 sm:text-base">
+                        Single-herb Ayurvedic powders, spices and dry fruits from Vijayawada — most packs ₹50–₹160, weight and MRP printed on every label.
+                    </p>
+                </header>
+
+                {/* Mobile category chip rail */}
+                <div className="scrollbar-hide -mx-4 mb-5 flex snap-x gap-2 overflow-x-auto px-4 pb-1 lg:hidden" role="tablist" aria-label="Product categories">
+                    <button type="button" role="tab" aria-selected={selectedCategory === 'ALL'} onClick={() => selectCategory(null)}
+                        className={`chip ${selectedCategory === 'ALL' ? 'chip-active' : ''}`}>All</button>
+                    {categories.map(cat => (
+                        <button key={cat.id} type="button" role="tab" aria-selected={selectedCategory === cat.id} onClick={() => selectCategory(cat)}
+                            className={`chip ${selectedCategory === cat.id ? 'chip-active' : ''}`}>{cat.name}</button>
+                    ))}
                 </div>
 
                 {/* Main Content Layout */}
                 <div className="flex flex-col lg:flex-row gap-8">
                     {/* Desktop Sidebar Filters */}
                     <aside className="hidden lg:block w-64 flex-shrink-0">
-                        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sticky top-28">
+                        <div className="surface-card rounded-[1.6rem] p-6 sticky top-28">
                             <div className="flex items-center justify-between mb-6">
-                                <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                                <h2 className="text-xl font-bold text-brand-moss flex items-center gap-2">
                                     <SlidersHorizontal size={20} />
                                     Filters
                                 </h2>
                                 {activeFilterCount > 0 && (
                                     <button
                                         onClick={clearAllFilters}
-                                        className="text-sm text-green-600 hover:text-green-700 font-medium"
+                                        className="text-sm text-brand-terracotta hover:text-brand-moss font-medium"
                                     >
                                         Clear all
                                     </button>
@@ -204,11 +213,11 @@ const AllProductsPage = () => {
 
                             {/* Category Filter */}
                             <div className="mb-8">
-                                <h3 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wider">Categories</h3>
+                                <h3 className="text-sm font-semibold text-brand-earth mb-3 uppercase tracking-wider">Categories</h3>
                                 <div className="space-y-2">
                                     <button
                                         onClick={() => selectCategory(null)}
-                                        className={`w-full text-left px-3 py-2 rounded-lg transition-all ${selectedCategory === 'ALL' ? 'bg-green-50 text-green-700 font-medium' : 'text-gray-600 hover:bg-gray-50'}`}
+                                        className={`w-full text-left px-3 py-2 rounded-lg transition-all ${selectedCategory === 'ALL' ? 'bg-brand-sand text-brand-moss font-medium' : 'text-brand-earth/75 hover:bg-brand-sand/50'}`}
                                     >
                                         All Products
                                     </button>
@@ -216,11 +225,11 @@ const AllProductsPage = () => {
                                         <button
                                             key={cat.id}
                                             onClick={() => selectCategory(cat)}
-                                            className={`w-full text-left px-3 py-2 rounded-lg transition-all flex items-center justify-between ${selectedCategory === cat.id ? 'bg-green-50 text-green-700 font-medium' : 'text-gray-600 hover:bg-gray-50'}`}
+                                            className={`w-full text-left px-3 py-2 rounded-lg transition-all flex items-center justify-between ${selectedCategory === cat.id ? 'bg-brand-sand text-brand-moss font-medium' : 'text-brand-earth/75 hover:bg-brand-sand/50'}`}
                                         >
                                             <span>{cat.name}</span>
                                             {selectedCategory === cat.id && (
-                                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                                <div className="w-2 h-2 bg-brand-moss rounded-full"></div>
                                             )}
                                         </button>
                                     ))}
@@ -230,8 +239,8 @@ const AllProductsPage = () => {
                             {/* Price Range Filter */}
                             <div className="mb-8">
                                 <div className="flex justify-between items-center mb-3">
-                                    <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">Price Range</h3>
-                                    <span className="text-sm text-gray-500">${priceRange[0]} - ${priceRange[1]}</span>
+                                    <h3 className="text-sm font-semibold text-brand-earth uppercase tracking-wider">Price Range</h3>
+                                    <span className="text-sm text-brand-earth/60">₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}</span>
                                 </div>
                                 <input
                                     type="range"
@@ -239,7 +248,7 @@ const AllProductsPage = () => {
                                     max="3000"
                                     value={priceRange[0]}
                                     onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
-                                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-green-500"
+                                    className="range-brand" aria-label="Minimum price"
                                 />
                                 <input
                                     type="range"
@@ -247,19 +256,19 @@ const AllProductsPage = () => {
                                     max="3000"
                                     value={priceRange[1]}
                                     onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
-                                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-green-500 mt-4"
+                                    className="range-brand mt-4" aria-label="Maximum price"
                                 />
                             </div>
 
                             {/* Rating Filter */}
                             <div className="mb-8">
-                                <h3 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wider">Minimum Rating</h3>
+                                <h3 className="text-sm font-semibold text-brand-earth mb-3 uppercase tracking-wider">Minimum Rating</h3>
                                 <div className="flex gap-2">
                                     {[0, 3, 4, 4.5].map(rating => (
                                         <button
                                             key={rating}
                                             onClick={() => setMinRating(rating)}
-                                            className={`flex-1 py-2 rounded-lg border transition-all ${minRating === rating ? 'bg-yellow-50 border-yellow-300 text-yellow-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}
+                                            className={`flex-1 py-2 rounded-lg border transition-all ${minRating === rating ? 'bg-brand-yellow/15 border-brand-yellow text-brand-earth' : 'border-brand-sage/30 text-brand-earth/75 hover:border-brand-sage/40'}`}
                                         >
                                             <div className="flex items-center justify-center gap-1">
                                                 {rating > 0 ? (
@@ -286,7 +295,7 @@ const AllProductsPage = () => {
                                             onChange={(e) => setInStockOnly(e.target.checked)}
                                             className="sr-only"
                                         />
-                                        <div className={`w-5 h-5 rounded border transition-all ${inStockOnly ? 'bg-green-500 border-green-500' : 'border-gray-300 group-hover:border-green-400'}`}>
+                                        <div className={`w-5 h-5 rounded border transition-all ${inStockOnly ? 'bg-brand-moss border-brand-moss' : 'border-brand-sage/40 group-hover:border-brand-sage'}`}>
                                             {inStockOnly && (
                                                 <svg className="w-4 h-4 text-white mx-auto mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
@@ -294,7 +303,7 @@ const AllProductsPage = () => {
                                             )}
                                         </div>
                                     </div>
-                                    <span className="text-gray-700 group-hover:text-gray-900">In Stock Only</span>
+                                    <span className="text-brand-earth group-hover:text-brand-moss">In Stock Only</span>
                                 </label>
 
                                 <label className="flex items-center gap-3 cursor-pointer group">
@@ -305,7 +314,7 @@ const AllProductsPage = () => {
                                             onChange={(e) => setOnSaleOnly(e.target.checked)}
                                             className="sr-only"
                                         />
-                                        <div className={`w-5 h-5 rounded border transition-all ${onSaleOnly ? 'bg-red-500 border-red-500' : 'border-gray-300 group-hover:border-red-400'}`}>
+                                        <div className={`w-5 h-5 rounded border transition-all ${onSaleOnly ? 'bg-red-500 border-red-500' : 'border-brand-sage/40 group-hover:border-red-400'}`}>
                                             {onSaleOnly && (
                                                 <svg className="w-4 h-4 text-white mx-auto mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
@@ -313,7 +322,7 @@ const AllProductsPage = () => {
                                             )}
                                         </div>
                                     </div>
-                                    <span className="text-gray-700 group-hover:text-gray-900">On Sale</span>
+                                    <span className="text-brand-earth group-hover:text-brand-moss">On Sale</span>
                                     {onSaleOnly && (
                                         <span className="ml-auto px-2 py-0.5 text-xs bg-red-100 text-red-700 rounded-full">Hot</span>
                                     )}
@@ -325,22 +334,22 @@ const AllProductsPage = () => {
                     {/* Main Content Area */}
                     <main className="flex-1">
                         {/* Top Control Bar */}
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 md:p-6 mb-8 sticky top-24 z-30">
+                        <div className="surface-card rounded-[1.6rem] p-3 sm:p-4 md:p-5 mb-6 sticky top-[72px] z-30">
                             <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
                                 {/* Search Bar */}
                                 <div className="relative w-full md:w-96">
-                                    <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                                    <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-brand-earth/45" size={20} />
                                     <input
                                         type="text"
-                                        placeholder="Search herbs, oils, remedies..."
+                                        placeholder="Search ashwagandha, shikakai, triphala…" aria-label="Search products"
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
-                                        className="w-full pl-12 pr-4 py-3 bg-gray-50 rounded-xl border-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all placeholder-gray-400"
+                                        className="w-full pl-12 pr-4 py-3 bg-brand-sand/50 rounded-xl border-none focus:ring-2 focus:ring-brand-sage/50 focus:bg-white transition-all placeholder-gray-400"
                                     />
                                     {searchTerm && (
                                         <button
                                             onClick={() => setSearchTerm('')}
-                                            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-brand-earth/45 hover:text-brand-earth/75"
                                         >
                                             <X size={18} />
                                         </button>
@@ -350,16 +359,16 @@ const AllProductsPage = () => {
                                 {/* Desktop Controls */}
                                 <div className="hidden md:flex items-center gap-4">
                                     {/* View Toggle */}
-                                    <div className="flex items-center gap-1 bg-gray-50 p-1 rounded-lg">
+                                    <div className="flex items-center gap-1 bg-brand-sand/50 p-1 rounded-lg">
                                         <button
                                             onClick={() => setViewMode('grid')}
-                                            className={`p-2 rounded-md transition-all ${viewMode === 'grid' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-700'}`}
+                                            aria-label="Grid view" aria-pressed={viewMode === 'grid'} className={`grid h-11 w-11 place-items-center rounded-md transition-all ${viewMode === 'grid' ? 'bg-white shadow-sm text-brand-moss' : 'text-brand-earth/60 hover:text-brand-earth'}`}
                                         >
                                             <Grid3x3 size={18} />
                                         </button>
                                         <button
                                             onClick={() => setViewMode('list')}
-                                            className={`p-2 rounded-md transition-all ${viewMode === 'list' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-700'}`}
+                                            aria-label="List view" aria-pressed={viewMode === 'list'} className={`grid h-11 w-11 place-items-center rounded-md transition-all ${viewMode === 'list' ? 'bg-white shadow-sm text-brand-moss' : 'text-brand-earth/60 hover:text-brand-earth'}`}
                                         >
                                             <List size={18} />
                                         </button>
@@ -370,7 +379,7 @@ const AllProductsPage = () => {
                                         <select
                                             value={sortBy}
                                             onChange={(e) => setSortBy(e.target.value)}
-                                            className="pl-4 pr-10 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-green-500 text-gray-700 font-medium cursor-pointer appearance-none"
+                                            className="pl-4 pr-10 py-3 bg-brand-sand/50 border-none rounded-xl focus:ring-2 focus:ring-brand-sage/50 text-brand-earth font-medium cursor-pointer appearance-none"
                                         >
                                             <option value="newest">
                                                 <span className="flex items-center gap-2">
@@ -382,18 +391,18 @@ const AllProductsPage = () => {
                                             <option value="price_asc">Price: Low to High</option>
                                             <option value="price_desc">Price: High to Low</option>
                                         </select>
-                                        <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none" size={18} />
+                                        <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-brand-earth/45 pointer-events-none" size={18} />
                                     </div>
 
                                     {/* Mobile Filters Toggle */}
                                     <button
                                         onClick={() => setShowMobileFilters(!showMobileFilters)}
-                                        className="lg:hidden flex items-center gap-2 px-4 py-3 bg-gray-50 text-gray-700 rounded-xl font-medium hover:bg-gray-100 transition-colors relative"
+                                        className="lg:hidden flex items-center gap-2 px-4 py-3 bg-brand-sand/50 text-brand-earth rounded-xl font-medium hover:bg-brand-sand/70 transition-colors relative"
                                     >
                                         <Filter size={18} />
                                         Filters
                                         {activeFilterCount > 0 && (
-                                            <span className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 text-white text-xs rounded-full flex items-center justify-center">
+                                            <span className="absolute -top-1 -right-1 w-5 h-5 bg-brand-moss text-white text-xs rounded-full flex items-center justify-center">
                                                 {activeFilterCount}
                                             </span>
                                         )}
@@ -404,26 +413,36 @@ const AllProductsPage = () => {
                                 <div className="flex md:hidden items-center gap-2 w-full">
                                     <button
                                         onClick={() => setShowMobileFilters(!showMobileFilters)}
-                                        className="flex items-center gap-2 px-4 py-3 bg-gray-50 text-gray-700 rounded-xl font-medium flex-1 justify-center relative"
+                                        className="flex items-center gap-2 px-4 py-3 bg-brand-sand/50 text-brand-earth rounded-xl font-medium flex-1 justify-center relative"
                                     >
                                         <Filter size={18} />
                                         Filters
                                         {activeFilterCount > 0 && (
-                                            <span className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 text-white text-xs rounded-full flex items-center justify-center">
+                                            <span className="absolute -top-1 -right-1 w-5 h-5 bg-brand-moss text-white text-xs rounded-full flex items-center justify-center">
                                                 {activeFilterCount}
                                             </span>
                                         )}
                                     </button>
-                                    <div className="flex items-center gap-1 bg-gray-50 p-1 rounded-lg">
+                                    <label className="sr-only" htmlFor="mobile-sort">Sort products</label>
+                                    <select id="mobile-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}
+                                        className="min-h-11 max-w-[9.5rem] rounded-full border border-brand-sage/40 bg-white/80 px-3 text-[13px] font-bold text-brand-moss">
+                                        <option value="newest">Newest</option>
+                                        <option value="rating">Top rated</option>
+                                        <option value="price_asc">Price ↑</option>
+                                        <option value="price_desc">Price ↓</option>
+                                    </select>
+                                    <div className="hidden items-center gap-1 bg-brand-sand/50 p-1 rounded-lg min-[420px]:flex">
                                         <button
                                             onClick={() => setViewMode('grid')}
-                                            className={`p-2 rounded-md ${viewMode === 'grid' ? 'bg-white shadow-sm' : ''}`}
+                                            aria-label="Grid view" aria-pressed={viewMode === 'grid'}
+                                            className={`grid h-11 w-11 place-items-center rounded-md ${viewMode === 'grid' ? 'bg-white shadow-sm' : ''}`}
                                         >
                                             <Grid3x3 size={18} />
                                         </button>
                                         <button
                                             onClick={() => setViewMode('list')}
-                                            className={`p-2 rounded-md ${viewMode === 'list' ? 'bg-white shadow-sm' : ''}`}
+                                            aria-label="List view" aria-pressed={viewMode === 'list'}
+                                            className={`grid h-11 w-11 place-items-center rounded-md ${viewMode === 'list' ? 'bg-white shadow-sm' : ''}`}
                                         >
                                             <List size={18} />
                                         </button>
@@ -433,11 +452,11 @@ const AllProductsPage = () => {
 
                             {/* Active Filters Bar */}
                             {activeFilterCount > 0 && (
-                                <div className="mt-4 pt-4 border-t border-gray-100">
+                                <div className="mt-4 pt-4 border-t border-brand-sage/20">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="text-sm text-gray-500">Active filters:</span>
+                                        <span className="text-sm text-brand-earth/60">Active filters:</span>
                                         {selectedCategory !== 'ALL' && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-50 text-green-700 rounded-full text-sm">
+                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-brand-sand text-brand-moss rounded-full text-sm">
                                                 {categories.find(c => c.id === selectedCategory)?.name}
                                                 <button onClick={() => selectCategory(null)}>
                                                     <X size={14} />
@@ -445,15 +464,15 @@ const AllProductsPage = () => {
                                             </span>
                                         )}
                                         {(priceRange[0] > 0 || priceRange[1] < 3000) && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm">
-                                                ${priceRange[0]} - ${priceRange[1]}
+                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-brand-sand text-brand-moss rounded-full text-sm">
+                                                ₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}
                                                 <button onClick={() => setPriceRange([0, 3000])}>
                                                     <X size={14} />
                                                 </button>
                                             </span>
                                         )}
                                         {minRating > 0 && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-yellow-50 text-yellow-700 rounded-full text-sm">
+                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-brand-yellow/15 text-brand-earth rounded-full text-sm">
                                                 {minRating}+ Stars
                                                 <button onClick={() => setMinRating(0)}>
                                                     <X size={14} />
@@ -461,7 +480,7 @@ const AllProductsPage = () => {
                                             </span>
                                         )}
                                         {inStockOnly && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-50 text-green-700 rounded-full text-sm">
+                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-brand-sand text-brand-moss rounded-full text-sm">
                                                 In Stock
                                                 <button onClick={() => setInStockOnly(false)}>
                                                     <X size={14} />
@@ -478,7 +497,7 @@ const AllProductsPage = () => {
                                         )}
                                         <button
                                             onClick={clearAllFilters}
-                                            className="ml-auto text-sm text-gray-500 hover:text-gray-700"
+                                            className="ml-auto text-sm text-brand-earth/60 hover:text-brand-earth"
                                         >
                                             Clear all
                                         </button>
@@ -497,18 +516,18 @@ const AllProductsPage = () => {
                                 />
                                 
                                 {/* Filters Panel */}
-                                <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl overflow-y-auto animate-slideInRight">
-                                    <div className="sticky top-0 bg-white border-b border-gray-200 p-6">
+                                <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-brand-cream shadow-2xl overflow-y-auto animate-slideInRight">
+                                    <div className="sticky top-0 bg-brand-cream/95 backdrop-blur border-b border-brand-sage/30 p-5">
                                         <div className="flex items-center justify-between">
-                                            <h2 className="text-xl font-bold text-gray-900">Filters</h2>
+                                            <h2 className="text-xl font-bold text-brand-moss">Filters</h2>
                                             <button
                                                 onClick={() => setShowMobileFilters(false)}
-                                                className="p-2 hover:bg-gray-100 rounded-lg"
+                                                className="p-2 hover:bg-brand-sand/70 rounded-lg"
                                             >
                                                 <X size={24} />
                                             </button>
                                         </div>
-                                        <div className="mt-2 text-sm text-gray-500">
+                                        <div className="mt-2 text-sm text-brand-earth/60">
                                             {activeFilterCount} active filters
                                         </div>
                                     </div>
@@ -516,13 +535,13 @@ const AllProductsPage = () => {
                                     <div className="p-6 space-y-8">
                                         {/* Category Filter */}
                                         <div>
-                                            <h3 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wider">Categories</h3>
+                                            <h3 className="text-sm font-semibold text-brand-earth mb-3 uppercase tracking-wider">Categories</h3>
                                             <div className="space-y-2">
                                                 {categories.map(cat => (
                                                     <button
                                                         key={cat.id}
                                                         onClick={() => selectCategory(cat)}
-                                                        className={`w-full text-left px-4 py-3 rounded-xl transition-all ${selectedCategory === cat.id ? 'bg-green-50 text-green-700 font-medium border border-green-200' : 'text-gray-600 hover:bg-gray-50 border border-transparent'}`}
+                                                        className={`w-full text-left px-4 py-3 rounded-xl transition-all ${selectedCategory === cat.id ? 'bg-brand-sand text-brand-moss font-medium border border-brand-sage/50' : 'text-brand-earth/75 hover:bg-brand-sand/50 border border-transparent'}`}
                                                     >
                                                         {cat.name}
                                                     </button>
@@ -533,8 +552,8 @@ const AllProductsPage = () => {
                                         {/* Price Range */}
                                         <div>
                                             <div className="flex justify-between items-center mb-4">
-                                                <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">Price Range</h3>
-                                                <span className="text-lg font-bold text-gray-900">${priceRange[0]} - ${priceRange[1]}</span>
+                                                <h3 className="text-sm font-semibold text-brand-earth uppercase tracking-wider">Price Range</h3>
+                                                <span className="text-lg font-bold text-brand-moss">₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}</span>
                                             </div>
                                             <div className="px-2">
                                                 <input
@@ -544,7 +563,7 @@ const AllProductsPage = () => {
                                                     step="10"
                                                     value={priceRange[0]}
                                                     onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
-                                                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-green-500 [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-lg"
+                                                    className="range-brand" aria-label="Minimum price"
                                                 />
                                                 <input
                                                     type="range"
@@ -553,20 +572,20 @@ const AllProductsPage = () => {
                                                     step="10"
                                                     value={priceRange[1]}
                                                     onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
-                                                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-green-500 [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-lg mt-4"
+                                                    className="range-brand mt-4" aria-label="Maximum price"
                                                 />
                                             </div>
                                         </div>
 
                                         {/* Rating Filter */}
                                         <div>
-                                            <h3 className="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wider">Minimum Rating</h3>
+                                            <h3 className="text-sm font-semibold text-brand-earth mb-4 uppercase tracking-wider">Minimum Rating</h3>
                                             <div className="grid grid-cols-4 gap-2">
                                                 {[0, 3, 4, 4.5].map(rating => (
                                                     <button
                                                         key={rating}
                                                         onClick={() => setMinRating(rating)}
-                                                        className={`py-3 rounded-xl border-2 transition-all ${minRating === rating ? 'bg-yellow-50 border-yellow-400 text-yellow-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}
+                                                        className={`py-3 rounded-xl border-2 transition-all ${minRating === rating ? 'bg-brand-yellow/15 border-brand-yellow text-brand-earth' : 'border-brand-sage/30 text-brand-earth/75 hover:border-brand-sage/40'}`}
                                                     >
                                                         <div className="flex flex-col items-center">
                                                             {rating > 0 ? (
@@ -588,16 +607,16 @@ const AllProductsPage = () => {
 
                                         {/* Checkbox Filters */}
                                         <div className="space-y-4">
-                                            <label className="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-gray-300 cursor-pointer">
+                                            <label className="flex items-center justify-between p-4 rounded-xl border border-brand-sage/30 hover:border-brand-sage/40 cursor-pointer">
                                                 <div className="flex items-center gap-3">
-                                                    <div className={`w-6 h-6 rounded border-2 flex items-center justify-center ${inStockOnly ? 'bg-green-500 border-green-500' : 'border-gray-300'}`}>
+                                                    <div className={`w-6 h-6 rounded border-2 flex items-center justify-center ${inStockOnly ? 'bg-brand-moss border-brand-moss' : 'border-brand-sage/40'}`}>
                                                         {inStockOnly && (
                                                             <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                                                             </svg>
                                                         )}
                                                     </div>
-                                                    <span className="font-medium text-gray-700">In Stock Only</span>
+                                                    <span className="font-medium text-brand-earth">In Stock Only</span>
                                                 </div>
                                                 <input
                                                     type="checkbox"
@@ -607,16 +626,16 @@ const AllProductsPage = () => {
                                                 />
                                             </label>
 
-                                            <label className="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-gray-300 cursor-pointer">
+                                            <label className="flex items-center justify-between p-4 rounded-xl border border-brand-sage/30 hover:border-brand-sage/40 cursor-pointer">
                                                 <div className="flex items-center gap-3">
-                                                    <div className={`w-6 h-6 rounded border-2 flex items-center justify-center ${onSaleOnly ? 'bg-red-500 border-red-500' : 'border-gray-300'}`}>
+                                                    <div className={`w-6 h-6 rounded border-2 flex items-center justify-center ${onSaleOnly ? 'bg-red-500 border-red-500' : 'border-brand-sage/40'}`}>
                                                         {onSaleOnly && (
                                                             <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                                                             </svg>
                                                         )}
                                                     </div>
-                                                    <span className="font-medium text-gray-700">On Sale Items</span>
+                                                    <span className="font-medium text-brand-earth">On Sale Items</span>
                                                 </div>
                                                 <input
                                                     type="checkbox"
@@ -632,17 +651,17 @@ const AllProductsPage = () => {
                                     </div>
 
                                     {/* Action Buttons */}
-                                    <div className="sticky bottom-0 bg-white border-t border-gray-200 p-6">
+                                    <div className="sticky bottom-0 bg-brand-cream/95 backdrop-blur border-t border-brand-sage/30 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                                         <div className="flex gap-3">
                                             <button
                                                 onClick={clearAllFilters}
-                                                className="flex-1 py-3 px-6 border-2 border-gray-300 text-gray-700 rounded-xl font-medium hover:bg-gray-50 transition-colors"
+                                                className="flex-1 py-3 px-6 border-2 border-brand-sage/40 text-brand-earth rounded-xl font-medium hover:bg-brand-sand/50 transition-colors"
                                             >
                                                 Reset All
                                             </button>
                                             <button
                                                 onClick={() => setShowMobileFilters(false)}
-                                                className="flex-1 py-3 px-6 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-medium hover:opacity-90 transition-opacity shadow-lg"
+                                                className="btn-primary flex-1"
                                             >
                                                 Apply Filters
                                             </button>
@@ -655,16 +674,16 @@ const AllProductsPage = () => {
                         {/* Results Header */}
                         <div className="flex items-center justify-between mb-6">
                             <div>
-                                <h2 className="text-2xl font-bold text-gray-900">
+                                <h2 className="font-serif text-2xl font-semibold text-brand-moss sm:text-3xl">
                                     {selectedCategory !== 'ALL' 
                                         ? categories.find(c => c.id === selectedCategory)?.name
                                         : 'All Products'}
                                 </h2>
-                                <p className="text-gray-500 mt-1">
-                                    {loading ? 'Loading...' : `${totalProducts} products found`}
+                                <p className="text-brand-earth/60 mt-1">
+                                    {loading ? 'Waking the shelf…' : `${totalProducts} product${totalProducts === 1 ? '' : 's'} on this shelf`}
                                 </p>
                             </div>
-                            <div className="text-sm text-gray-500">
+                            <div className="text-sm text-brand-earth/60">
                                 Page {page + 1} of {totalPages}
                             </div>
                         </div>
@@ -672,7 +691,7 @@ const AllProductsPage = () => {
                         {/* Product Grid/List */}
                         {loading ? (
                             <div className={viewMode === 'grid' 
-                                ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6"
+                                ? "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4"
                                 : "space-y-4"
                             }>
                                 {[...Array(viewMode === 'grid' ? 6 : 4)].map((_, i) => (
@@ -683,16 +702,16 @@ const AllProductsPage = () => {
                                     }>
                                         <div className={
                                             viewMode === 'grid'
-                                                ? "aspect-square bg-gray-200 rounded-xl mb-4"
+                                                ? "aspect-square bg-brand-sand rounded-xl mb-4"
                                                 : "flex gap-6"
                                         }>
                                             {viewMode === 'list' && (
-                                                <div className="w-40 h-40 bg-gray-200 rounded-xl flex-shrink-0"></div>
+                                                <div className="w-40 h-40 bg-brand-sand rounded-xl flex-shrink-0"></div>
                                             )}
                                             <div className={viewMode === 'list' ? "flex-1" : ""}>
-                                                <div className="h-4 bg-gray-200 rounded w-3/4 mb-3"></div>
-                                                <div className="h-4 bg-gray-200 rounded w-1/2 mb-4"></div>
-                                                <div className="h-6 bg-gray-200 rounded w-1/4"></div>
+                                                <div className="h-4 bg-brand-sand rounded w-3/4 mb-3"></div>
+                                                <div className="h-4 bg-brand-sand rounded w-1/2 mb-4"></div>
+                                                <div className="h-6 bg-brand-sand rounded w-1/4"></div>
                                             </div>
                                         </div>
                                     </div>
@@ -701,7 +720,7 @@ const AllProductsPage = () => {
                         ) : products.length > 0 ? (
                             <div className={
                                 viewMode === 'grid'
-                                    ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6"
+                                    ? "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4"
                                     : "space-y-4"
                             }>
                                 {products.map(product => (
@@ -713,24 +732,24 @@ const AllProductsPage = () => {
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-center py-20 bg-gradient-to-br from-white to-gray-50 rounded-3xl border-2 border-dashed border-gray-300">
+                            <div className="text-center py-20 bg-gradient-to-br from-white to-gray-50 rounded-3xl border-2 border-dashed border-brand-sage/40">
                                 <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                                    <Package size={48} className="text-gray-300" />
+                                    <Package size={48} className="text-brand-sand" />
                                 </div>
-                                <h3 className="text-2xl font-bold text-gray-900 mb-3">No products found</h3>
-                                <p className="text-gray-500 max-w-md mx-auto mb-8">
-                                    We couldn't find any products matching your criteria. Try adjusting your filters or search term.
+                                <h3 className="text-2xl font-bold text-brand-moss mb-3">This shelf is empty — for now</h3>
+                                <p className="text-brand-earth/60 max-w-md mx-auto mb-8">
+                                    Nothing matches that combination. Loosen a filter or try the herb's other name — triphala also answers to 'three fruits'.
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                                     <button 
                                         onClick={clearAllFilters}
-                                        className="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-medium hover:opacity-90 transition-opacity shadow-lg"
+                                        className="btn-primary"
                                     >
                                         Clear All Filters
                                     </button>
                                     <button 
                                         onClick={() => navigate('/')}
-                                        className="px-8 py-3 bg-white border-2 border-gray-300 text-gray-700 rounded-xl font-medium hover:bg-gray-50 transition-colors"
+                                        className="px-8 py-3 bg-white border-2 border-brand-sage/40 text-brand-earth rounded-xl font-medium hover:bg-brand-sand/50 transition-colors"
                                     >
                                         Continue Shopping
                                     </button>
@@ -741,14 +760,14 @@ const AllProductsPage = () => {
                         {/* Pagination */}
                         {totalPages > 1 && (
                             <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-                                <div className="text-gray-500">
+                                <div className="text-brand-earth/60">
                                     Showing {products.length} of {totalProducts} products
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <button
                                         onClick={() => setPage(p => Math.max(0, p - 1))}
                                         disabled={page === 0}
-                                        className="p-3 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+                                        className="p-3 bg-white border border-brand-sage/30 rounded-xl hover:bg-brand-sand/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
                                     >
                                         <ChevronLeft size={20} />
                                     </button>
@@ -770,7 +789,7 @@ const AllProductsPage = () => {
                                                 <button
                                                     key={pageNum}
                                                     onClick={() => setPage(pageNum)}
-                                                    className={`w-10 h-10 rounded-lg font-medium transition-all ${page === pageNum ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg' : 'text-gray-600 hover:bg-gray-100'}`}
+                                                    aria-label={`Page ${pageNum + 1}`} aria-current={page === pageNum ? 'page' : undefined} className={`h-11 w-11 rounded-full font-bold transition-all ${page === pageNum ? 'bg-brand-moss text-brand-cream shadow-lg' : 'text-brand-earth/75 hover:bg-brand-sand'}`}
                                                 >
                                                     {pageNum + 1}
                                                 </button>
@@ -781,7 +800,7 @@ const AllProductsPage = () => {
                                     <button
                                         onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
                                         disabled={page >= totalPages - 1}
-                                        className="p-3 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+                                        className="p-3 bg-white border border-brand-sage/30 rounded-xl hover:bg-brand-sand/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
                                     >
                                         <ChevronRight size={20} />
                                     </button>
@@ -792,20 +811,6 @@ const AllProductsPage = () => {
                 </div>
             </div>
 
-            {/* Add CSS animations */}
-            <style jsx>{`
-                @keyframes slideInRight {
-                    from {
-                        transform: translateX(100%);
-                    }
-                    to {
-                        transform: translateX(0);
-                    }
-                }
-                .animate-slideInRight {
-                    animation: slideInRight 0.3s ease-out;
-                }
-            `}</style>
         </div>
     );
 };

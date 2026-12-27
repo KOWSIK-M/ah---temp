@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Leaf, ShieldCheck, Sparkles, Truck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Leaf, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import StoreLocator from '../components/StoreLocator';
 import Footer from '../components/Footer';
@@ -52,6 +52,11 @@ export default function HomePage() {
   const location = useLocation();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const railRefs = useRef({});
+  const scrollRail = (slug, dir) => {
+    const el = railRefs.current[slug];
+    if (el) el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.85, 640), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
 
   useEffect(() => {
     if (location.hash) document.getElementById(location.hash.replace('#', ''))?.scrollIntoView({ behavior: 'smooth' });
@@ -81,15 +86,15 @@ export default function HomePage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-brand-cream font-sans text-brand-black">
       {/* ---------- HERO ---------- */}
-      <section className="relative overflow-hidden pt-28 sm:pt-32">
+      <section className="grain relative overflow-hidden pt-24 sm:pt-32">
         <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-sage/25 blur-3xl" />
         <div className="pointer-events-none absolute -left-52 top-72 h-[26rem] w-[26rem] rounded-full bg-brand-yellow/20 blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 sm:px-8 lg:grid-cols-12 lg:pb-24">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 sm:gap-12 sm:px-8 lg:grid-cols-12 lg:pb-24">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-7">
             <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.34em] text-brand-terracotta">
               <span className="h-px w-10 bg-brand-terracotta" /> Anjaneya Herbals · Ayurvedic powders
             </p>
-            <h1 className="font-serif text-[clamp(3rem,9vw,6.2rem)] font-medium leading-[0.95] text-brand-moss">
+            <h1 className="font-serif text-[clamp(2.65rem,11vw,6.2rem)] font-medium leading-[0.95] text-brand-moss">
               The old herbs,<br />
               <em className="font-light italic text-brand-terracotta">exactly</em> as they<br />
               were meant to be.
@@ -105,7 +110,7 @@ export default function HomePage() {
                 Health &amp; Wellness
               </Link>
             </div>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 divide-x divide-brand-moss/15">
+            <dl className="mt-10 grid max-w-lg sm:mt-12 grid-cols-3 divide-x divide-brand-moss/15">
               {[['72', 'herbal powders'], ['6', 'ritual shelves'], ['₹50', 'starting price']].map(([v, l]) => (
                 <div key={l} className="px-4 first:pl-0">
                   <dt className="sr-only">{l}</dt>
@@ -147,7 +152,7 @@ export default function HomePage() {
       </div>
 
       {/* ---------- CATEGORIES ---------- */}
-      <section id="categories" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+      <section id="categories" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
         <SectionHead kicker="Shop by ritual" title={<>Six shelves,<br /><em className="font-light italic text-brand-terracotta">one apothecary.</em></>} copy="Every powder now lives where you would actually use it — hair, face, body, kitchen, or the morning tonic shelf." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((cat, i) => {
@@ -155,8 +160,8 @@ export default function HomePage() {
             return (
               <motion.div key={cat.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 3) * 0.1 }}>
                 <Link to={`/category/${cat.slug}`} className="group relative block overflow-hidden rounded-[1.75rem] shadow-sm transition-shadow hover:shadow-[0_30px_60px_-25px_rgba(30,58,47,0.5)]">
-                  <img src={cat.img} alt={cat.name} loading="lazy" className="aspect-[16/11] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-black/85 via-brand-black/25 to-transparent" />
+                  <img src={cat.img} alt={cat.name} loading="lazy" className="aspect-[16/11] w-full object-cover saturate-[0.92] sepia-[0.14] transition-all duration-700 ease-out group-hover:scale-[1.06] group-hover:saturate-100 group-hover:sepia-0" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-moss/92 via-brand-moss/30 to-brand-yellow/10 mix-blend-multiply" /><div className="absolute inset-0 bg-gradient-to-t from-brand-black/55 via-transparent to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-yellow">{count ? `${count} products` : 'Explore'}</p>
@@ -175,7 +180,7 @@ export default function HomePage() {
       </section>
 
       {/* ---------- CURATED ---------- */}
-      <section className="bg-[#EDE9DC] py-20 lg:py-28">
+      <section className="bg-brand-sand/55 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead kicker="Start here" title={<>The eight every<br />home should know.</>} />
@@ -198,27 +203,33 @@ export default function HomePage() {
         const items = (byCategory[rail.name] || []).slice(0, 10);
         if (!loading && items.length === 0) return null;
         return (
-          <section key={rail.slug} className={`py-20 lg:py-24 ${idx % 2 ? 'bg-[#EDE9DC]' : ''}`}>
+          <section key={rail.slug} className={`py-14 sm:py-20 lg:py-24 ${idx % 2 ? 'bg-brand-sand/55' : ''}`}>
             <div className="mx-auto max-w-7xl px-5 sm:px-8">
               <div className="flex flex-wrap items-end justify-between gap-6">
                 <SectionHead kicker={rail.kicker} title={rail.title} copy={rail.copy} />
-                <Link to={`/category/${rail.slug}`} className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-brand-terracotta hover:text-brand-moss">All {rail.name} <ArrowRight size={16} /></Link>
+                <div className="mb-10 flex items-center gap-2">
+                  <button type="button" onClick={() => scrollRail(rail.slug, -1)} aria-label={`Scroll ${rail.name} products back`}
+                    className="grid h-11 w-11 place-items-center rounded-full border border-brand-moss/30 text-brand-moss transition-all hover:bg-brand-moss hover:text-brand-cream active:scale-95"><ArrowLeft size={17} /></button>
+                  <button type="button" onClick={() => scrollRail(rail.slug, 1)} aria-label={`Scroll ${rail.name} products forward`}
+                    className="grid h-11 w-11 place-items-center rounded-full border border-brand-moss/30 text-brand-moss transition-all hover:bg-brand-moss hover:text-brand-cream active:scale-95"><ArrowRight size={17} /></button>
+                  <Link to={`/category/${rail.slug}`} className="ml-1 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-terracotta hover:text-brand-moss">All {rail.name} <ArrowRight size={16} /></Link>
+                </div>
               </div>
             </div>
-            <div className="scrollbar-hide flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+            <div ref={(el) => { railRefs.current[rail.slug] = el; }} className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-2 sm:gap-4 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]" aria-label={`${rail.name} products, scrollable`} style={{ maskImage: 'linear-gradient(to right, black 92%, transparent)', WebkitMaskImage: 'linear-gradient(to right, black 92%, transparent)' }}>
               {items.map((p) => (
-                <div key={p.id} className="w-52 shrink-0 snap-start sm:w-64">
+                <div key={p.id} className="w-[9.75rem] shrink-0 snap-start min-[420px]:w-52 sm:w-64">
                   <ProductCard product={{ ...p, category: p.categoryName }} />
                 </div>
               ))}
-              {loading && [...Array(4)].map((_, i) => <div key={i} className="h-80 w-52 shrink-0 animate-pulse rounded-3xl bg-brand-sand sm:w-64" />)}
+              {loading && [...Array(4)].map((_, i) => <div key={i} className="h-72 w-[9.75rem] shrink-0 animate-pulse rounded-3xl bg-brand-sand min-[420px]:w-52 sm:w-64" />)}
             </div>
           </section>
         );
       })}
 
       {/* ---------- MANIFESTO ---------- */}
-      <section className="relative overflow-hidden bg-brand-moss py-24 text-brand-cream lg:py-32">
+      <section className="relative overflow-hidden bg-brand-moss grain py-16 sm:py-24 text-brand-cream lg:py-32">
         <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand-sage/20 blur-3xl" />
         <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
           <motion.div {...fadeUp}>

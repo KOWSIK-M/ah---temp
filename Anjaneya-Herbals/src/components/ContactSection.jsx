@@ -59,7 +59,7 @@ const ContactSection = () => {
                 <div className="text-center mb-16">
                     <h2 className="text-4xl md:text-5xl font-serif font-bold text-brand-black mb-4">Get in Touch</h2>
                     <div className="w-24 h-1 bg-brand-orange mx-auto rounded-full mb-6"></div>
-                    <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+                    <p className="text-brand-earth/75 max-w-2xl mx-auto text-lg">
                         Have questions about our products? We'd love to hear from you.
                     </p>
                 </div>
@@ -76,40 +76,40 @@ const ContactSection = () => {
                                         <Phone size={20} className="text-brand-orange group-hover:text-white transition-colors" />
                                     </div>
                                     <div className="ml-4">
-                                        <p className="text-sm text-gray-500 font-medium tracking-wide uppercase">Phone</p>
+                                        <p className="text-sm text-brand-earth/60 font-medium tracking-wide uppercase">Phone</p>
                                         <p className="text-lg font-semibold text-brand-black mt-1">+91 79817 93537</p>
                                     </div>
                                 </div>
 
                                 <div className="flex items-start group">
-                                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center shrink-0 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300">
+                                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center shrink-0 group-hover:bg-brand-moss group-hover:text-white transition-colors duration-300">
                                         <Mail size={20} className="text-blue-500 group-hover:text-white transition-colors" />
                                     </div>
                                     <div className="ml-4">
-                                        <p className="text-sm text-gray-500 font-medium tracking-wide uppercase">Email</p>
+                                        <p className="text-sm text-brand-earth/60 font-medium tracking-wide uppercase">Email</p>
                                         <p className="text-lg font-semibold text-brand-black mt-1">medamkowsik2004@gmail.com</p>
                                     </div>
                                 </div>
 
                                 <div className="flex items-start group">
-                                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center shrink-0 group-hover:bg-brand-green group-hover:text-white transition-colors duration-300">
+                                    <div className="w-12 h-12 bg-brand-sand rounded-full flex items-center justify-center shrink-0 group-hover:bg-brand-green group-hover:text-white transition-colors duration-300">
                                         <MapPin size={20} className="text-brand-green group-hover:text-white transition-colors" />
                                     </div>
                                     <div className="ml-4">
-                                        <p className="text-sm text-gray-500 font-medium tracking-wide uppercase">Head Office</p>
+                                        <p className="text-sm text-brand-earth/60 font-medium tracking-wide uppercase">Head Office</p>
                                         <p className="text-lg font-semibold text-brand-black mt-1">Vijayawada, Andhra Pradesh</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="pt-8 border-t border-gray-100">
+                        <div className="pt-8 border-t border-brand-sage/20">
                             <h4 className="text-lg font-bold text-brand-black mb-4">Follow Us</h4>
                             <div className="flex space-x-4">
-                                <a href="#" className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-pink-600 hover:text-white transition-all duration-300">
+                                <a href="#" className="w-10 h-10 bg-brand-sand/70 rounded-full flex items-center justify-center text-brand-earth/75 hover:bg-pink-600 hover:text-white transition-all duration-300">
                                     <Instagram size={20} />
                                 </a>
-                                <a href="#" className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-blue-600 hover:text-white transition-all duration-300">
+                                <a href="#" className="w-10 h-10 bg-brand-sand/70 rounded-full flex items-center justify-center text-brand-earth/75 hover:bg-blue-600 hover:text-white transition-all duration-300">
                                     <Facebook size={20} />
                                 </a>
                             </div>
@@ -122,7 +122,7 @@ const ContactSection = () => {
                             <div className="text-center py-12">
                                 <CheckCircle size={64} className="text-brand-green mx-auto mb-4" />
                                 <h3 className="text-2xl font-bold text-brand-black mb-2">Message Sent!</h3>
-                                <p className="text-gray-600 mb-6">We'll get back to you soon.</p>
+                                <p className="text-brand-earth/75 mb-6">We'll get back to you soon.</p>
                                 <button
                                     onClick={() => setSent(false)}
                                     className="px-6 py-3 bg-brand-black text-white rounded-lg hover:bg-brand-green transition-colors"
@@ -136,49 +136,49 @@ const ContactSection = () => {
                                 <form onSubmit={handleSubmit} className="space-y-5">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                         <div className="space-y-2">
-                                            <label htmlFor="name" className="text-sm font-medium text-gray-700">Your Name</label>
+                                            <label htmlFor="name" className="text-sm font-medium text-brand-earth">Your Name</label>
                                             <input
                                                 type="text"
                                                 id="name"
                                                 value={formData.name}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                                className="w-full px-4 py-3 rounded-lg bg-brand-sand/50 border border-brand-sage/30 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all"
                                                 placeholder="John Doe"
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label htmlFor="email" className="text-sm font-medium text-gray-700">Your Email</label>
+                                            <label htmlFor="email" className="text-sm font-medium text-brand-earth">Your Email</label>
                                             <input
                                                 type="email"
                                                 id="email"
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                                className="w-full px-4 py-3 rounded-lg bg-brand-sand/50 border border-brand-sage/30 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all"
                                                 placeholder="john@example.com"
                                             />
                                         </div>
                                     </div>
 
                                     <div className="space-y-2">
-                                        <label htmlFor="subject" className="text-sm font-medium text-gray-700">Subject</label>
+                                        <label htmlFor="subject" className="text-sm font-medium text-brand-earth">Subject</label>
                                         <input
                                             type="text"
                                             id="subject"
                                             value={formData.subject}
                                             onChange={handleChange}
-                                            className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all"
+                                            className="w-full px-4 py-3 rounded-lg bg-brand-sand/50 border border-brand-sage/30 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all"
                                             placeholder="How can we help?"
                                         />
                                     </div>
 
                                     <div className="space-y-2">
-                                        <label htmlFor="message" className="text-sm font-medium text-gray-700">Message</label>
+                                        <label htmlFor="message" className="text-sm font-medium text-brand-earth">Message</label>
                                         <textarea
                                             id="message"
                                             rows="4"
                                             value={formData.message}
                                             onChange={handleChange}
-                                            className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all resize-none"
+                                            className="w-full px-4 py-3 rounded-lg bg-brand-sand/50 border border-brand-sage/30 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 outline-none transition-all resize-none"
                                             placeholder="Write your message here..."
                                         ></textarea>
                                     </div>

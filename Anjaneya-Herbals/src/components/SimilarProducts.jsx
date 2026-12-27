@@ -33,7 +33,7 @@ export default function SimilarProducts({ productId, categoryId }) {
   return (
     <section className="mt-8" aria-labelledby="suggested-products-title">
       <div className="mb-4 flex items-center gap-3">
-        <span className="rounded-full bg-green-50 p-2 text-brand-moss"><Sparkles size={20} /></span>
+        <span className="rounded-full bg-brand-sand/70 p-2 text-brand-moss"><Sparkles size={20} /></span>
         <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage">Picked for you</p><h2 id="suggested-products-title" className="font-serif text-2xl font-bold text-brand-black">You may also like</h2></div>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

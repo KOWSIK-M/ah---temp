@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ContactSection from '../components/ContactSection';
 
@@ -9,8 +8,7 @@ const ContactPage = () => {
     }, []);
 
     return (
-        <div className="min-h-screen bg-brand-cream font-sans flex flex-col">
-            <Navbar />
+        <div className="min-h-screen bg-brand-cream grain font-sans flex flex-col">
             <div className="flex-grow pt-20"> {/* Add padding for fixed navbar */}
                 <ContactSection />
             </div>

@@ -91,7 +91,7 @@ const TrustIndicators = () => {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">{feature.title}</h3>
                 <p className="text-gray-600 mb-6">{feature.description}</p>
-                <div className="flex items-center text-green-500 font-medium">
+                <div className="flex items-center text-brand-moss font-medium">
                   <CheckCircle className="w-5 h-5 mr-2" />
                   <span>Certified Quality</span>
                 </div>

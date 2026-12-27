@@ -30,14 +30,14 @@ const StoreLocator = () => {
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-serif font-bold text-brand-black mb-3">Visit Our Stores</h2>
                     <div className="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
-                    <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    <p className="mt-4 text-brand-earth/75 max-w-2xl mx-auto">
                         Anjaneya Herbals now serving you at multiple locations in Vijayawada.
                     </p>
                 </div>
 
                 <div className="surface-card grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden">
                     {/* Map Interface - Real Time Embed */}
-                    <div className="relative h-[280px] sm:h-[380px] lg:h-auto min-h-[320px] bg-gray-200 overflow-hidden">
+                    <div className="relative h-[280px] sm:h-[380px] lg:h-auto min-h-[320px] bg-brand-sand overflow-hidden">
                         <iframe
                             src={selectedBranch.mapUrl}
                             width="100%"
@@ -58,13 +58,13 @@ const StoreLocator = () => {
                                 <div
                                     key={branch.id}
                                     onClick={() => setSelectedBranch(branch)}
-                                    className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-300 ${selectedBranch.id === branch.id ? 'border-brand-orange bg-orange-50' : 'border-gray-100 hover:border-gray-300'}`}
+                                    className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-300 ${selectedBranch.id === branch.id ? 'border-brand-orange bg-orange-50' : 'border-brand-sage/20 hover:border-brand-sage/40'}`}
                                 >
                                     <h4 className="font-bold text-lg mb-2 flex items-center justify-between">
                                         {branch.name}
                                         {selectedBranch.id === branch.id && <ArrowRight size={18} className="text-brand-orange" />}
                                     </h4>
-                                    <div className="space-y-2 text-sm text-gray-600">
+                                    <div className="space-y-2 text-sm text-brand-earth/75">
                                         <p className="flex items-start">
                                             <MapPin size={16} className="mr-2 mt-1 flex-shrink-0 text-brand-green" />
                                             {branch.address}
@@ -78,7 +78,7 @@ const StoreLocator = () => {
                             ))}
                         </div>
 
-                        <div className="mt-8 pt-6 border-t border-gray-100">
+                        <div className="mt-8 pt-6 border-t border-brand-sage/20">
                             <a
                                 href={selectedBranch.id === 1 ? "https://maps.app.goo.gl/WDqdwbYezMJFF9h5A" : "https://maps.app.goo.gl/D31P3aTW3VYb3Thz8"}
                                 target="_blank"

@@ -1,88 +1,115 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { requestJson } from '../services/api';
-import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowRight, Leaf, Mail, MapPin, Phone } from 'lucide-react';
+
+const SHOP_LINKS = [
+  ['Health & Wellness', '/category/health-wellness'],
+  ['Hair Care', '/category/hair-care'],
+  ['Face Care', '/category/face-care'],
+  ['Body Care', '/category/body-care'],
+  ['Spices', '/category/spices'],
+  ['Dry Fruits', '/category/dry-fruits'],
+  ['All Products', '/products'],
+];
+
+const HELP_LINKS = [
+  ['About Us', '/about'],
+  ['Contact Us', '/contact'],
+  ['Find Our Store', '/stores'],
+  ['Track Order', '/orders'],
+  ['FAQs', '/information/faq'],
+  ['Shipping Policy', '/information/shipping'],
+  ['Refund Policy', '/information/refunds'],
+  ['Privacy Policy', '/information/privacy'],
+  ['Terms of Service', '/information/terms'],
+];
+
 const Footer = () => {
-  const [email,setEmail]=useState(''),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);
-  const subscribe=async event=>{event.preventDefault();setBusy(true);try{const data=await requestJson('/newsletter','POST',{email,consent:true});setStatus(data.message);setEmail('');}catch(e){setStatus(e.message);}finally{setBusy(false);}};
+  const [email, setEmail] = useState(''), [status, setStatus] = useState(''), [busy, setBusy] = useState(false);
+  const subscribe = async event => { event.preventDefault(); setBusy(true); try { const data = await requestJson('/newsletter', 'POST', { email, consent: true }); setStatus(data.message); setEmail(''); } catch (e) { setStatus(e.message); } finally { setBusy(false); } };
+
   return (
-    <footer className="bg-black text-white pt-16 pb-8">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-
-          {/* Column 1: Brand Info */}
-          <div>
-            <h3 className="text-2xl font-serif font-bold text-brand-yellow mb-6">
-              Anjaneya Herbals
-            </h3>
-            <p className="text-gray-400 text-sm mb-6 leading-relaxed">
-              Premium wellness and beauty products crafted with the finest natural ingredients. Embrace the power of nature for a healthier, more radiant you.
+    <footer className="grain relative overflow-hidden bg-brand-moss text-brand-cream">
+      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-sage/15 blur-3xl" aria-hidden="true" />
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 lg:pt-20">
+        {/* Masthead */}
+        <div className="mb-14 flex flex-col gap-8 border-b border-brand-cream/15 pb-12 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <p className="eyebrow mb-4 !text-brand-yellow">Anjaneya Herbals · Vijayawada</p>
+            <p className="font-serif text-4xl font-light leading-[1.08] sm:text-5xl">
+              The old herbs,<br /><em className="italic text-brand-yellow">honestly</em> priced.
             </p>
-
+            <p className="mt-5 text-sm leading-relaxed text-brand-cream/70">
+              Seventy-two single-herb Ayurvedic powders, spices and premium dry fruits — ground, packed and labelled the way our family has always done it.
+            </p>
           </div>
-
-          {/* Column 2: Quick Links */}
-          <div>
-            <h4 className="text-lg font-bold mb-6 text-white border-b border-gray-800 pb-2 inline-block">Quick Links</h4>
-            <ul className="space-y-3 text-sm text-gray-400">
-              <li><a href="/about" className="hover:text-brand-yellow transition-colors">About Us</a></li>
-              <li><a href="/#products" className="hover:text-brand-yellow transition-colors">Our Ingredients</a></li>
-              <li><a href="/contact" className="hover:text-brand-yellow transition-colors">Contact Us</a></li>
-              <li><a href="/orders" className="hover:text-brand-yellow transition-colors">Track Order</a></li>
-            </ul>
-          </div>
-
-          {/* Column 3: Policies */}
-          <div>
-            <h4 className="text-lg font-bold mb-6 text-white border-b border-gray-800 pb-2 inline-block">Policies</h4>
-            <ul className="space-y-3 text-sm text-gray-400">
-              <li><a href="/information/privacy" className="hover:text-brand-yellow transition-colors">Privacy Policy</a></li>
-              <li><a href="/information/terms" className="hover:text-brand-yellow transition-colors">Terms of Service</a></li>
-              <li><a href="/information/shipping" className="hover:text-brand-yellow transition-colors">Shipping Policy</a></li>
-              <li><a href="/information/refunds" className="hover:text-brand-yellow transition-colors">Refund Policy</a></li>
-              <li><a href="/information/faq" className="hover:text-brand-yellow transition-colors">FAQs</a></li>
-            </ul>
-          </div>
-
-          {/* Column 4: Contact & Newsletter */}
-          <div>
-            <h4 className="text-lg font-bold mb-6 text-white border-b border-gray-800 pb-2 inline-block">Stay Connected</h4>
-            <ul className="space-y-4 text-sm text-gray-400 mb-6">
-              <li className="flex items-start space-x-3">
-                <MapPin size={18} className="text-brand-yellow mt-1 flex-shrink-0" />
-                <span>Vijayawada, Andhra Pradesh</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <Phone size={18} className="text-brand-yellow flex-shrink-0" />
-                <span>+91 79817 93537</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <Mail size={18} className="text-brand-yellow flex-shrink-0" />
-                <span>medamkowsik2004@gmail.com</span>
-              </li>
-            </ul>
-
-            <div>
-              <p className="text-xs text-brand-gray mb-2">Subscribe to our newsletter</p>
-              <form className="flex" onSubmit={subscribe}>
-                <input
-                  type="email"
-                  placeholder="Your email address"
-                  aria-label="Newsletter email address" required value={email} onChange={e=>setEmail(e.target.value)}
-                  className="bg-gray-800 text-white px-4 py-2 rounded-l-md focus:outline-none focus:ring-1 focus:ring-brand-yellow w-full text-sm"
-                />
-                <button disabled={busy} type="submit" className="bg-brand-orange text-white px-4 py-2 rounded-r-md hover:bg-orange-600 transition-colors">
-                  {busy?'Saving…':'Subscribe'}
-                </button>
-              </form>
-              <p className="text-xs mt-2">By subscribing, you agree to receive our product updates. Contact us to unsubscribe.</p>
-              {status&&<p role="status" className="text-sm mt-2">{status}</p>}
-            </div>
+          <div className="w-full max-w-md">
+            <p className="mb-3 text-sm font-bold">Letters from the apothecary</p>
+            <p className="mb-4 text-xs leading-relaxed text-brand-cream/60">New harvests, restocks and seasonal rituals. No noise — unsubscribe anytime by contacting us.</p>
+            <form className="flex overflow-hidden rounded-full bg-brand-cream p-1.5 shadow-lg" onSubmit={subscribe}>
+              <label htmlFor="footer-newsletter-email" className="sr-only">Email address for newsletter</label>
+              <input
+                id="footer-newsletter-email"
+                type="email"
+                placeholder="Your email address"
+                required value={email} onChange={e => setEmail(e.target.value)}
+                className="min-h-11 w-full min-w-0 bg-transparent px-4 text-brand-black placeholder:text-brand-earth/45 focus:outline-none"
+              />
+              <button disabled={busy} type="submit" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-brand-terracotta px-5 text-sm font-bold text-white transition-colors hover:bg-brand-moss disabled:opacity-60">
+                {busy ? 'Saving…' : <>Subscribe <ArrowRight size={15} aria-hidden="true" /></>}
+              </button>
+            </form>
+            {status && <p role="status" className="mt-3 text-sm text-brand-yellow">{status}</p>}
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800 pt-8 mt-8 text-center text-xs text-gray-500">
+        {/* Link columns */}
+        <div className="grid grid-cols-2 gap-10 pb-12 lg:grid-cols-4">
+          <nav aria-label="Shop">
+            <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Shop</h3>
+            <ul className="space-y-1 text-sm">
+              {SHOP_LINKS.map(([label, href]) => (
+                <li key={href}><Link to={href} className="inline-flex min-h-9 items-center text-brand-cream/80 transition-colors hover:text-brand-yellow">{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Help and policies">
+            <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Help</h3>
+            <ul className="space-y-1 text-sm">
+              {HELP_LINKS.map(([label, href]) => (
+                <li key={href}><Link to={href} className="inline-flex min-h-9 items-center text-brand-cream/80 transition-colors hover:text-brand-yellow">{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="col-span-2 lg:col-span-2">
+            <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Visit / Write / Call</h3>
+            <ul className="space-y-4 text-sm text-brand-cream/80">
+              <li className="flex items-start gap-3">
+                <MapPin size={18} className="mt-0.5 shrink-0 text-brand-yellow" aria-hidden="true" />
+                <span>Vijayawada, Andhra Pradesh<br /><Link to="/stores" className="font-bold text-brand-cream underline-offset-4 hover:text-brand-yellow hover:underline">Find our store</Link></span>
+              </li>
+              <li>
+                <a href="tel:+917981793537" className="flex min-h-11 items-center gap-3 transition-colors hover:text-brand-yellow">
+                  <Phone size={18} className="shrink-0 text-brand-yellow" aria-hidden="true" /> +91 79817 93537
+                </a>
+              </li>
+              <li>
+                <a href="mailto:medamkowsik2004@gmail.com" className="flex min-h-11 items-center gap-3 break-all transition-colors hover:text-brand-yellow">
+                  <Mail size={18} className="shrink-0 text-brand-yellow" aria-hidden="true" /> medamkowsik2004@gmail.com
+                </a>
+              </li>
+              <li className="flex items-center gap-3 text-brand-cream/60">
+                <Leaf size={18} className="shrink-0 text-brand-sage" aria-hidden="true" />
+                Mfg. Lic. No. A-1511/Ayur · Best before 24 months
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-brand-cream/15 pt-7 text-center text-xs text-brand-cream/55 sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} Anjaneya Herbals. All rights reserved.</p>
+          <p className="font-serif text-sm italic text-brand-cream/70">Pure · Traditional · Natural</p>
         </div>
       </div>
     </footer>

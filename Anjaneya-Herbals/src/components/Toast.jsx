@@ -6,7 +6,7 @@ const Toast = ({ message, type = 'success', onClose }) => {
   const getIcon = () => {
     switch (type) {
       case 'success':
-        return <CheckCircle size={20} className="text-green-500" />;
+        return <CheckCircle size={20} className="text-brand-moss" />;
       case 'error':
         return <XCircle size={20} className="text-red-500" />;
       case 'warning':
@@ -14,7 +14,7 @@ const Toast = ({ message, type = 'success', onClose }) => {
       case 'info':
         return <Info size={20} className="text-blue-500" />;
       default:
-        return <CheckCircle size={20} className="text-green-500" />;
+        return <CheckCircle size={20} className="text-brand-moss" />;
     }
   };
 

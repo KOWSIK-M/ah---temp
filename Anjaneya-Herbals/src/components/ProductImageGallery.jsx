@@ -10,10 +10,10 @@ export default function ProductImageGallery({ images, productName, discount = 0 
   const [zoom, setZoom] = useState(1);
   const choose = (index) => { setSelected(index); setZoom(1); setHovered(false); };
   const step = (direction) => choose((selected + direction + images.length) % images.length);
-  const control = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white text-brand-moss shadow-sm transition-colors hover:bg-green-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-moss disabled:opacity-40';
+  const control = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/95 text-brand-moss shadow-md transition-colors hover:bg-brand-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-moss disabled:opacity-40';
   return <>
     <div className="space-y-3 lg:sticky lg:top-28">
-      <div className="relative overflow-hidden rounded-2xl border border-brand-sage/15 bg-white">
+      <div className="relative overflow-hidden packet-stage rounded-[1.6rem] border border-brand-sage/20">
         <button type="button" aria-label={`Enlarge image of ${productName}`} className="block aspect-square w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-brand-moss"
           onPointerMove={(event) => {
             if (event.pointerType !== 'mouse') return;
@@ -34,7 +34,7 @@ export default function ProductImageGallery({ images, productName, discount = 0 
       </div>
       <p className="flex items-center justify-center gap-2 text-xs text-gray-500"><Scan size={14} /><span className="hidden lg:inline">Hover to explore · </span>Tap image to enlarge</p>
       {images.length > 1 && <div className="flex gap-2 overflow-x-auto p-1">
-        {images.map((src, index) => <button key={`${src}-${index}`} aria-label={`View image ${index + 1}`} aria-pressed={selected === index} onClick={() => choose(index)} className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-white p-1 ${selected === index ? 'border-brand-moss' : 'border-transparent hover:border-brand-sage'}`}><img src={src} alt="" className="h-full w-full object-contain" /></button>)}
+        {images.map((src, index) => <button key={`${src}-${index}`} aria-label={`View image ${index + 1}`} aria-pressed={selected === index} onClick={() => choose(index)} className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 packet-stage p-1 ${selected === index ? 'border-brand-moss' : 'border-transparent hover:border-brand-sage'}`}><img src={src} alt="" className="h-full w-full object-contain" /></button>)}
       </div>}
     </div>
     <Dialog open={open} onClose={() => setOpen(false)} className="relative z-[200]">
@@ -48,7 +48,7 @@ export default function ProductImageGallery({ images, productName, discount = 0 
             <DialogTitle className="truncate font-serif text-lg text-brand-moss">{productName}</DialogTitle>
             <button autoFocus aria-label="Close image viewer" onClick={() => setOpen(false)} className={control}><X size={21} /></button>
           </div>
-          <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-white" tabIndex={0} aria-label="Product image; scroll to explore when zoomed">
+          <div className="min-h-0 flex-1 overflow-auto overscroll-contain packet-stage" tabIndex={0} aria-label="Product image; scroll to explore when zoomed">
             <div className="flex items-center justify-center" style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}>
               <img src={images[selected]} alt={`${productName} enlarged — image ${selected + 1}`} className="h-full w-full object-contain p-4" draggable={false} />
             </div>
