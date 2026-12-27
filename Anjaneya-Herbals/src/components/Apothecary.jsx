@@ -112,7 +112,7 @@ const SPICES = [
   { src: '/star-anise.webp', cls: 'right-[6%] top-[6%] w-14 -rotate-12 sm:w-20' },
   { src: '/cardamom.webp', cls: 'left-[10%] bottom-[10%] w-16 rotate-12 sm:w-24' },
   { src: '/clove.webp', cls: 'right-[12%] bottom-[14%] w-12 rotate-[40deg] sm:w-16' },
-  { src: '/black-pepper.jpg', cls: 'left-[46%] top-[4%] w-12 -rotate-45 mix-blend-multiply sm:w-16' },
+  { src: '/black-pepper.png', cls: 'left-[46%] top-[4%] w-14 -rotate-45 sm:w-20' },
   { src: '/turmeric.webp', cls: 'right-[38%] bottom-[4%] hidden w-20 rotate-[18deg] md:block' },
   { src: '/star-anise.webp', cls: 'left-[30%] bottom-[22%] hidden w-12 rotate-45 lg:block' },
   { src: '/cinnamon.webp', cls: 'right-[26%] top-[30%] hidden w-16 -rotate-[30deg] lg:block' },
