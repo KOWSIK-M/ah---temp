@@ -38,7 +38,7 @@ const AllProductsPage = () => {
     const [selectedCategory, setSelectedCategory] = useState(location.state?.category || 'ALL');
     const [showMobileFilters, setShowMobileFilters] = useState(false);
     const [sortBy, setSortBy] = useState('newest');
-    const [priceRange, setPriceRange] = useState([0, 3000]);
+    const [priceRange, setPriceRange] = useState([0, 1500]);
     const [minRating, setMinRating] = useState(0);
     const [inStockOnly, setInStockOnly] = useState(false);
     const [onSaleOnly, setOnSaleOnly] = useState(false);
@@ -159,7 +159,7 @@ const AllProductsPage = () => {
     // Clear all filters
     const clearAllFilters = () => {
         setSelectedCategory('ALL');
-        setPriceRange([0, 3000]);
+        setPriceRange([0, 1500]);
         setMinRating(0);
         setInStockOnly(false);
         setOnSaleOnly(false);
@@ -179,7 +179,7 @@ const AllProductsPage = () => {
     // Calculate active filter count
     const activeFilterCount = [
         selectedCategory !== 'ALL',
-        priceRange[0] > 0 || priceRange[1] < 3000,
+        priceRange[0] > 0 || priceRange[1] < 1500,
         minRating > 0,
         inStockOnly,
         onSaleOnly
@@ -201,19 +201,19 @@ const AllProductsPage = () => {
         <div className="min-h-screen bg-brand-cream grain pb-16 pt-[76px] sm:pt-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Editorial header */}
-                <header className="relative mb-8 overflow-hidden pt-8 sm:mb-12 sm:pt-12">
-                    <SpiceScatter opacity="opacity-[0.11]" />
-                    <p className="eyebrow mb-3">The apothecary shelf</p>
-                    <h1 className="max-w-3xl font-serif text-4xl font-medium leading-[1.02] text-brand-moss sm:text-6xl">
+                <header className="relative mb-6 overflow-hidden pt-4 sm:mb-8 sm:pt-8">
+                    <SpiceScatter opacity="opacity-[0.05]" />
+                    <p className="eyebrow mb-2">The apothecary shelf</p>
+                    <h1 className="max-w-3xl font-serif text-[2rem] font-medium leading-[1.08] text-brand-moss sm:text-5xl">
                         {selectedCategory !== 'ALL'
                             ? categories.find(c => c.id === selectedCategory)?.name || 'Products'
                             : <>Every herb, <em className="font-light italic text-brand-terracotta">honestly</em> priced.</>}
                     </h1>
-                    <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-brand-earth/70 sm:text-base">
+                    <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-brand-earth/70">
                         Single-herb raw powders, spices, oils and dry fruits from our Vijayawada factory — most packs ₹50–₹160, weight and MRP printed on every label.
                     </p>
-                    <p className="hand-note mt-3 flex max-w-2xl items-start gap-2 text-[17px] leading-snug sm:text-lg">
-                        <LeafMark className="mt-1 h-4 w-4 shrink-0 text-brand-terracotta" />
+                    <p className="mt-2 flex max-w-2xl items-start gap-2 text-sm leading-relaxed text-brand-earth/60">
+                        <LeafMark className="mt-0.5 h-4 w-4 shrink-0 text-brand-terracotta" />
                         <span>{ritualNote}</span>
                     </p>
                 </header>
@@ -243,13 +243,13 @@ const AllProductsPage = () => {
                 <div className="flex flex-col lg:flex-row gap-8">
                     {/* Desktop Sidebar Filters */}
                     <aside className="hidden lg:block w-64 flex-shrink-0">
-                        <div className="surface-card rounded-[1.6rem] p-6 sticky top-28">
+                        <div className="surface-card rounded-[1.25rem] p-5 sticky top-28">
                             <div className="mb-6 flex items-start justify-between gap-3 border-b border-dashed border-brand-sage/40 pb-4">
                                 <div>
-                                    <p className="label-caption mb-1.5 flex items-center gap-1.5 text-[11px]">
+                                    <p className="label-caption mb-1.5 flex items-center gap-1.5 whitespace-nowrap text-[11px] tracking-[0.12em]">
                                         <LeafSprig className="h-4 w-4 shrink-0 text-brand-sage" /> <span className="whitespace-nowrap">From the apothecary</span>
                                     </p>
-                                    <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-brand-moss">
+                                    <h2 className="flex items-center gap-2 whitespace-nowrap font-serif text-[1.35rem] font-semibold text-brand-moss">
                                         <SlidersHorizontal size={19} className="text-brand-terracotta" />
                                         Refine the shelf
                                     </h2>
@@ -265,7 +265,7 @@ const AllProductsPage = () => {
                             </div>
 
                             {/* Category Filter */}
-                            <div className="mb-8">
+                            <div className="mb-6">
                                 <h3 className="label-caption mb-3 text-[11px]">The shelf</h3>
                                 <div className="space-y-2" role="group" aria-label="Product categories">
                                     <button
@@ -291,7 +291,7 @@ const AllProductsPage = () => {
                             </div>
 
                             {/* Price Range Filter */}
-                            <div className="mb-8">
+                            <div className="mb-6">
                                 <div className="mb-3 flex items-baseline justify-between gap-2">
                                     <h3 className="label-caption text-[11px]">Price on the label</h3>
                                     <span className="font-serif text-[15px] font-semibold text-brand-moss">₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}</span>
@@ -299,7 +299,7 @@ const AllProductsPage = () => {
                                 <input
                                     type="range"
                                     min="0"
-                                    max="3000"
+                                    max="1500" step="10"
                                     value={priceRange[0]}
                                     onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
                                     className="range-brand" aria-label="Minimum price"
@@ -307,35 +307,11 @@ const AllProductsPage = () => {
                                 <input
                                     type="range"
                                     min="0"
-                                    max="3000"
+                                    max="1500" step="10"
                                     value={priceRange[1]}
                                     onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
                                     className="range-brand mt-4" aria-label="Maximum price"
                                 />
-                            </div>
-
-                            {/* Rating Filter */}
-                            <div className="mb-8">
-                                <h3 className="label-caption mb-3 text-[11px]">Minimum rating</h3>
-                                <div className="flex gap-2" role="group" aria-label="Minimum rating">
-                                    {[0, 3, 4, 4.5].map(rating => (
-                                        <button
-                                            key={rating}
-                                            onClick={() => setMinRating(rating)}
-                                            aria-pressed={minRating === rating}
-                                            className={ratingClass(minRating === rating)}
-                                        >
-                                            {rating > 0 ? (
-                                                <>
-                                                    <Star size={14} className="fill-current" />
-                                                    <span>{rating}+</span>
-                                                </>
-                                            ) : (
-                                                <span>Any</span>
-                                            )}
-                                        </button>
-                                    ))}
-                                </div>
                             </div>
 
                             {/* Additional Filters */}
@@ -430,7 +406,6 @@ const AllProductsPage = () => {
                                                 className="min-h-11 cursor-pointer appearance-none rounded-full border border-brand-moss/25 bg-white/80 py-2.5 pl-4 pr-10 text-[15px] font-bold text-brand-moss transition-all hover:border-brand-moss focus:border-brand-moss focus:outline-none focus:ring-2 focus:ring-brand-sage/50"
                                             >
                                                 <option value="newest">Newest first</option>
-                                                <option value="rating">Highest rated</option>
                                                 <option value="price_asc">Price: low to high</option>
                                                 <option value="price_desc">Price: high to low</option>
                                             </select>
@@ -471,7 +446,6 @@ const AllProductsPage = () => {
                                     <select id="mobile-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}
                                         className="min-h-11 max-w-[9.5rem] cursor-pointer rounded-full border border-brand-moss/25 bg-white/80 px-3 text-sm font-bold text-brand-moss transition-all hover:border-brand-moss focus:border-brand-moss focus:outline-none focus:ring-2 focus:ring-brand-sage/50">
                                         <option value="newest">Newest</option>
-                                        <option value="rating">Top rated</option>
                                         <option value="price_asc">Price ↑</option>
                                         <option value="price_desc">Price ↓</option>
                                     </select>
@@ -509,10 +483,10 @@ const AllProductsPage = () => {
                                                 </button>
                                             </span>
                                         )}
-                                        {(priceRange[0] > 0 || priceRange[1] < 3000) && (
+                                        {(priceRange[0] > 0 || priceRange[1] < 1500) && (
                                             <span className="chip chip-active min-h-9 py-1 pl-3 pr-1.5 text-[13px]">
                                                 ₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}
-                                                <button onClick={() => setPriceRange([0, 3000])} aria-label="Remove price filter"
+                                                <button onClick={() => setPriceRange([0, 1500])} aria-label="Remove price filter"
                                                     className="grid h-7 w-7 place-items-center rounded-full transition-colors hover:bg-white/20">
                                                     <X size={14} />
                                                 </button>
@@ -627,7 +601,7 @@ const AllProductsPage = () => {
                                                 <input
                                                     type="range"
                                                     min="0"
-                                                    max="3000"
+                                                    max="1500"
                                                     step="10"
                                                     value={priceRange[0]}
                                                     onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
@@ -636,36 +610,12 @@ const AllProductsPage = () => {
                                                 <input
                                                     type="range"
                                                     min="0"
-                                                    max="3000"
+                                                    max="1500"
                                                     step="10"
                                                     value={priceRange[1]}
                                                     onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
                                                     className="range-brand mt-4" aria-label="Maximum price"
                                                 />
-                                            </div>
-                                        </div>
-
-                                        {/* Rating Filter */}
-                                        <div>
-                                            <h3 className="label-caption mb-3 text-[11px]">Minimum rating</h3>
-                                            <div className="flex gap-2" role="group" aria-label="Minimum rating">
-                                                {[0, 3, 4, 4.5].map(rating => (
-                                                    <button
-                                                        key={rating}
-                                                        onClick={() => setMinRating(rating)}
-                                                        aria-pressed={minRating === rating}
-                                                        className={ratingClass(minRating === rating)}
-                                                    >
-                                                        {rating > 0 ? (
-                                                            <>
-                                                                <Star size={14} className="fill-current" />
-                                                                <span>{rating}+</span>
-                                                            </>
-                                                        ) : (
-                                                            <span>Any</span>
-                                                        )}
-                                                    </button>
-                                                ))}
                                             </div>
                                         </div>
 

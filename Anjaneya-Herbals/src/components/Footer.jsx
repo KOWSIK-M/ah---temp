@@ -34,16 +34,16 @@ const Footer = () => {
   return (
     <footer className="grain relative overflow-hidden bg-brand-moss text-brand-cream">
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-sage/15 blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 lg:pt-20">
+      <div className="relative mx-auto max-w-7xl px-5 pb-24 pt-10 sm:px-8 sm:pb-12 lg:pt-14">
         {/* Masthead */}
-        <div className="mb-10 flex flex-col gap-8 border-b border-brand-cream/15 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-8 flex flex-col gap-6 border-b border-brand-cream/15 pb-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <p className="eyebrow mb-4 !text-brand-yellow">Anjaneya Herbals · Vijayawada</p>
-            <p className="font-serif text-4xl font-light leading-[1.08] sm:text-5xl">
+            <p className="font-serif text-3xl font-light leading-[1.12] sm:text-4xl">
               The old herbs,<br /><em className="italic text-brand-yellow">honestly</em> priced.
             </p>
             <p className="mt-5 text-sm leading-relaxed text-brand-cream/70">
-              Seventy-two single-herb raw powders, spices, oils and premium dry fruits — the source behind the brands, ground and packed at our own factory since 2003.
+              76 products — single-herb raw powders, spices, oils and premium dry fruits. The source behind the brands, ground and packed at our own factory since 2003.
             </p>
           </div>
           <div className="w-full max-w-md">
@@ -67,9 +67,9 @@ const Footer = () => {
         </div>
 
         {/* Link columns */}
-        <div className="grid grid-cols-2 gap-8 pb-8 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-6 pb-7 lg:grid-cols-4">
           <nav aria-label="Shop">
-            <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Shop</h3>
+            <h3 className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-yellow">Shop</h3>
             <ul className="space-y-1 text-sm">
               {SHOP_LINKS.map(([label, href, slug]) => (
                 <li key={href}><Link to={href} className="inline-flex min-h-9 items-center gap-2 text-brand-cream/80 transition-colors hover:text-brand-yellow"><CategoryIcon slug={slug} name={label} className="h-4 w-4 shrink-0 text-brand-yellow/80" />{label}</Link></li>
@@ -77,7 +77,7 @@ const Footer = () => {
             </ul>
           </nav>
           <nav aria-label="Help and policies">
-            <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Help</h3>
+            <h3 className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-yellow">Help</h3>
             <ul className="space-y-1 text-sm">
               {HELP_LINKS.map(([label, href]) => (
                 <li key={href}>{href.endsWith('.pdf') ? <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center text-brand-cream/80 transition-colors hover:text-brand-yellow">{label}</a> : <Link to={href} className="inline-flex min-h-9 items-center text-brand-cream/80 transition-colors hover:text-brand-yellow">{label}</Link>}</li>
@@ -85,7 +85,7 @@ const Footer = () => {
             </ul>
           </nav>
           <div className="col-span-2 lg:col-span-2">
-            <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Visit / Write / Call</h3>
+            <h3 className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-yellow">Visit / Write / Call</h3>
             <ul className="space-y-4 text-sm text-brand-cream/80">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-brand-yellow" aria-hidden="true" />
@@ -109,7 +109,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-brand-cream/15 pt-7 text-center text-xs text-brand-cream/70 sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-brand-cream/15 pt-5 text-center text-xs text-brand-cream/70 sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} Anjaneya Herbals. All rights reserved.</p>
           <p className="font-serif text-sm italic text-brand-cream/70">Since 2003 · Raw herbs from the factory · Delivered across India</p>
         </div>

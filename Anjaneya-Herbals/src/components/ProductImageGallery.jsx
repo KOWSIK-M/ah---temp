@@ -13,8 +13,8 @@ export default function ProductImageGallery({ images, productName, discount = 0 
   const control = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/95 text-brand-moss shadow-md transition-colors hover:bg-brand-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-moss disabled:opacity-40';
   return <>
     <div className="space-y-3 lg:sticky lg:top-28">
-      <div className="relative overflow-hidden packet-stage rounded-[1.6rem] border border-brand-sage/20">
-        <button type="button" aria-label={`Enlarge image of ${productName}`} className="block aspect-square w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-brand-moss"
+      <div className="relative overflow-hidden packet-stage rounded-[1.25rem] border border-brand-sage/25">
+        <button type="button" aria-label={`Enlarge image of ${productName}`} className="block aspect-[4/3] max-h-80 w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-brand-moss sm:max-h-[26rem] lg:aspect-[4/5] lg:max-h-[35rem]"
           onPointerMove={(event) => {
             if (event.pointerType !== 'mouse') return;
             const box = event.currentTarget.getBoundingClientRect();
@@ -22,7 +22,7 @@ export default function ProductImageGallery({ images, productName, discount = 0 
             setHovered(true);
           }} onPointerLeave={() => setHovered(false)} onClick={() => { setOpen(true); setHovered(false); }}>
           <img src={images[selected]} alt={`${productName} — image ${selected + 1}`} draggable={false}
-            className="h-full w-full object-contain p-4 transition-transform duration-200 motion-reduce:transition-none sm:p-6"
+            className="h-full w-full object-contain p-3 transition-transform duration-200 motion-reduce:transition-none sm:p-5"
             style={{ transform: hovered ? 'scale(2.5)' : 'scale(1)', transformOrigin: origin }} />
         </button>
         {discount > 0 && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-brand-terracotta px-3 py-1.5 text-xs font-bold text-white">{discount}% OFF</span>}

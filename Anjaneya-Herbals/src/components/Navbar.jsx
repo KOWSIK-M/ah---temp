@@ -83,24 +83,17 @@ const Navbar = () => {
                             animate={{ x: 0, opacity: 1 }}
                             className="flex items-center space-x-3"
                         >
-                            <div className="relative flex-shrink-0">
-                                <div className="flex h-10 w-14 items-center justify-center sm:h-12 sm:w-16">
-                                    <img
-                                        src="/logo-transparent.png"
-                                        alt="Anjaneya Herbals Logo"
-                                        className="h-full w-full object-contain drop-shadow-sm"
-                                        onError={(e) => {
-                                            e.target.onerror = null;
-                                            e.target.src = "https://via.placeholder.com/48x48/5C7A59/FFFFFF?text=AH";
-                                        }}
-                                    />
+                            <div className="relative flex-shrink-0" aria-hidden="true">
+                                <div className="relative grid h-11 w-11 place-items-center rounded-full bg-brand-moss shadow-[0_10px_22px_-12px_rgb(23_56_43/0.8)] ring-1 ring-brand-yellow/50 sm:h-12 sm:w-12">
+                                    <span className="font-serif text-[15px] font-semibold tracking-[0.08em] text-brand-cream sm:text-base">AH</span>
+                                    <Leaf size={11} className="absolute -right-0.5 -top-0.5 text-brand-yellow" />
                                 </div>
                             </div>
                             <div className="flex flex-col min-w-0">
                                 <h1 className="text-base sm:text-xl font-serif font-semibold text-brand-moss group-hover:text-brand-terracotta transition-colors whitespace-nowrap">
                                     Anjaneya Herbals
                                 </h1>
-                                <span className="hidden min-[380px]:block text-[9px] sm:text-xs text-brand-terracotta font-bold tracking-[0.22em] uppercase whitespace-nowrap">
+                                <span className="hidden min-[380px]:block text-[11px] text-brand-terracotta font-bold tracking-[0.18em] uppercase whitespace-nowrap">
                                     Ayurvedic Apothecary
                                 </span>
                             </div>
