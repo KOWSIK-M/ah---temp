@@ -1,4 +1,5 @@
 import React from 'react';
+import { Droplets, Flower2, Grape, HeartPulse, Leaf, UtensilsCrossed } from 'lucide-react';
 
 /*
   Anjaneya Herbals — hand-drawn Ayurvedic icon set.
@@ -112,24 +113,29 @@ export function DryFruitIcon({ className = 'h-5 w-5' }) {
   );
 }
 
-/* One mark per shelf — used on tiles, chips, sidebar, footer */
+/* One mark per shelf — clean Lucide glyphs (hand-drawn paths read as
+   broken at 20px, per owner feedback 27 Dec 2026) */
+function lucide(Icon) {
+  return function CategoryGlyph({ className = 'h-5 w-5' }) {
+    return <Icon className={className} strokeWidth={1.8} aria-hidden="true" />;
+  };
+}
 export const CATEGORY_ICONS = {
-  'health-wellness': MortarIcon,
-  'hair-care': LeafIcon,
-  'face-care': AlmondIcon,
-  'body-care': OilDropIcon,
-  spices: CinnamonIcon,
-  'dry-fruits': CashewIcon,
+  'health-wellness': lucide(HeartPulse),
+  'hair-care': lucide(Leaf),
+  'face-care': lucide(Flower2),
+  'body-care': lucide(Droplets),
+  spices: lucide(UtensilsCrossed),
+  'dry-fruits': lucide(Grape),
 };
 
-/* Same mapping keyed by display name (product cards carry the name) */
 export const CATEGORY_NAME_ICONS = {
-  'Health & Wellness': MortarIcon,
-  'Hair Care': LeafIcon,
-  'Face Care': AlmondIcon,
-  'Body Care': OilDropIcon,
-  Spices: CinnamonIcon,
-  'Dry Fruits': CashewIcon,
+  'Health & Wellness': CATEGORY_ICONS['health-wellness'],
+  'Hair Care': CATEGORY_ICONS['hair-care'],
+  'Face Care': CATEGORY_ICONS['face-care'],
+  'Body Care': CATEGORY_ICONS['body-care'],
+  Spices: CATEGORY_ICONS.spices,
+  'Dry Fruits': CATEGORY_ICONS['dry-fruits'],
 };
 
 export function CategoryIcon({ slug, name, className = 'h-5 w-5' }) {
