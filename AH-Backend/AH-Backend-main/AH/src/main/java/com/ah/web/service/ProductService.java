@@ -161,6 +161,7 @@ public class ProductService {
         return productRepository.countByStock(0);
     }
 
+    @Transactional(readOnly = true)
     public List<ProductResponse> getLowStockProducts(int threshold) {
         return productRepository.findTop5ByStockLessThanEqualOrderByStockAsc(threshold)
                 .stream()
