@@ -1,64 +1,254 @@
-import React, { useEffect } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
-import Hero from '../components/Hero';
-import CategorySection from '../components/CategorySection';
-import ProductGrid from '../components/ProductGrid';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Leaf, ShieldCheck, Sparkles, Truck } from 'lucide-react';
+import ProductCard from '../components/ProductCard';
 import StoreLocator from '../components/StoreLocator';
-import TrustIndicators from '../components/TrustIndicators';
-import CTABanner from '../components/CTABanner';
 import Footer from '../components/Footer';
+import { productsApi } from '../services/api';
+import turmericImage from '../assets/hero-turmeric.webp';
+import spicesImg from '../assets/category-covers/spices.webp';
+import dryFruitsImg from '../assets/category-covers/dry-fruits.webp';
+import hairCareImg from '../assets/category-covers/hair-care.webp';
+import bodyCareImg from '../assets/category-covers/body-care.webp';
+import faceCareImg from '../assets/category-covers/face-care.webp';
+import healthImg from '../assets/category-covers/health-wellness.webp';
 
-function HomePage() {
-    const location = useLocation();
-    const { categoryId } = useParams();
+const CATEGORIES = [
+  { slug: 'health-wellness', name: 'Health & Wellness', line: 'Ashwagandha, Triphala, Guduchi & the daily tonics', img: healthImg },
+  { slug: 'hair-care', name: 'Hair Care', line: 'Bhrungaraj, Shikakai, Henna — the old way to strong hair', img: hairCareImg },
+  { slug: 'face-care', name: 'Face Care', line: 'Multani matti, orange peel & glow powders', img: faceCareImg },
+  { slug: 'body-care', name: 'Body Care', line: 'Herbal bath powders and cooling body rituals', img: bodyCareImg },
+  { slug: 'spices', name: 'Spices', line: 'Curry leaf, dalchini, saunf from the family shelf', img: spicesImg },
+  { slug: 'dry-fruits', name: 'Dry Fruits', line: 'Premium raisins, pistachio & festive staples', img: dryFruitsImg },
+];
 
-    useEffect(() => {
-        // Handle scrolling to hash element if present
-        if (location.hash) {
-            const id = location.hash.replace('#', '');
-            const element = document.getElementById(id);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
-        } else {
-            window.scrollTo(0, 0);
-        }
-    }, [location, categoryId]);
+const RAILS = [
+  { slug: 'hair-care', name: 'Hair Care', kicker: 'The hair ritual', title: 'Roots first.', copy: 'Bhrungaraj and shikakai have washed and strengthened Indian hair for centuries — no foam, no fuss, just the powder and patience.' },
+  { slug: 'face-care', name: 'Face Care', kicker: 'The glow ritual', title: 'Skin, the slow way.', copy: 'Multani matti, wild turmeric and orange peel — face packs your grandmother would recognise, priced like she would expect.' },
+  { slug: 'health-wellness', name: 'Health & Wellness', kicker: 'The daily tonic', title: 'One spoon, every morning.', copy: 'Ashwagandha for strength, triphala for balance, guduchi for immunity. Single-herb powders, nothing hidden.' },
+];
 
-    const getTitle = () => {
-        if (!categoryId) return "Best Sellers";
-        return categoryId.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-    };
+const CURATED = ['Ashwagandha Powder', 'Triphala Powder (Seedless)', 'Brungaraj Powder', 'Multani Matti', 'Curry Leaf Powder', 'Herbal Bath Powder', 'Tulasi Powder', 'Henna Powder'];
 
-    return (
-        <div className="min-h-screen bg-brand-cream font-sans pb-20 lg:pb-0 overflow-x-hidden">
-            {!categoryId && <Hero />}
-            <div id="products">
-                {!categoryId && <CategorySection />}
-            </div>
+const fadeUp = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+};
 
-            {/* Featured Products */}
-            <ProductGrid
-                title={getTitle()}
-                categoryId={categoryId}
-            />
-
-            {/* Content only for home page, not category pages */}
-            {!categoryId && (
-                <>
-                    {/* Second Product Section */}
-                    <div className="botanical-section py-4">
-                        <ProductGrid title="New Arrivals" />
-                    </div>
-
-                    <CTABanner />
-
-                    <StoreLocator />
-                    <Footer/>
-                </>
-            )}
-        </div>
-    );
+function SectionHead({ kicker, title, copy, dark = false }) {
+  return (
+    <motion.div {...fadeUp} className="mb-10 max-w-2xl">
+      <p className={`mb-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${dark ? 'text-brand-yellow' : 'text-brand-terracotta'}`}>{kicker}</p>
+      <h2 className={`font-serif text-4xl leading-[1.02] sm:text-5xl ${dark ? 'text-brand-cream' : 'text-brand-moss'}`}>{title}</h2>
+      {copy && <p className={`mt-4 text-sm leading-relaxed sm:text-base ${dark ? 'text-brand-cream/70' : 'text-brand-earth/70'}`}>{copy}</p>}
+    </motion.div>
+  );
 }
 
-export default HomePage;
+export default function HomePage() {
+  const location = useLocation();
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.replace('#', ''))?.scrollIntoView({ behavior: 'smooth' });
+    else window.scrollTo(0, 0);
+  }, [location]);
+
+  useEffect(() => {
+    let active = true;
+    productsApi.getAll({ size: 100 })
+      .then((data) => { if (active) setProducts(data.content || data || []); })
+      .catch(() => {})
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  const byCategory = useMemo(() => {
+    const map = {};
+    products.forEach((p) => { (map[p.categoryName] ||= []).push(p); });
+    return map;
+  }, [products]);
+
+  const curated = useMemo(() => {
+    const picked = CURATED.map((n) => products.find((p) => p.name === n)).filter(Boolean);
+    return picked.length >= 4 ? picked : products.slice(0, 8);
+  }, [products]);
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-brand-cream font-sans text-brand-black">
+      {/* ---------- HERO ---------- */}
+      <section className="relative overflow-hidden pt-28 sm:pt-32">
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-sage/25 blur-3xl" />
+        <div className="pointer-events-none absolute -left-52 top-72 h-[26rem] w-[26rem] rounded-full bg-brand-yellow/20 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 sm:px-8 lg:grid-cols-12 lg:pb-24">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-7">
+            <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.34em] text-brand-terracotta">
+              <span className="h-px w-10 bg-brand-terracotta" /> Anjaneya Herbals · Ayurvedic powders
+            </p>
+            <h1 className="font-serif text-[clamp(3rem,9vw,6.2rem)] font-medium leading-[0.95] text-brand-moss">
+              The old herbs,<br />
+              <em className="font-light italic text-brand-terracotta">exactly</em> as they<br />
+              were meant to be.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-brand-earth/75 sm:text-lg">
+              Seventy-two single-herb powders — ashwagandha to yashti madhu — ground, packed and priced honestly from ₹50. No blends hiding fillers. Just the herb, its weight, and its name in two languages.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Link to="/products" className="group inline-flex items-center gap-2 rounded-full bg-brand-moss px-7 py-3.5 text-sm font-semibold text-brand-cream transition-colors hover:bg-brand-terracotta">
+                Shop all {products.length || 76} products <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link to="/category/health-wellness" className="inline-flex items-center gap-2 rounded-full border border-brand-moss/30 px-7 py-3.5 text-sm font-semibold text-brand-moss transition-colors hover:border-brand-moss hover:bg-brand-moss hover:text-brand-cream">
+                Health &amp; Wellness
+              </Link>
+            </div>
+            <dl className="mt-12 grid max-w-lg grid-cols-3 divide-x divide-brand-moss/15">
+              {[['72', 'herbal powders'], ['6', 'ritual categories'], ['₹50', 'starting price']].map(([v, l]) => (
+                <div key={l} className="px-4 first:pl-0">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="font-serif text-3xl text-brand-moss sm:text-4xl">{v}</dd>
+                  <dd className="mt-1 text-[11px] uppercase tracking-[0.18em] text-brand-earth/60">{l}</dd>
+                </div>
+              ))}
+            </dl>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }} className="relative lg:col-span-5">
+            <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-t-[999px] rounded-b-[2rem] shadow-[0_40px_80px_-30px_rgba(30,58,47,0.45)]">
+              <img src={turmericImage} alt="Turmeric and Ayurvedic herbs" className="h-full w-full object-cover" fetchPriority="high" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-moss/35 via-transparent to-transparent" />
+            </div>
+            <motion.img src="/products/ashwagandha-powder.webp" alt="Ashwagandha Powder packet" initial={{ y: 16, opacity: 0, rotate: -7 }} animate={{ y: 0, opacity: 1, rotate: -7 }} transition={{ delay: 0.7, duration: 0.8 }}
+              className="absolute -left-2 bottom-10 w-28 rounded-xl shadow-2xl ring-4 ring-brand-cream sm:-left-8 sm:w-36" />
+            <motion.img src="/products/triphala-powder-seedless.webp" alt="Triphala Powder packet" initial={{ y: -16, opacity: 0, rotate: 6 }} animate={{ y: 0, opacity: 1, rotate: 6 }} transition={{ delay: 0.9, duration: 0.8 }}
+              className="absolute -right-2 top-8 w-24 rounded-xl shadow-2xl ring-4 ring-brand-cream sm:-right-6 sm:w-32" />
+            <div className="absolute -bottom-5 right-6 rounded-2xl bg-brand-moss px-5 py-3 text-brand-cream shadow-xl">
+              <p className="font-serif text-xl leading-none">Ashwagandha</p>
+              <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-brand-cream/70">100 g · ₹160</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ---------- MARQUEE ---------- */}
+      <div className="overflow-hidden bg-brand-moss py-3.5 text-brand-cream" aria-hidden="true">
+        <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap font-serif text-lg italic">
+          {[0, 1].map((n) => (
+            <span key={n} className="flex items-center gap-8">
+              {['Ashwagandha', 'Bhrungaraj', 'Triphala', 'Multani Matti', 'Shikakai', 'Guduchi', 'Curry Leaf', 'Tulasi', 'Henna', 'Yashti Madhu'].map((w) => (
+                <span key={w} className="flex items-center gap-8">{w}<Leaf size={14} className="text-brand-yellow" /></span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ---------- CATEGORIES ---------- */}
+      <section id="categories" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <SectionHead kicker="Shop by ritual" title={<>Six shelves,<br /><em className="font-light italic text-brand-terracotta">one apothecary.</em></>} copy="Every powder now lives where you would actually use it — hair, face, body, kitchen, or the morning tonic shelf." />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORIES.map((cat, i) => {
+            const count = byCategory[cat.name]?.length;
+            return (
+              <motion.div key={cat.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 3) * 0.1 }}>
+                <Link to={`/category/${cat.slug}`} className="group relative block overflow-hidden rounded-[1.75rem] shadow-sm transition-shadow hover:shadow-[0_30px_60px_-25px_rgba(30,58,47,0.5)]">
+                  <img src={cat.img} alt={cat.name} loading="lazy" className="aspect-[16/11] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-black/85 via-brand-black/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-yellow">{count ? `${count} products` : 'Explore'}</p>
+                      <h3 className="mt-1 font-serif text-3xl text-brand-cream">{cat.name}</h3>
+                      <p className="mt-1 max-w-xs text-xs leading-relaxed text-brand-cream/75">{cat.line}</p>
+                    </div>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-cream/15 text-brand-cream backdrop-blur transition-all group-hover:bg-brand-yellow group-hover:text-brand-black">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ---------- CURATED ---------- */}
+      <section className="bg-[#EDE9DC] py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead kicker="Start here" title={<>The eight every<br />home should know.</>} />
+            <Link to="/products" className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-brand-terracotta hover:text-brand-moss">View everything <ArrowRight size={16} /></Link>
+          </div>
+          {loading && <p className="py-10 text-center font-serif text-2xl italic text-brand-moss/60">Waking the store… the first load after a quiet spell takes a moment.</p>}
+          {!loading && curated.length === 0 && <p className="py-10 text-center text-brand-earth/70">The catalog is resting. Please refresh in a minute.</p>}
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {curated.map((p, i) => (
+              <motion.div key={p.id} {...fadeUp} transition={{ ...fadeUp.transition, delay: (i % 4) * 0.08 }}>
+                <ProductCard product={{ ...p, category: p.categoryName }} priority={i < 4} />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- RITUAL RAILS ---------- */}
+      {RAILS.map((rail, idx) => {
+        const items = (byCategory[rail.name] || []).slice(0, 10);
+        if (!loading && items.length === 0) return null;
+        return (
+          <section key={rail.slug} className={`py-20 lg:py-24 ${idx % 2 ? 'bg-[#EDE9DC]' : ''}`}>
+            <div className="mx-auto max-w-7xl px-5 sm:px-8">
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <SectionHead kicker={rail.kicker} title={rail.title} copy={rail.copy} />
+                <Link to={`/category/${rail.slug}`} className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-brand-terracotta hover:text-brand-moss">All {rail.name} <ArrowRight size={16} /></Link>
+              </div>
+            </div>
+            <div className="scrollbar-hide flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+              {items.map((p) => (
+                <div key={p.id} className="w-52 shrink-0 snap-start sm:w-64">
+                  <ProductCard product={{ ...p, category: p.categoryName }} />
+                </div>
+              ))}
+              {loading && [...Array(4)].map((_, i) => <div key={i} className="h-80 w-52 shrink-0 animate-pulse rounded-3xl bg-brand-sand sm:w-64" />)}
+            </div>
+          </section>
+        );
+      })}
+
+      {/* ---------- MANIFESTO ---------- */}
+      <section className="relative overflow-hidden bg-brand-moss py-24 text-brand-cream lg:py-32">
+        <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand-sage/20 blur-3xl" />
+        <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
+          <motion.div {...fadeUp}>
+            <Sparkles className="mx-auto mb-6 text-brand-yellow" size={26} />
+            <p className="font-serif text-[clamp(1.9rem,5vw,3.4rem)] font-light leading-[1.18]">
+              “A powder should be <em className="italic text-brand-yellow">one herb</em>, honestly weighed, honestly priced — the way Ayurveda was practised in our homes long before it was a label.”
+            </p>
+            <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.34em] text-brand-cream/60">The Anjaneya Herbals promise</p>
+          </motion.div>
+          <div className="mx-auto mt-16 grid max-w-3xl gap-8 text-left sm:grid-cols-3">
+            {[
+              [Leaf, 'Single-herb purity', 'What the packet says is what is inside. Net weight and MRP printed on every label.'],
+              [ShieldCheck, 'Licensed & labelled', 'Manufactured under Mfg. Lic. No. A-1511/Ayur, best before 24 months.'],
+              [Truck, 'Priced for daily use', 'Most powders ₹50–₹160, so the ritual survives the month, not just the week.'],
+            ].map(([Icon, h, t]) => (
+              <motion.div key={h} {...fadeUp} className="rounded-3xl border border-brand-cream/15 bg-brand-cream/5 p-6">
+                <Icon size={22} className="text-brand-yellow" />
+                <h3 className="mt-4 font-serif text-xl">{h}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-cream/70">{t}</p>
+              </motion.div>
+            ))}
+          </div>
+          <Link to="/products" className="mt-14 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-8 py-3.5 text-sm font-semibold text-brand-black transition-colors hover:bg-brand-cream">
+            Begin your ritual <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
+
+      <StoreLocator />
+      <Footer />
+    </div>
+  );
+}
