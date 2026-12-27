@@ -41,7 +41,7 @@ const Footer = () => {
               The old herbs,<br /><em className="italic text-brand-yellow">honestly</em> priced.
             </p>
             <p className="mt-5 text-sm leading-relaxed text-brand-cream/70">
-              Seventy-two single-herb Ayurvedic powders, spices and premium dry fruits — ground, packed and labelled the way our family has always done it.
+              Seventy-two single-herb raw powders, spices, oils and premium dry fruits — the source behind the brands, ground and packed at our own factory since 2003.
             </p>
           </div>
           <div className="w-full max-w-md">
@@ -109,7 +109,7 @@ const Footer = () => {
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-brand-cream/15 pt-7 text-center text-xs text-brand-cream/70 sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} Anjaneya Herbals. All rights reserved.</p>
-          <p className="font-serif text-sm italic text-brand-cream/70">Pure · Traditional · Natural</p>
+          <p className="font-serif text-sm italic text-brand-cream/70">Since 2003 · Raw herbs from the factory · Delivered across India</p>
         </div>
       </div>
     </footer>

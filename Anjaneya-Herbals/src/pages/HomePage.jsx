@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Leaf, ShieldCheck, Sparkles, Truck
 import ProductCard from '../components/ProductCard';
 const HerbScene3D = React.lazy(() => import('../components/HerbScene3D'));
 import StoreLocator from '../components/StoreLocator';
+import { LeafSprig } from '../components/Apothecary';
 import Footer from '../components/Footer';
 import { productsApi } from '../services/api';
 import turmericImage from '../assets/hero-turmeric.webp';
@@ -93,7 +94,7 @@ export default function HomePage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 sm:gap-12 sm:px-8 lg:grid-cols-12 lg:pb-24">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-7">
             <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.34em] text-brand-terracotta">
-              <span className="h-px w-10 bg-brand-terracotta" /> Anjaneya Herbals · Ayurvedic powders
+              <span className="h-px w-10 bg-brand-terracotta" /> Anjaneya Herbals · Raw herbs, powders & oils
             </p>
             <h1 className="font-serif text-[clamp(2.65rem,11vw,6.2rem)] font-medium leading-[0.95] text-brand-moss">
               The old herbs,<br />
@@ -286,6 +287,26 @@ export default function HomePage() {
             Begin your ritual <ArrowRight size={16} />
           </Link>
         </div>
+      </section>
+
+{/* ---------- HERITAGE ---------- */}
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
+        <motion.div {...fadeUp} className="letter-paper relative overflow-hidden rounded-[2rem] px-6 py-10 text-center sm:px-12 sm:py-14">
+          <LeafSprig className="mx-auto h-12 w-12 text-brand-moss" />
+          <p className="eyebrow mt-5">Since 2003 · Vijayawada, delivered across India</p>
+          <h2 className="mx-auto mt-3 max-w-2xl font-serif text-3xl leading-tight text-brand-moss sm:text-4xl">
+            Wholesale roots. Retail warmth.<br />
+            <em className="font-light italic text-brand-terracotta">For every age in the family.</em>
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-brand-earth/75 sm:text-base">
+            For over two decades our family has supplied raw herbs, powders and oils from our own factory in Vijayawada — wholesalers and retailers, and the source behind wellness brands that formulate with our raw materials. Now delivered across India, from a child's first spoon to a grandparent's daily ritual.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <span className="stamp stamp-moss">Factory-made powders</span>
+            <span className="stamp stamp-terracotta">Mfg. Lic. A-1511/Ayur</span>
+            <span className="stamp stamp-moss">Delivered across India</span>
+          </div>
+        </motion.div>
       </section>
 
       <StoreLocator />

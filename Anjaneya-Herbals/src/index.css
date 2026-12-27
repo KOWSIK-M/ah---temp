@@ -240,3 +240,115 @@
   }
   .marquee-track { animation: none; }
 }
+
+/* ============================================================
+   Signature motif — "A letter from the apothecary"
+   The order journey told as the herb's journey: ground in
+   Vijayawada, packed by hand, sent with care, to your door.
+   Packet-label typography + a hand-drawn leaf thread.
+   ============================================================ */
+@layer components {
+  /* Packet-label receipt: the summary styled as the printed label
+     on every Anjaneya packet — bordered, perforated, stamped. */
+  .label-receipt {
+    position: relative;
+    background:
+      linear-gradient(180deg, #FDFAF1 0%, #F8F1DE 100%);
+    border: 1.5px solid rgb(51 36 26 / 0.55);
+    border-radius: 6px;
+    box-shadow: 0 18px 40px -22px rgb(51 36 26 / 0.45);
+  }
+  .label-receipt::before {
+    /* perforated top edge, like a torn packet label */
+    content: '';
+    position: absolute;
+    inset: -1.5px -1.5px auto -1.5px;
+    height: 7px;
+    border-radius: 6px 6px 0 0;
+    background-image: radial-gradient(circle at 6px 3.5px, rgb(51 36 26 / 0.5) 1.6px, transparent 1.7px);
+    background-size: 14px 7px;
+    background-repeat: repeat-x;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .label-rule {
+    border-top: 1.5px solid rgb(51 36 26 / 0.55);
+  }
+  .label-rule-dashed {
+    border-top: 1px dashed rgb(51 36 26 / 0.4);
+  }
+  .label-caption {
+    @apply text-[10px] font-extrabold uppercase tracking-[0.24em] text-brand-earth/60;
+  }
+  /* Rubber-stamp badge, slightly rotated like a hand stamp */
+  .stamp {
+    @apply inline-flex items-center gap-1.5 rounded-[4px] border-2 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em];
+    transform: rotate(-3deg);
+  }
+  .stamp-moss { @apply border-brand-moss/70 text-brand-moss; }
+  .stamp-terracotta { @apply border-brand-terracotta/80 text-brand-terracotta; }
+
+  /* Selectable option bars (payment methods, pack sizes, sort) */
+  .option-bar {
+    @apply relative flex min-h-14 w-full items-center gap-3.5 rounded-2xl border bg-white/85 px-4 py-3.5 text-left transition-all duration-300 active:scale-[0.99];
+    border-color: rgb(126 155 122 / 0.45);
+    box-shadow: 0 6px 20px -14px rgb(23 56 43 / 0.35);
+  }
+  .option-bar:hover { border-color: rgb(23 56 43 / 0.55); }
+  .option-bar-active {
+    border-color: var(--color-brand-moss);
+    background: linear-gradient(135deg, #FBF6E9 0%, #F0E7CF 100%);
+    box-shadow: 0 16px 34px -18px rgb(23 56 43 / 0.5), inset 0 0 0 1px var(--color-brand-moss);
+  }
+  .option-radio {
+    @apply grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-brand-sage/70 bg-white transition-all duration-300;
+  }
+  .option-bar-active .option-radio {
+    border-color: var(--color-brand-moss);
+    background: var(--color-brand-moss);
+    color: var(--color-brand-cream);
+  }
+
+  /* Designed inline alert (server errors, not just toast) */
+  .alert-letter {
+    @apply flex items-start gap-3 rounded-2xl border border-brand-terracotta/45 bg-[#FBEEE3] px-4 py-3.5 text-sm leading-relaxed text-brand-earth;
+    box-shadow: 0 12px 28px -18px rgb(180 74 33 / 0.55);
+  }
+
+  /* Thank-you letter paper */
+  .letter-paper {
+    background:
+      repeating-linear-gradient(180deg, transparent 0 31px, rgb(126 155 122 / 0.14) 31px 32px),
+      linear-gradient(180deg, #FDFAF1 0%, #F7EFDB 100%);
+    border: 1px solid rgb(51 36 26 / 0.25);
+    box-shadow: 0 30px 60px -30px rgb(51 36 26 / 0.5);
+  }
+  .hand-note {
+    @apply font-serif italic text-brand-earth/85;
+  }
+}
+
+/* Success leaves drifting down (transform/opacity only) */
+@keyframes leafDrift {
+  0% { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translate3d(var(--drift, 24px), 46vh, 0) rotate(300deg); opacity: 0; }
+}
+.leaf-drift { animation: leafDrift var(--fall, 3.6s) ease-in forwards; }
+
+/* Stamp presses in */
+@keyframes stampIn {
+  0% { transform: rotate(-14deg) scale(1.7); opacity: 0; }
+  60% { transform: rotate(-3deg) scale(0.94); opacity: 1; }
+  100% { transform: rotate(-3deg) scale(1); opacity: 1; }
+}
+.stamp-in { animation: stampIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Thread draws itself */
+@keyframes threadDraw { from { stroke-dashoffset: var(--thread-len, 600); } to { stroke-dashoffset: 0; } }
+.thread-draw { animation: threadDraw 1.6s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-drift, .stamp-in, .thread-draw { animation: none; }
+  .leaf-drift { opacity: 0; }
+}

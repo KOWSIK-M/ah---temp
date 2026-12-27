@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Search, ShoppingBag, Menu, X, User, Leaf, ChevronDown, LogOut } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
+import { LeafMark, LeafSprig } from './Apothecary';
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,6 +14,7 @@ const Navbar = () => {
     const { user, logout, isAuthenticated } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
+    const reduceMotion = useReducedMotion();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -113,24 +115,57 @@ const Navbar = () => {
                                     className="px-3.5 py-2.5 text-[13px] font-extrabold tracking-[0.14em] text-brand-moss hover:text-brand-terracotta transition-colors flex items-center"
                                 >
                                     {item.label}
-                                    {item.dropdown && <ChevronDown size={16} className="ml-1" />}
+                                    {item.dropdown && (
+                                        <ChevronDown size={16} className={`ml-1 transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                                    )}
                                 </Link>
 
                                 {item.dropdown && (
-                                    <div className={`absolute top-full left-0 w-56 pt-2 transition-all duration-300 ${isDropdownOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
-                                        <div className="glass-effect rounded-xl p-3 shadow-2xl border border-white/20">
-                                            {item.dropdown.map((subItem) => (
-                                                <Link
-                                                    key={subItem.label}
-                                                    to={subItem.href}
-                                                    className="block px-4 py-2.5 text-sm font-semibold text-brand-moss hover:bg-brand-sand hover:text-brand-terracotta rounded-lg transition-all"
-                                                    onClick={() => setIsDropdownOpen(false)}
-                                                >
-                                                    {subItem.label}
-                                                </Link>
-                                            ))}
-                                        </div>
-                                    </div>
+                                    <AnimatePresence>
+                                        {isDropdownOpen && (
+                                            <motion.div
+                                                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
+                                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }}
+                                                transition={{ duration: reduceMotion ? 0.01 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                                                className="absolute left-0 top-full w-72 origin-top-left pt-2"
+                                            >
+                                                <div className="overflow-hidden rounded-2xl border border-brand-sage/30 bg-brand-cream/95 shadow-[0_28px_50px_-24px_rgb(23_56_43/0.55)] backdrop-blur-xl">
+                                                    <div className="flex items-center justify-between px-4 pb-2 pt-3.5">
+                                                        <span className="label-caption text-[11px]">Six shelves</span>
+                                                        <LeafSprig className="h-5 w-5 text-brand-sage" />
+                                                    </div>
+                                                    <div className="mx-4 border-t border-dashed border-brand-sage/50" aria-hidden="true" />
+                                                    <div className="p-2">
+                                                        {item.dropdown.map((subItem) => {
+                                                            const isActive = location.pathname === subItem.href;
+                                                            const isAll = subItem.href === '/products';
+                                                            return (
+                                                                <Link
+                                                                    key={subItem.label}
+                                                                    to={subItem.href}
+                                                                    aria-current={isActive ? 'page' : undefined}
+                                                                    className={`group/item flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-[15px] transition-all duration-200 motion-safe:hover:translate-x-0.5 ${isAll ? 'mt-1 border-t border-dashed border-brand-sage/40 pt-3 font-serif text-base' : ''} ${isActive
+                                                                        ? 'bg-brand-moss font-bold text-brand-cream shadow-[0_12px_24px_-14px_rgb(23_56_43/0.7)]'
+                                                                        : 'font-semibold text-brand-moss hover:bg-brand-sand hover:text-brand-terracotta'}`}
+                                                                    onClick={() => setIsDropdownOpen(false)}
+                                                                >
+                                                                    <LeafMark className={`h-3.5 w-3.5 shrink-0 transition-colors ${isActive ? 'text-brand-cream' : 'text-brand-sage group-hover/item:text-brand-terracotta'}`} />
+                                                                    {subItem.label}
+                                                                </Link>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                    <div className="border-t border-dashed border-brand-sage/50 bg-brand-sand/60 px-4 py-2.5">
+                                                        <p className="hand-note flex items-start gap-2 text-sm leading-snug">
+                                                            <LeafMark className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-terracotta" />
+                                                            <span>Since 2003 · Raw herbs from our factory, delivered across India</span>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
                                 )}
 
                                 <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-gradient-to-r from-brand-terracotta to-brand-sage transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
@@ -259,9 +294,10 @@ const Navbar = () => {
             <AnimatePresence>
                 {isMenuOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -20 }}
+                        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
+                        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
+                        transition={{ duration: reduceMotion ? 0.01 : 0.25, ease: [0.22, 1, 0.36, 1] }}
                         className="lg:hidden fixed inset-0 top-[68px] bg-brand-cream z-40"
                     >
                         <div className="h-full overflow-y-auto">
@@ -309,17 +345,33 @@ const Navbar = () => {
 
                                         {/* Mobile Dropdown */}
                                         {item.dropdown && (
-                                            <div className="ml-4 pl-4 border-l-2 border-brand-sand mt-1 space-y-1">
-                                                {item.dropdown.map((subItem) => (
-                                                    <Link
-                                                        key={subItem.label}
-                                                        to={subItem.href}
-                                                        onClick={() => setIsMenuOpen(false)}
-                                                        className="flex min-h-11 items-center py-2 px-4 text-[15px] font-semibold text-brand-earth/75 hover:text-brand-terracotta transition-colors"
-                                                    >
-                                                        {subItem.label}
-                                                    </Link>
-                                                ))}
+                                            <div className="ml-4 mt-1 border-l-2 border-dashed border-brand-sage/40 pl-3">
+                                                <p className="label-caption flex items-center gap-1.5 px-3 pb-1 pt-2 text-[11px]">
+                                                    <LeafSprig className="h-4 w-4 text-brand-sage" /> Six shelves
+                                                </p>
+                                                <div className="space-y-1">
+                                                    {item.dropdown.map((subItem) => {
+                                                        const isActive = location.pathname === subItem.href;
+                                                        const isAll = subItem.href === '/products';
+                                                        return (
+                                                            <Link
+                                                                key={subItem.label}
+                                                                to={subItem.href}
+                                                                onClick={() => setIsMenuOpen(false)}
+                                                                aria-current={isActive ? 'page' : undefined}
+                                                                className={`flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-[15px] transition-all duration-200 active:scale-[0.99] ${isAll ? 'mt-1 border-t border-dashed border-brand-sage/40 pt-3 font-serif text-base' : ''} ${isActive
+                                                                    ? 'bg-brand-moss font-bold text-brand-cream'
+                                                                    : 'font-semibold text-brand-earth/80 hover:bg-brand-sand hover:text-brand-terracotta'}`}
+                                                            >
+                                                                <LeafMark className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-brand-cream' : 'text-brand-sage'}`} />
+                                                                {subItem.label}
+                                                            </Link>
+                                                        );
+                                                    })}
+                                                </div>
+                                                <p className="hand-note px-3 pb-2 pt-2.5 text-[15px] leading-snug">
+                                                    Since 2003 · Raw herbs from our factory, delivered across India.
+                                                </p>
                                             </div>
                                         )}
                                     </div>

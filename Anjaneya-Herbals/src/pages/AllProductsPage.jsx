@@ -3,11 +3,23 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { productsApi, categoriesApi } from '../services/api';
 import ProductCard from '../components/ProductCard';
 import Footer from '../components/Footer';
-import { 
-  Search, Filter, ChevronDown, ChevronLeft, ChevronRight, 
-  Package, X, Star, TrendingUp, Sparkles, DollarSign,
-  SlidersHorizontal, Grid3x3, List
+import { LeafSprig, LeafMark } from '../components/Apothecary';
+import {
+  Search, Filter, ChevronDown, ChevronLeft, ChevronRight,
+  X, Star, SlidersHorizontal, Grid3x3, List
 } from 'lucide-react';
+
+// Hand-written shelf notes, one per category — daily-life Ayurveda for
+// every age, no medical claims. Real facts only (est. 2003, Vijayawada).
+const RITUAL_NOTES = {
+    all: 'From children to grandparents — the same shelf our family has kept since 2003.',
+    'health-wellness': 'Daily-life Ayurveda for every age, from our own factory floor to your kitchen shelf.',
+    'hair-care': 'Wash-day powders the way grandmothers taught us — simple, single-herb, honestly labelled.',
+    'face-care': 'Gentle evening rituals — plain powders, with nothing hidden on the label.',
+    'body-care': 'For bath time and after, at every age — weighed, sealed and packed by hand.',
+    spices: 'Raw spices from our Vijayawada factory shelves to kitchens across India.',
+    'dry-fruits': 'For lunchboxes and evening snack jars alike — weighed out by hand in Vijayawada.',
+};
 
 const AllProductsPage = () => {
     const navigate = useNavigate();
@@ -172,6 +184,18 @@ const AllProductsPage = () => {
         onSaleOnly
     ].filter(Boolean).length;
 
+    const selectedCategoryObj = categories.find(c => c.id === selectedCategory);
+    const ritualNote = (selectedCategoryObj && RITUAL_NOTES[selectedCategoryObj.slug]) || RITUAL_NOTES.all;
+
+    // One option language everywhere: moss-filled + leaf when chosen.
+    const shelfRowClass = (active) => `flex min-h-11 w-full items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left text-[15px] transition-all duration-200 motion-safe:hover:translate-x-0.5 active:scale-[0.99] ${active
+        ? 'border-brand-moss bg-brand-moss font-bold text-brand-cream shadow-[0_12px_24px_-14px_rgb(23_56_43/0.7)]'
+        : 'border-brand-sage/35 bg-white/70 font-semibold text-brand-earth/80 hover:border-brand-moss/60 hover:text-brand-moss'}`;
+    const ratingClass = (active) => `flex min-h-11 flex-1 items-center justify-center gap-1 rounded-full border px-2 text-sm transition-all duration-200 active:scale-[0.97] ${active
+        ? 'border-brand-moss bg-brand-moss font-bold text-brand-cream'
+        : 'border-brand-sage/40 bg-white/70 font-semibold text-brand-earth/75 hover:border-brand-moss/60 hover:text-brand-moss'}`;
+    const toggleClass = (active) => `option-bar cursor-pointer focus-within:ring-2 focus-within:ring-brand-sage/60 ${active ? 'option-bar-active' : ''}`;
+
     return (
         <div className="min-h-screen bg-brand-cream grain pb-16 pt-[76px] sm:pt-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -183,19 +207,34 @@ const AllProductsPage = () => {
                             ? categories.find(c => c.id === selectedCategory)?.name || 'Products'
                             : <>Every herb, <em className="font-light italic text-brand-terracotta">honestly</em> priced.</>}
                     </h1>
-                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-brand-earth/70 sm:text-base">
-                        Single-herb Ayurvedic powders, spices and dry fruits from Vijayawada — most packs ₹50–₹160, weight and MRP printed on every label.
+                    <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-brand-earth/70 sm:text-base">
+                        Single-herb raw powders, spices, oils and dry fruits from our Vijayawada factory — most packs ₹50–₹160, weight and MRP printed on every label.
+                    </p>
+                    <p className="hand-note mt-3 flex max-w-2xl items-start gap-2 text-[17px] leading-snug sm:text-lg">
+                        <LeafMark className="mt-1 h-4 w-4 shrink-0 text-brand-terracotta" />
+                        <span>{ritualNote}</span>
                     </p>
                 </header>
 
                 {/* Mobile category chip rail */}
-                <div className="scrollbar-hide -mx-4 mb-5 flex snap-x gap-2 overflow-x-auto px-4 pb-1 lg:hidden" role="tablist" aria-label="Product categories">
-                    <button type="button" role="tab" aria-selected={selectedCategory === 'ALL'} onClick={() => selectCategory(null)}
-                        className={`chip ${selectedCategory === 'ALL' ? 'chip-active' : ''}`}>All</button>
-                    {categories.map(cat => (
-                        <button key={cat.id} type="button" role="tab" aria-selected={selectedCategory === cat.id} onClick={() => selectCategory(cat)}
-                            className={`chip ${selectedCategory === cat.id ? 'chip-active' : ''}`}>{cat.name}</button>
-                    ))}
+                <div className="mb-5 lg:hidden">
+                    <p className="label-caption mb-2 flex items-center gap-2 text-[11px]">
+                        The shelf
+                        <span className="h-px flex-1 border-t border-dashed border-brand-sage/50" aria-hidden="true" />
+                        <span className="normal-case tracking-normal">six categories, since 2003</span>
+                    </p>
+                    <div className="scrollbar-hide -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1" role="tablist" aria-label="Product categories">
+                        <button type="button" role="tab" aria-selected={selectedCategory === 'ALL'} onClick={() => selectCategory(null)}
+                            className={`chip text-sm ${selectedCategory === 'ALL' ? 'chip-active' : ''}`}>
+                            {selectedCategory === 'ALL' && <LeafMark className="h-3.5 w-3.5 shrink-0" />}All
+                        </button>
+                        {categories.map(cat => (
+                            <button key={cat.id} type="button" role="tab" aria-selected={selectedCategory === cat.id} onClick={() => selectCategory(cat)}
+                                className={`chip text-sm ${selectedCategory === cat.id ? 'chip-active' : ''}`}>
+                                {selectedCategory === cat.id && <LeafMark className="h-3.5 w-3.5 shrink-0" />}{cat.name}
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
                 {/* Main Content Layout */}
@@ -203,15 +242,20 @@ const AllProductsPage = () => {
                     {/* Desktop Sidebar Filters */}
                     <aside className="hidden lg:block w-64 flex-shrink-0">
                         <div className="surface-card rounded-[1.6rem] p-6 sticky top-28">
-                            <div className="flex items-center justify-between mb-6">
-                                <h2 className="text-xl font-bold text-brand-moss flex items-center gap-2">
-                                    <SlidersHorizontal size={20} />
-                                    Filters
-                                </h2>
+                            <div className="mb-6 flex items-start justify-between gap-3 border-b border-dashed border-brand-sage/40 pb-4">
+                                <div>
+                                    <p className="label-caption mb-1.5 flex items-center gap-1.5 text-[11px]">
+                                        <LeafSprig className="h-4 w-4 text-brand-sage" /> A letter from the apothecary
+                                    </p>
+                                    <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-brand-moss">
+                                        <SlidersHorizontal size={19} className="text-brand-terracotta" />
+                                        Refine the shelf
+                                    </h2>
+                                </div>
                                 {activeFilterCount > 0 && (
                                     <button
                                         onClick={clearAllFilters}
-                                        className="text-sm text-brand-terracotta hover:text-brand-moss font-medium"
+                                        className="min-h-11 shrink-0 px-1 text-sm font-bold text-brand-terracotta underline decoration-dashed underline-offset-4 transition-colors hover:text-brand-moss"
                                     >
                                         Clear all
                                     </button>
@@ -220,24 +264,25 @@ const AllProductsPage = () => {
 
                             {/* Category Filter */}
                             <div className="mb-8">
-                                <h3 className="text-sm font-semibold text-brand-earth mb-3 uppercase tracking-wider">Categories</h3>
-                                <div className="space-y-2">
+                                <h3 className="label-caption mb-3 text-[11px]">The shelf</h3>
+                                <div className="space-y-2" role="group" aria-label="Product categories">
                                     <button
                                         onClick={() => selectCategory(null)}
-                                        className={`w-full text-left px-3 py-2 rounded-lg transition-all ${selectedCategory === 'ALL' ? 'bg-brand-sand text-brand-moss font-medium' : 'text-brand-earth/75 hover:bg-brand-sand/50'}`}
+                                        aria-pressed={selectedCategory === 'ALL'}
+                                        className={shelfRowClass(selectedCategory === 'ALL')}
                                     >
+                                        <LeafMark className={`h-3.5 w-3.5 shrink-0 ${selectedCategory === 'ALL' ? 'text-brand-cream' : 'text-brand-sage'}`} />
                                         All Products
                                     </button>
                                     {categories.map(cat => (
                                         <button
                                             key={cat.id}
                                             onClick={() => selectCategory(cat)}
-                                            className={`w-full text-left px-3 py-2 rounded-lg transition-all flex items-center justify-between ${selectedCategory === cat.id ? 'bg-brand-sand text-brand-moss font-medium' : 'text-brand-earth/75 hover:bg-brand-sand/50'}`}
+                                            aria-pressed={selectedCategory === cat.id}
+                                            className={shelfRowClass(selectedCategory === cat.id)}
                                         >
+                                            <LeafMark className={`h-3.5 w-3.5 shrink-0 ${selectedCategory === cat.id ? 'text-brand-cream' : 'text-brand-sage'}`} />
                                             <span>{cat.name}</span>
-                                            {selectedCategory === cat.id && (
-                                                <div className="w-2 h-2 bg-brand-moss rounded-full"></div>
-                                            )}
                                         </button>
                                     ))}
                                 </div>
@@ -245,9 +290,9 @@ const AllProductsPage = () => {
 
                             {/* Price Range Filter */}
                             <div className="mb-8">
-                                <div className="flex justify-between items-center mb-3">
-                                    <h3 className="text-sm font-semibold text-brand-earth uppercase tracking-wider">Price Range</h3>
-                                    <span className="text-sm text-brand-earth/60">₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}</span>
+                                <div className="mb-3 flex items-baseline justify-between gap-2">
+                                    <h3 className="label-caption text-[11px]">Price on the label</h3>
+                                    <span className="font-serif text-[15px] font-semibold text-brand-moss">₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}</span>
                                 </div>
                                 <input
                                     type="range"
@@ -269,71 +314,61 @@ const AllProductsPage = () => {
 
                             {/* Rating Filter */}
                             <div className="mb-8">
-                                <h3 className="text-sm font-semibold text-brand-earth mb-3 uppercase tracking-wider">Minimum Rating</h3>
-                                <div className="flex gap-2">
+                                <h3 className="label-caption mb-3 text-[11px]">Minimum rating</h3>
+                                <div className="flex gap-2" role="group" aria-label="Minimum rating">
                                     {[0, 3, 4, 4.5].map(rating => (
                                         <button
                                             key={rating}
                                             onClick={() => setMinRating(rating)}
-                                            className={`flex-1 py-2 rounded-lg border transition-all ${minRating === rating ? 'bg-brand-yellow/15 border-brand-yellow text-brand-earth' : 'border-brand-sage/30 text-brand-earth/75 hover:border-brand-sage/40'}`}
+                                            aria-pressed={minRating === rating}
+                                            className={ratingClass(minRating === rating)}
                                         >
-                                            <div className="flex items-center justify-center gap-1">
-                                                {rating > 0 ? (
-                                                    <>
-                                                        <Star size={14} className="fill-current" />
-                                                        <span className="text-sm">{rating}+</span>
-                                                    </>
-                                                ) : (
-                                                    <span className="text-sm">Any</span>
-                                                )}
-                                            </div>
+                                            {rating > 0 ? (
+                                                <>
+                                                    <Star size={14} className="fill-current" />
+                                                    <span>{rating}+</span>
+                                                </>
+                                            ) : (
+                                                <span>Any</span>
+                                            )}
                                         </button>
                                     ))}
                                 </div>
                             </div>
 
                             {/* Additional Filters */}
-                            <div className="space-y-4">
-                                <label className="flex items-center gap-3 cursor-pointer group">
-                                    <div className="relative">
+                            <div>
+                                <h3 className="label-caption mb-3 text-[11px]">Only show</h3>
+                                <div className="space-y-2.5">
+                                    <label className={toggleClass(inStockOnly)}>
                                         <input
                                             type="checkbox"
                                             checked={inStockOnly}
                                             onChange={(e) => setInStockOnly(e.target.checked)}
                                             className="sr-only"
                                         />
-                                        <div className={`w-5 h-5 rounded border transition-all ${inStockOnly ? 'bg-brand-moss border-brand-moss' : 'border-brand-sage/40 group-hover:border-brand-sage'}`}>
-                                            {inStockOnly && (
-                                                <svg className="w-4 h-4 text-white mx-auto mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            )}
-                                        </div>
-                                    </div>
-                                    <span className="text-brand-earth group-hover:text-brand-moss">In Stock Only</span>
-                                </label>
+                                        <span className="option-radio" aria-hidden="true">
+                                            {inStockOnly && <LeafMark className="h-3.5 w-3.5" />}
+                                        </span>
+                                        <span className="text-[15px] font-bold text-brand-moss">In stock only</span>
+                                    </label>
 
-                                <label className="flex items-center gap-3 cursor-pointer group">
-                                    <div className="relative">
+                                    <label className={toggleClass(onSaleOnly)}>
                                         <input
                                             type="checkbox"
                                             checked={onSaleOnly}
                                             onChange={(e) => setOnSaleOnly(e.target.checked)}
                                             className="sr-only"
                                         />
-                                        <div className={`w-5 h-5 rounded border transition-all ${onSaleOnly ? 'bg-red-500 border-red-500' : 'border-brand-sage/40 group-hover:border-red-400'}`}>
-                                            {onSaleOnly && (
-                                                <svg className="w-4 h-4 text-white mx-auto mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            )}
-                                        </div>
-                                    </div>
-                                    <span className="text-brand-earth group-hover:text-brand-moss">On Sale</span>
-                                    {onSaleOnly && (
-                                        <span className="ml-auto px-2 py-0.5 text-xs bg-red-100 text-red-700 rounded-full">Hot</span>
-                                    )}
-                                </label>
+                                        <span className="option-radio" aria-hidden="true">
+                                            {onSaleOnly && <LeafMark className="h-3.5 w-3.5" />}
+                                        </span>
+                                        <span className="text-[15px] font-bold text-brand-moss">On sale</span>
+                                        {onSaleOnly && (
+                                            <span className="stamp stamp-terracotta ml-auto">On sale</span>
+                                        )}
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </aside>
@@ -341,7 +376,7 @@ const AllProductsPage = () => {
                     {/* Main Content Area */}
                     <main className="flex-1">
                         {/* Top Control Bar */}
-                        <div className="surface-card rounded-[1.6rem] p-3 sm:p-4 md:p-5 mb-6 sticky top-[72px] z-30">
+                        <div className="surface-card relative mb-6 rounded-[1.6rem] p-3 pt-4 backdrop-blur sm:p-4 sm:pt-5 md:p-5 md:pt-6 sticky top-[72px] z-30 before:pointer-events-none before:absolute before:inset-x-5 before:top-2 before:border-t-2 before:border-dashed before:border-brand-sage/50 before:content-['']">
                             <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
                                 {/* Search Bar */}
                                 <div className="relative w-full md:w-96">
@@ -351,12 +386,13 @@ const AllProductsPage = () => {
                                         placeholder="Search ashwagandha, shikakai, triphala…" aria-label="Search products"
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
-                                        className="w-full pl-12 pr-4 py-3 bg-brand-sand/50 rounded-xl border-none focus:ring-2 focus:ring-brand-sage/50 focus:bg-white transition-all placeholder-gray-400"
+                                        className="input-field rounded-full bg-brand-sand/40 pl-12 pr-11 text-[15px]"
                                     />
                                     {searchTerm && (
                                         <button
                                             onClick={() => setSearchTerm('')}
-                                            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-brand-earth/45 hover:text-brand-earth/75"
+                                            aria-label="Clear search"
+                                            className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-brand-earth/45 transition-colors hover:bg-brand-sand hover:text-brand-earth"
                                         >
                                             <X size={18} />
                                         </button>
@@ -366,50 +402,49 @@ const AllProductsPage = () => {
                                 {/* Desktop Controls */}
                                 <div className="hidden md:flex items-center gap-4">
                                     {/* View Toggle */}
-                                    <div className="flex items-center gap-1 bg-brand-sand/50 p-1 rounded-lg">
+                                    <div className="flex items-center gap-1 rounded-full border border-brand-sage/35 bg-brand-sand/40 p-1" role="group" aria-label="View mode">
                                         <button
                                             onClick={() => setViewMode('grid')}
-                                            aria-label="Grid view" aria-pressed={viewMode === 'grid'} className={`grid h-11 w-11 place-items-center rounded-md transition-all ${viewMode === 'grid' ? 'bg-white shadow-sm text-brand-moss' : 'text-brand-earth/60 hover:text-brand-earth'}`}
+                                            aria-label="Grid view" aria-pressed={viewMode === 'grid'} className={`grid h-11 w-11 place-items-center rounded-full transition-all duration-200 active:scale-95 ${viewMode === 'grid' ? 'bg-brand-moss text-brand-cream shadow-[0_10px_20px_-10px_rgb(23_56_43/0.7)]' : 'text-brand-earth/60 hover:bg-white/80 hover:text-brand-moss'}`}
                                         >
                                             <Grid3x3 size={18} />
                                         </button>
                                         <button
                                             onClick={() => setViewMode('list')}
-                                            aria-label="List view" aria-pressed={viewMode === 'list'} className={`grid h-11 w-11 place-items-center rounded-md transition-all ${viewMode === 'list' ? 'bg-white shadow-sm text-brand-moss' : 'text-brand-earth/60 hover:text-brand-earth'}`}
+                                            aria-label="List view" aria-pressed={viewMode === 'list'} className={`grid h-11 w-11 place-items-center rounded-full transition-all duration-200 active:scale-95 ${viewMode === 'list' ? 'bg-brand-moss text-brand-cream shadow-[0_10px_20px_-10px_rgb(23_56_43/0.7)]' : 'text-brand-earth/60 hover:bg-white/80 hover:text-brand-moss'}`}
                                         >
                                             <List size={18} />
                                         </button>
                                     </div>
 
                                     {/* Sort Dropdown */}
-                                    <div className="relative">
-                                        <select
-                                            value={sortBy}
-                                            onChange={(e) => setSortBy(e.target.value)}
-                                            className="pl-4 pr-10 py-3 bg-brand-sand/50 border-none rounded-xl focus:ring-2 focus:ring-brand-sage/50 text-brand-earth font-medium cursor-pointer appearance-none"
-                                        >
-                                            <option value="newest">
-                                                <span className="flex items-center gap-2">
-                                                    <Sparkles size={16} />
-                                                    Newest
-                                                </span>
-                                            </option>
-                                            <option value="rating">Highest Rated</option>
-                                            <option value="price_asc">Price: Low to High</option>
-                                            <option value="price_desc">Price: High to Low</option>
-                                        </select>
-                                        <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-brand-earth/45 pointer-events-none" size={18} />
+                                    <div className="flex items-center gap-2.5">
+                                        <label htmlFor="desktop-sort" className="label-caption hidden text-[11px] xl:block">Sort the shelf</label>
+                                        <div className="relative">
+                                            <select
+                                                id="desktop-sort"
+                                                value={sortBy}
+                                                onChange={(e) => setSortBy(e.target.value)}
+                                                className="min-h-11 cursor-pointer appearance-none rounded-full border border-brand-moss/25 bg-white/80 py-2.5 pl-4 pr-10 text-[15px] font-bold text-brand-moss transition-all hover:border-brand-moss focus:border-brand-moss focus:outline-none focus:ring-2 focus:ring-brand-sage/50"
+                                            >
+                                                <option value="newest">Newest first</option>
+                                                <option value="rating">Highest rated</option>
+                                                <option value="price_asc">Price: low to high</option>
+                                                <option value="price_desc">Price: high to low</option>
+                                            </select>
+                                            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-brand-terracotta" size={18} />
+                                        </div>
                                     </div>
 
                                     {/* Mobile Filters Toggle */}
                                     <button
                                         onClick={() => setShowMobileFilters(!showMobileFilters)}
-                                        className="lg:hidden flex items-center gap-2 px-4 py-3 bg-brand-sand/50 text-brand-earth rounded-xl font-medium hover:bg-brand-sand/70 transition-colors relative"
+                                        className="relative flex min-h-11 items-center gap-2 rounded-full border border-brand-moss/25 bg-white/80 px-4 py-2.5 text-[15px] font-bold text-brand-moss transition-all hover:border-brand-moss active:scale-[0.97] lg:hidden"
                                     >
                                         <Filter size={18} />
                                         Filters
                                         {activeFilterCount > 0 && (
-                                            <span className="absolute -top-1 -right-1 w-5 h-5 bg-brand-moss text-white text-xs rounded-full flex items-center justify-center">
+                                            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-terracotta px-1 text-[11px] font-extrabold text-white ring-2 ring-brand-cream">
                                                 {activeFilterCount}
                                             </span>
                                         )}
@@ -420,36 +455,36 @@ const AllProductsPage = () => {
                                 <div className="flex md:hidden items-center gap-2 w-full">
                                     <button
                                         onClick={() => setShowMobileFilters(!showMobileFilters)}
-                                        className="flex items-center gap-2 px-4 py-3 bg-brand-sand/50 text-brand-earth rounded-xl font-medium flex-1 justify-center relative"
+                                        className="relative flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-brand-moss/25 bg-white/80 px-4 py-2.5 text-[15px] font-bold text-brand-moss transition-all hover:border-brand-moss active:scale-[0.97]"
                                     >
                                         <Filter size={18} />
                                         Filters
                                         {activeFilterCount > 0 && (
-                                            <span className="absolute -top-1 -right-1 w-5 h-5 bg-brand-moss text-white text-xs rounded-full flex items-center justify-center">
+                                            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-terracotta px-1 text-[11px] font-extrabold text-white ring-2 ring-brand-cream">
                                                 {activeFilterCount}
                                             </span>
                                         )}
                                     </button>
-                                    <label className="sr-only" htmlFor="mobile-sort">Sort products</label>
+                                    <label className="sr-only" htmlFor="mobile-sort">Sort the shelf</label>
                                     <select id="mobile-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}
-                                        className="min-h-11 max-w-[9.5rem] rounded-full border border-brand-sage/40 bg-white/80 px-3 text-[13px] font-bold text-brand-moss">
+                                        className="min-h-11 max-w-[9.5rem] cursor-pointer rounded-full border border-brand-moss/25 bg-white/80 px-3 text-sm font-bold text-brand-moss transition-all hover:border-brand-moss focus:border-brand-moss focus:outline-none focus:ring-2 focus:ring-brand-sage/50">
                                         <option value="newest">Newest</option>
                                         <option value="rating">Top rated</option>
                                         <option value="price_asc">Price ↑</option>
                                         <option value="price_desc">Price ↓</option>
                                     </select>
-                                    <div className="hidden items-center gap-1 bg-brand-sand/50 p-1 rounded-lg min-[420px]:flex">
+                                    <div className="hidden items-center gap-1 rounded-full border border-brand-sage/35 bg-brand-sand/40 p-1 min-[420px]:flex" role="group" aria-label="View mode">
                                         <button
                                             onClick={() => setViewMode('grid')}
                                             aria-label="Grid view" aria-pressed={viewMode === 'grid'}
-                                            className={`grid h-11 w-11 place-items-center rounded-md ${viewMode === 'grid' ? 'bg-white shadow-sm' : ''}`}
+                                            className={`grid h-11 w-11 place-items-center rounded-full transition-all duration-200 active:scale-95 ${viewMode === 'grid' ? 'bg-brand-moss text-brand-cream' : 'text-brand-earth/60 hover:text-brand-moss'}`}
                                         >
                                             <Grid3x3 size={18} />
                                         </button>
                                         <button
                                             onClick={() => setViewMode('list')}
                                             aria-label="List view" aria-pressed={viewMode === 'list'}
-                                            className={`grid h-11 w-11 place-items-center rounded-md ${viewMode === 'list' ? 'bg-white shadow-sm' : ''}`}
+                                            className={`grid h-11 w-11 place-items-center rounded-full transition-all duration-200 active:scale-95 ${viewMode === 'list' ? 'bg-brand-moss text-brand-cream' : 'text-brand-earth/60 hover:text-brand-moss'}`}
                                         >
                                             <List size={18} />
                                         </button>
@@ -459,52 +494,58 @@ const AllProductsPage = () => {
 
                             {/* Active Filters Bar */}
                             {activeFilterCount > 0 && (
-                                <div className="mt-4 pt-4 border-t border-brand-sage/20">
-                                    <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="text-sm text-brand-earth/60">Active filters:</span>
+                                <div className="mt-4 border-t border-dashed border-brand-sage/40 pt-3">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="label-caption text-[11px]">Pinned to the label</span>
                                         {selectedCategory !== 'ALL' && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-brand-sand text-brand-moss rounded-full text-sm">
+                                            <span className="chip chip-active min-h-9 py-1 pl-3 pr-1.5 text-[13px]">
+                                                <LeafMark className="h-3 w-3 shrink-0" />
                                                 {categories.find(c => c.id === selectedCategory)?.name}
-                                                <button onClick={() => selectCategory(null)}>
+                                                <button onClick={() => selectCategory(null)} aria-label="Remove category filter"
+                                                    className="grid h-7 w-7 place-items-center rounded-full transition-colors hover:bg-white/20">
                                                     <X size={14} />
                                                 </button>
                                             </span>
                                         )}
                                         {(priceRange[0] > 0 || priceRange[1] < 3000) && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-brand-sand text-brand-moss rounded-full text-sm">
+                                            <span className="chip chip-active min-h-9 py-1 pl-3 pr-1.5 text-[13px]">
                                                 ₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}
-                                                <button onClick={() => setPriceRange([0, 3000])}>
+                                                <button onClick={() => setPriceRange([0, 3000])} aria-label="Remove price filter"
+                                                    className="grid h-7 w-7 place-items-center rounded-full transition-colors hover:bg-white/20">
                                                     <X size={14} />
                                                 </button>
                                             </span>
                                         )}
                                         {minRating > 0 && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-brand-yellow/15 text-brand-earth rounded-full text-sm">
-                                                {minRating}+ Stars
-                                                <button onClick={() => setMinRating(0)}>
+                                            <span className="chip chip-active min-h-9 py-1 pl-3 pr-1.5 text-[13px]">
+                                                <Star size={13} className="fill-current" /> {minRating}+ stars
+                                                <button onClick={() => setMinRating(0)} aria-label="Remove rating filter"
+                                                    className="grid h-7 w-7 place-items-center rounded-full transition-colors hover:bg-white/20">
                                                     <X size={14} />
                                                 </button>
                                             </span>
                                         )}
                                         {inStockOnly && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-brand-sand text-brand-moss rounded-full text-sm">
-                                                In Stock
-                                                <button onClick={() => setInStockOnly(false)}>
+                                            <span className="chip chip-active min-h-9 py-1 pl-3 pr-1.5 text-[13px]">
+                                                In stock
+                                                <button onClick={() => setInStockOnly(false)} aria-label="Remove in-stock filter"
+                                                    className="grid h-7 w-7 place-items-center rounded-full transition-colors hover:bg-white/20">
                                                     <X size={14} />
                                                 </button>
                                             </span>
                                         )}
                                         {onSaleOnly && (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-red-50 text-red-700 rounded-full text-sm">
-                                                On Sale
-                                                <button onClick={() => setOnSaleOnly(false)}>
+                                            <span className="chip min-h-9 border-brand-terracotta bg-brand-terracotta py-1 pl-3 pr-1.5 text-[13px] text-white">
+                                                On sale
+                                                <button onClick={() => setOnSaleOnly(false)} aria-label="Remove on-sale filter"
+                                                    className="grid h-7 w-7 place-items-center rounded-full transition-colors hover:bg-white/20">
                                                     <X size={14} />
                                                 </button>
                                             </span>
                                         )}
                                         <button
                                             onClick={clearAllFilters}
-                                            className="ml-auto text-sm text-brand-earth/60 hover:text-brand-earth"
+                                            className="ml-auto min-h-11 px-2 text-sm font-bold text-brand-terracotta underline decoration-dashed underline-offset-4 transition-colors hover:text-brand-moss"
                                         >
                                             Clear all
                                         </button>
@@ -523,33 +564,51 @@ const AllProductsPage = () => {
                                 />
                                 
                                 {/* Filters Panel */}
-                                <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-brand-cream shadow-2xl overflow-y-auto animate-slideInRight">
-                                    <div className="sticky top-0 bg-brand-cream/95 backdrop-blur border-b border-brand-sage/30 p-5">
-                                        <div className="flex items-center justify-between">
-                                            <h2 className="text-xl font-bold text-brand-moss">Filters</h2>
+                                <div className="animate-slideInRight absolute right-0 top-0 h-full w-full max-w-sm overflow-y-auto bg-brand-cream grain shadow-2xl motion-reduce:animate-none">
+                                    <div className="sticky top-0 z-10 border-b-2 border-dashed border-brand-sage/50 bg-brand-cream/95 p-5 pb-4 backdrop-blur">
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div>
+                                                <p className="label-caption mb-1.5 flex items-center gap-1.5 text-[11px]">
+                                                    <LeafSprig className="h-5 w-5 text-brand-sage" /> A letter from the apothecary
+                                                </p>
+                                                <h2 className="font-serif text-[26px] font-semibold leading-tight text-brand-moss">Refine the shelf</h2>
+                                                <p className="hand-note mt-1 text-[15px]">
+                                                    {activeFilterCount === 0
+                                                        ? 'Nothing pinned yet — choose as you like.'
+                                                        : `${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'} pinned to the label.`}
+                                                </p>
+                                            </div>
                                             <button
                                                 onClick={() => setShowMobileFilters(false)}
-                                                className="p-2 hover:bg-brand-sand/70 rounded-lg"
+                                                aria-label="Close filters"
+                                                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand-sage/40 text-brand-moss transition-all hover:border-brand-moss hover:bg-brand-sand active:scale-95"
                                             >
-                                                <X size={24} />
+                                                <X size={22} />
                                             </button>
-                                        </div>
-                                        <div className="mt-2 text-sm text-brand-earth/60">
-                                            {activeFilterCount} active filters
                                         </div>
                                     </div>
 
                                     <div className="p-6 space-y-8">
                                         {/* Category Filter */}
                                         <div>
-                                            <h3 className="text-sm font-semibold text-brand-earth mb-3 uppercase tracking-wider">Categories</h3>
-                                            <div className="space-y-2">
+                                            <h3 className="label-caption mb-3 text-[11px]">The shelf</h3>
+                                            <div className="space-y-2" role="group" aria-label="Product categories">
+                                                <button
+                                                    onClick={() => selectCategory(null)}
+                                                    aria-pressed={selectedCategory === 'ALL'}
+                                                    className={shelfRowClass(selectedCategory === 'ALL')}
+                                                >
+                                                    <LeafMark className={`h-3.5 w-3.5 shrink-0 ${selectedCategory === 'ALL' ? 'text-brand-cream' : 'text-brand-sage'}`} />
+                                                    All Products
+                                                </button>
                                                 {categories.map(cat => (
                                                     <button
                                                         key={cat.id}
                                                         onClick={() => selectCategory(cat)}
-                                                        className={`w-full text-left px-4 py-3 rounded-xl transition-all ${selectedCategory === cat.id ? 'bg-brand-sand text-brand-moss font-medium border border-brand-sage/50' : 'text-brand-earth/75 hover:bg-brand-sand/50 border border-transparent'}`}
+                                                        aria-pressed={selectedCategory === cat.id}
+                                                        className={shelfRowClass(selectedCategory === cat.id)}
                                                     >
+                                                        <LeafMark className={`h-3.5 w-3.5 shrink-0 ${selectedCategory === cat.id ? 'text-brand-cream' : 'text-brand-sage'}`} />
                                                         {cat.name}
                                                     </button>
                                                 ))}
@@ -558,9 +617,9 @@ const AllProductsPage = () => {
 
                                         {/* Price Range */}
                                         <div>
-                                            <div className="flex justify-between items-center mb-4">
-                                                <h3 className="text-sm font-semibold text-brand-earth uppercase tracking-wider">Price Range</h3>
-                                                <span className="text-lg font-bold text-brand-moss">₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}</span>
+                                            <div className="mb-4 flex items-baseline justify-between gap-2">
+                                                <h3 className="label-caption text-[11px]">Price on the label</h3>
+                                                <span className="font-serif text-lg font-semibold text-brand-moss">₹{priceRange[0].toLocaleString('en-IN')} – ₹{priceRange[1].toLocaleString('en-IN')}</span>
                                             </div>
                                             <div className="px-2">
                                                 <input
@@ -586,91 +645,78 @@ const AllProductsPage = () => {
 
                                         {/* Rating Filter */}
                                         <div>
-                                            <h3 className="text-sm font-semibold text-brand-earth mb-4 uppercase tracking-wider">Minimum Rating</h3>
-                                            <div className="grid grid-cols-4 gap-2">
+                                            <h3 className="label-caption mb-3 text-[11px]">Minimum rating</h3>
+                                            <div className="flex gap-2" role="group" aria-label="Minimum rating">
                                                 {[0, 3, 4, 4.5].map(rating => (
                                                     <button
                                                         key={rating}
                                                         onClick={() => setMinRating(rating)}
-                                                        className={`py-3 rounded-xl border-2 transition-all ${minRating === rating ? 'bg-brand-yellow/15 border-brand-yellow text-brand-earth' : 'border-brand-sage/30 text-brand-earth/75 hover:border-brand-sage/40'}`}
+                                                        aria-pressed={minRating === rating}
+                                                        className={ratingClass(minRating === rating)}
                                                     >
-                                                        <div className="flex flex-col items-center">
-                                                            {rating > 0 ? (
-                                                                <>
-                                                                    <div className="flex items-center gap-0.5">
-                                                                        <Star size={14} className="fill-current" />
-                                                                        <span className="font-bold">{rating}</span>
-                                                                    </div>
-                                                                    <span className="text-xs mt-1">Stars</span>
-                                                                </>
-                                                            ) : (
-                                                                <span className="font-medium">Any</span>
-                                                            )}
-                                                        </div>
+                                                        {rating > 0 ? (
+                                                            <>
+                                                                <Star size={14} className="fill-current" />
+                                                                <span>{rating}+</span>
+                                                            </>
+                                                        ) : (
+                                                            <span>Any</span>
+                                                        )}
                                                     </button>
                                                 ))}
                                             </div>
                                         </div>
 
                                         {/* Checkbox Filters */}
-                                        <div className="space-y-4">
-                                            <label className="flex items-center justify-between p-4 rounded-xl border border-brand-sage/30 hover:border-brand-sage/40 cursor-pointer">
-                                                <div className="flex items-center gap-3">
-                                                    <div className={`w-6 h-6 rounded border-2 flex items-center justify-center ${inStockOnly ? 'bg-brand-moss border-brand-moss' : 'border-brand-sage/40'}`}>
-                                                        {inStockOnly && (
-                                                            <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                                                            </svg>
-                                                        )}
-                                                    </div>
-                                                    <span className="font-medium text-brand-earth">In Stock Only</span>
-                                                </div>
-                                                <input
-                                                    type="checkbox"
-                                                    checked={inStockOnly}
-                                                    onChange={(e) => setInStockOnly(e.target.checked)}
-                                                    className="sr-only"
-                                                />
-                                            </label>
+                                        <div>
+                                            <h3 className="label-caption mb-3 text-[11px]">Only show</h3>
+                                            <div className="space-y-2.5">
+                                                <label className={toggleClass(inStockOnly)}>
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={inStockOnly}
+                                                        onChange={(e) => setInStockOnly(e.target.checked)}
+                                                        className="sr-only"
+                                                    />
+                                                    <span className="option-radio" aria-hidden="true">
+                                                        {inStockOnly && <LeafMark className="h-3.5 w-3.5" />}
+                                                    </span>
+                                                    <span className="text-[15px] font-bold text-brand-moss">In stock only</span>
+                                                </label>
 
-                                            <label className="flex items-center justify-between p-4 rounded-xl border border-brand-sage/30 hover:border-brand-sage/40 cursor-pointer">
-                                                <div className="flex items-center gap-3">
-                                                    <div className={`w-6 h-6 rounded border-2 flex items-center justify-center ${onSaleOnly ? 'bg-red-500 border-red-500' : 'border-brand-sage/40'}`}>
-                                                        {onSaleOnly && (
-                                                            <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                                                            </svg>
-                                                        )}
-                                                    </div>
-                                                    <span className="font-medium text-brand-earth">On Sale Items</span>
-                                                </div>
-                                                <input
-                                                    type="checkbox"
-                                                    checked={onSaleOnly}
-                                                    onChange={(e) => setOnSaleOnly(e.target.checked)}
-                                                    className="sr-only"
-                                                />
-                                                {onSaleOnly && (
-                                                    <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">Hot</span>
-                                                )}
-                                            </label>
+                                                <label className={toggleClass(onSaleOnly)}>
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={onSaleOnly}
+                                                        onChange={(e) => setOnSaleOnly(e.target.checked)}
+                                                        className="sr-only"
+                                                    />
+                                                    <span className="option-radio" aria-hidden="true">
+                                                        {onSaleOnly && <LeafMark className="h-3.5 w-3.5" />}
+                                                    </span>
+                                                    <span className="text-[15px] font-bold text-brand-moss">On sale items</span>
+                                                    {onSaleOnly && (
+                                                        <span className="stamp stamp-terracotta ml-auto">On sale</span>
+                                                    )}
+                                                </label>
+                                            </div>
                                         </div>
                                     </div>
 
                                     {/* Action Buttons */}
-                                    <div className="sticky bottom-0 bg-brand-cream/95 backdrop-blur border-t border-brand-sage/30 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                                    <div className="sticky bottom-0 border-t-2 border-dashed border-brand-sage/50 bg-brand-cream/95 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
                                         <div className="flex gap-3">
                                             <button
                                                 onClick={clearAllFilters}
-                                                className="flex-1 py-3 px-6 border-2 border-brand-sage/40 text-brand-earth rounded-xl font-medium hover:bg-brand-sand/50 transition-colors"
+                                                className="btn-outline flex-1"
                                             >
-                                                Reset All
+                                                Reset all
                                             </button>
                                             <button
                                                 onClick={() => setShowMobileFilters(false)}
                                                 className="btn-primary flex-1"
                                             >
-                                                Apply Filters
+                                                <LeafMark className="h-3.5 w-3.5" /> Show the shelf
                                             </button>
                                         </div>
                                     </div>
@@ -679,7 +725,7 @@ const AllProductsPage = () => {
                         )}
 
                         {/* Results Header */}
-                        <div className="flex items-center justify-between mb-6">
+                        <div className="mb-6 flex items-end justify-between gap-4 border-b border-dashed border-brand-sage/40 pb-4">
                             <div>
                                 <h2 className="font-serif text-2xl font-semibold text-brand-moss sm:text-3xl">
                                     {selectedCategory !== 'ALL' 
@@ -739,26 +785,28 @@ const AllProductsPage = () => {
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-center py-20 bg-gradient-to-br from-white to-gray-50 rounded-3xl border-2 border-dashed border-brand-sage/40">
-                                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                                    <Package size={48} className="text-brand-sand" />
+                            <div className="letter-paper rounded-[1.6rem] px-5 py-14 text-center sm:py-16">
+                                <div className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full border border-dashed border-brand-sage/60 bg-brand-cream/80">
+                                    <LeafSprig className="h-11 w-11 text-brand-sage" />
                                 </div>
-                                <h3 className="text-2xl font-bold text-brand-moss mb-3">This shelf is empty — for now</h3>
-                                <p className="text-brand-earth/60 max-w-md mx-auto mb-8">
-                                    Nothing matches that combination. Loosen a filter or try the herb's other name — triphala also answers to 'three fruits'.
+                                <p className="label-caption mb-2 text-[11px]">A note from the shelf</p>
+                                <h3 className="font-serif text-3xl font-semibold text-brand-moss">This shelf is empty — for now</h3>
+                                <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-brand-earth/70">
+                                    Nothing matches that combination. Loosen a filter, or try the herb's other name — triphala also answers to 'three fruits'.
                                 </p>
-                                <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                                    <button 
+                                <p className="hand-note mt-3 text-[17px]">The full shelf is only a tap away.</p>
+                                <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+                                    <button
                                         onClick={clearAllFilters}
                                         className="btn-primary"
                                     >
-                                        Clear All Filters
+                                        <LeafMark className="h-3.5 w-3.5" /> Clear all filters
                                     </button>
-                                    <button 
+                                    <button
                                         onClick={() => navigate('/')}
-                                        className="px-8 py-3 bg-white border-2 border-brand-sage/40 text-brand-earth rounded-xl font-medium hover:bg-brand-sand/50 transition-colors"
+                                        className="btn-outline"
                                     >
-                                        Continue Shopping
+                                        Back to the shopfront
                                     </button>
                                 </div>
                             </div>
@@ -774,7 +822,7 @@ const AllProductsPage = () => {
                                     <button
                                         onClick={() => setPage(p => Math.max(0, p - 1))}
                                         disabled={page === 0}
-                                        className="p-3 bg-white border border-brand-sage/30 rounded-xl hover:bg-brand-sand/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+                                        className="grid h-11 w-11 place-items-center rounded-full border border-brand-sage/40 bg-white/85 text-brand-moss shadow-sm transition-all hover:border-brand-moss active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                                     >
                                         <ChevronLeft size={20} />
                                     </button>
@@ -807,7 +855,7 @@ const AllProductsPage = () => {
                                     <button
                                         onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
                                         disabled={page >= totalPages - 1}
-                                        className="p-3 bg-white border border-brand-sage/30 rounded-xl hover:bg-brand-sand/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+                                        className="grid h-11 w-11 place-items-center rounded-full border border-brand-sage/40 bg-white/85 text-brand-moss shadow-sm transition-all hover:border-brand-moss active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                                     >
                                         <ChevronRight size={20} />
                                     </button>
