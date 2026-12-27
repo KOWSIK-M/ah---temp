@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { productsApi, categoriesApi } from '../services/api';
 import ProductCard from '../components/ProductCard';
 import Footer from '../components/Footer';
-import { LeafSprig, LeafMark } from '../components/Apothecary';
+import { LeafSprig, LeafMark, SpiceScatter } from '../components/Apothecary';
 import {
   Search, Filter, ChevronDown, ChevronLeft, ChevronRight,
   X, Star, SlidersHorizontal, Grid3x3, List
@@ -200,7 +200,8 @@ const AllProductsPage = () => {
         <div className="min-h-screen bg-brand-cream grain pb-16 pt-[76px] sm:pt-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Editorial header */}
-                <header className="relative mb-8 pt-8 sm:mb-12 sm:pt-12">
+                <header className="relative mb-8 overflow-hidden pt-8 sm:mb-12 sm:pt-12">
+                    <SpiceScatter opacity="opacity-[0.11]" />
                     <p className="eyebrow mb-3">The apothecary shelf</p>
                     <h1 className="max-w-3xl font-serif text-4xl font-medium leading-[1.02] text-brand-moss sm:text-6xl">
                         {selectedCategory !== 'ALL'

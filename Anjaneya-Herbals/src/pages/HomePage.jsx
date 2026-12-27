@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Leaf, ShieldCheck, Sparkles, Truck
 import ProductCard from '../components/ProductCard';
 const HerbScene3D = React.lazy(() => import('../components/HerbScene3D'));
 import StoreLocator from '../components/StoreLocator';
-import { LeafSprig } from '../components/Apothecary';
+import { LeafSprig, SpiceScatter } from '../components/Apothecary';
 import Footer from '../components/Footer';
 import { productsApi } from '../services/api';
 import turmericImage from '../assets/hero-turmeric.webp';
@@ -89,6 +89,7 @@ export default function HomePage() {
     <div className="min-h-screen overflow-x-hidden bg-brand-cream font-sans text-brand-black">
       {/* ---------- HERO ---------- */}
       <section className="grain relative overflow-hidden pt-24 sm:pt-32">
+        <SpiceScatter />
         <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-sage/25 blur-3xl" />
         <div className="pointer-events-none absolute -left-52 top-72 h-[26rem] w-[26rem] rounded-full bg-brand-yellow/20 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 sm:gap-12 sm:px-8 lg:grid-cols-12 lg:pb-24">
@@ -154,7 +155,9 @@ export default function HomePage() {
       </div>
 
       {/* ---------- CATEGORIES ---------- */}
-      <section id="categories" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
+      <section id="categories" className="relative overflow-hidden">
+        <SpiceScatter opacity="opacity-[0.10]" />
+        <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
         <SectionHead kicker="Shop by ritual" title={<>Six shelves,<br /><em className="font-light italic text-brand-terracotta">one apothecary.</em></>} copy="Every powder now lives where you would actually use it — hair, face, body, kitchen, or the morning tonic shelf." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((cat, i) => {
@@ -178,6 +181,7 @@ export default function HomePage() {
               </motion.div>
             );
           })}
+          </div>
         </div>
       </section>
 
@@ -292,6 +296,7 @@ export default function HomePage() {
 {/* ---------- HERITAGE ---------- */}
       <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
         <motion.div {...fadeUp} className="letter-paper relative overflow-hidden rounded-[2rem] px-6 py-10 text-center sm:px-12 sm:py-14">
+          <SpiceScatter opacity="opacity-[0.09]" />
           <LeafSprig className="mx-auto h-12 w-12 text-brand-moss" />
           <p className="eyebrow mt-5">Since 2003 · Vijayawada, delivered across India</p>
           <h2 className="mx-auto mt-3 max-w-2xl font-serif text-3xl leading-tight text-brand-moss sm:text-4xl">
