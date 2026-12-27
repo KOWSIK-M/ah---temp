@@ -18,10 +18,15 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate   # Flyway owns DDL — Hibernate only validates against it
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
-        format_sql: true
+        format_sql: false
+        # Batch lazy loading: product lists were doing 2 queries per product
+        # (category + images) across a high-latency DB link (~21s for 76 items)
+        default_batch_fetch_size: 100
+        jdbc:
+          fetch_size: 100
 
   flyway:
     enabled: true
