@@ -11,6 +11,7 @@ import { useAuth } from '../contexts/AuthContext';
 import ProductReviews from '../components/ProductReviews';
 import ProductImageGallery from '../components/ProductImageGallery';
 import DeliveryEstimate from '../components/DeliveryEstimate';
+import Footer from '../components/Footer';
 import SimilarProducts from '../components/SimilarProducts';
 import RecentlyViewed from '../components/RecentlyViewed';
 import { rememberProduct } from '../utils/recentlyViewed';
@@ -234,6 +235,7 @@ export default function ProductDetailsPage() {
           </button>
         </div>
       </div>
+      <Footer />
     </main>
   );
 }

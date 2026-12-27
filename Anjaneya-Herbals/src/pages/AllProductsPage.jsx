@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { productsApi, categoriesApi } from '../services/api';
 import ProductCard from '../components/ProductCard';
+import Footer from '../components/Footer';
 import { 
   Search, Filter, ChevronDown, ChevronLeft, ChevronRight, 
   Package, X, Star, TrendingUp, Sparkles, DollarSign,
@@ -55,7 +56,12 @@ const AllProductsPage = () => {
     }, [categories, categoryParam, location.state?.category]);
 
     // Fetch Products with debounce
+    const requestSeq = useRef(0);
     const fetchProducts = useCallback(async () => {
+        // On a category URL, wait until the slug has resolved to an ID so a
+        // slow unfiltered response can never overwrite the filtered one.
+        if (categoryParam && selectedCategory === 'ALL' && categories.length === 0) return;
+        const seq = ++requestSeq.current;
         try {
             setLoading(true);
             const params = {
@@ -74,15 +80,16 @@ const AllProductsPage = () => {
             };
             
             const data = await productsApi.getAll(params);
+            if (seq !== requestSeq.current) return; // stale response
             setProducts(data.content || []);
             setTotalPages(data.page?.totalPages || 0);
             setTotalProducts(data.page?.totalElements || 0);
         } catch (err) {
             console.error('Failed to fetch products:', err);
         } finally {
-            setLoading(false);
+            if (seq === requestSeq.current) setLoading(false);
         }
-    }, [page, selectedCategory, sortBy, searchTerm, priceRange, minRating, inStockOnly, onSaleOnly, viewMode]);
+    }, [page, selectedCategory, sortBy, searchTerm, priceRange, minRating, inStockOnly, onSaleOnly, viewMode, categoryParam, categories.length]);
 
     // Debounced fetch
     useEffect(() => {
@@ -810,7 +817,7 @@ const AllProductsPage = () => {
                     </main>
                 </div>
             </div>
-
+            <Footer />
         </div>
     );
 };

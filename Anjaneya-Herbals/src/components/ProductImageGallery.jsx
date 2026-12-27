@@ -24,7 +24,6 @@ export default function ProductImageGallery({ images, productName, discount = 0 
           <img src={images[selected]} alt={`${productName} — image ${selected + 1}`} draggable={false}
             className="h-full w-full object-contain p-4 transition-transform duration-200 motion-reduce:transition-none sm:p-6"
             style={{ transform: hovered ? 'scale(2.5)' : 'scale(1)', transformOrigin: origin }} />
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-brand-moss px-4 py-2.5 text-xs font-semibold text-white shadow-lg"><ZoomIn size={17} /> Zoom</span>
         </button>
         {discount > 0 && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-brand-terracotta px-3 py-1.5 text-xs font-bold text-white">{discount}% OFF</span>}
         {images.length > 1 && <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between pointer-events-none">
@@ -32,7 +31,6 @@ export default function ProductImageGallery({ images, productName, discount = 0 
           <button aria-label="Next image" onClick={() => step(1)} className={`${control} pointer-events-auto`}><ChevronRight size={20} /></button>
         </div>}
       </div>
-      <p className="flex items-center justify-center gap-2 text-xs text-gray-500"><Scan size={14} /><span className="hidden lg:inline">Hover to explore · </span>Tap image to enlarge</p>
       {images.length > 1 && <div className="flex gap-2 overflow-x-auto p-1">
         {images.map((src, index) => <button key={`${src}-${index}`} aria-label={`View image ${index + 1}`} aria-pressed={selected === index} onClick={() => choose(index)} className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 packet-stage p-1 ${selected === index ? 'border-brand-moss' : 'border-transparent hover:border-brand-sage'}`}><img src={src} alt="" className="h-full w-full object-contain" /></button>)}
       </div>}

@@ -34,7 +34,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
     /* Offset anchored sections below the fixed navbar */
     scroll-padding-top: 5.5rem;
   }
@@ -45,7 +45,7 @@
     @apply bg-brand-cream text-brand-black font-sans;
     margin: 0;
     min-width: 320px;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

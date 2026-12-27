@@ -202,13 +202,11 @@ export default function ChatWidget() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-3 right-3 z-50 h-[4.5rem] w-[4.5rem] border-0 bg-transparent p-0 drop-shadow-[0_9px_10px_rgba(30,58,47,.3)] sm:bottom-5 sm:right-5 sm:h-20 sm:w-20"
+            className="fixed bottom-4 right-4 z-50 flex min-h-12 items-center gap-2 rounded-full bg-brand-moss py-2.5 pl-3.5 pr-5 text-brand-cream shadow-[0_16px_36px_-12px_rgba(23,56,43,.65)] ring-1 ring-brand-cream/25 sm:bottom-6 sm:right-6"
             aria-label="Open Ayurvedic assistant"
           >
-            <img src={aiLeavesIcon} alt="" className="h-full w-full object-contain" />
-            <span className="pointer-events-none absolute bottom-[23%] right-[13%] -rotate-6 text-[9px] font-black uppercase tracking-wide text-white drop-shadow sm:text-[10px]">
-              Ask AI
-            </span>
+            <Leaf size={18} className="text-brand-yellow" aria-hidden="true" />
+            <span className="text-sm font-bold tracking-wide">Ask AI</span>
           </motion.button>
         )}
       </AnimatePresence>

@@ -34,7 +34,7 @@ const Footer = () => {
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-sage/15 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 lg:pt-20">
         {/* Masthead */}
-        <div className="mb-14 flex flex-col gap-8 border-b border-brand-cream/15 pb-12 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-10 flex flex-col gap-8 border-b border-brand-cream/15 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <p className="eyebrow mb-4 !text-brand-yellow">Anjaneya Herbals · Vijayawada</p>
             <p className="font-serif text-4xl font-light leading-[1.08] sm:text-5xl">
@@ -46,7 +46,7 @@ const Footer = () => {
           </div>
           <div className="w-full max-w-md">
             <p className="mb-3 text-sm font-bold">Letters from the apothecary</p>
-            <p className="mb-4 text-xs leading-relaxed text-brand-cream/60">New harvests, restocks and seasonal rituals. No noise — unsubscribe anytime by contacting us.</p>
+            <p className="mb-4 text-xs leading-relaxed text-brand-cream/75">New harvests, restocks and seasonal rituals. No noise — unsubscribe anytime by contacting us.</p>
             <form className="flex overflow-hidden rounded-full bg-brand-cream p-1.5 shadow-lg" onSubmit={subscribe}>
               <label htmlFor="footer-newsletter-email" className="sr-only">Email address for newsletter</label>
               <input
@@ -65,7 +65,7 @@ const Footer = () => {
         </div>
 
         {/* Link columns */}
-        <div className="grid grid-cols-2 gap-10 pb-12 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8 pb-8 lg:grid-cols-4">
           <nav aria-label="Shop">
             <h3 className="mb-5 text-[11px] font-extrabold uppercase tracking-[0.28em] text-brand-yellow">Shop</h3>
             <ul className="space-y-1 text-sm">
@@ -99,7 +99,7 @@ const Footer = () => {
                   <Mail size={18} className="shrink-0 text-brand-yellow" aria-hidden="true" /> medamkowsik2004@gmail.com
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-brand-cream/60">
+              <li className="flex items-center gap-3 text-brand-cream/75">
                 <Leaf size={18} className="shrink-0 text-brand-sage" aria-hidden="true" />
                 Mfg. Lic. No. A-1511/Ayur · Best before 24 months
               </li>
@@ -107,7 +107,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-brand-cream/15 pt-7 text-center text-xs text-brand-cream/55 sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-brand-cream/15 pt-7 text-center text-xs text-brand-cream/70 sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} Anjaneya Herbals. All rights reserved.</p>
           <p className="font-serif text-sm italic text-brand-cream/70">Pure · Traditional · Natural</p>
         </div>
