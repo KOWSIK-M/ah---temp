@@ -15,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @Service
@@ -24,6 +26,21 @@ public class ProductService {
     private final CategoryRepository categoryRepository;
     // Optional — if pgvector/VectorStore is unavailable, indexing silently skips
     private ProductEmbeddingService productEmbeddingService;
+
+    // Short read cache: DB is far from the app host, so repeat catalogue
+    // reads within 60s are served from memory. Cleared on any product write.
+    private record CachedPage(Page<ProductResponse> page, long expiresAt) {}
+    private final Map<String, CachedPage> pageCache = new ConcurrentHashMap<>();
+    private static final long CACHE_TTL_MS = 60_000;
+
+    private Page<ProductResponse> cached(String key, java.util.function.Supplier<Page<ProductResponse>> loader) {
+        CachedPage hit = pageCache.get(key);
+        if (hit != null && hit.expiresAt() > System.currentTimeMillis()) return hit.page();
+        Page<ProductResponse> page = loader.get();
+        if (pageCache.size() > 200) pageCache.clear();
+        pageCache.put(key, new CachedPage(page, System.currentTimeMillis() + CACHE_TTL_MS));
+        return page;
+    }
 
     public ProductService(ProductRepository productRepository,
                           CategoryRepository categoryRepository) {
@@ -49,9 +66,12 @@ public class ProductService {
         // Create unsorted pageable since native query has its own ORDER BY
         Pageable unsortedPageable = org.springframework.data.domain.PageRequest.of(
                 pageable.getPageNumber(), pageable.getPageSize());
-        return productRepository.findWithAdvancedFilters(categoryId, search, minPrice, maxPrice, 
+        String key = categoryId + "|" + search + "|" + minPrice + "|" + maxPrice + "|" + minRating
+                + "|" + inStockOnly + "|" + onSaleOnly + "|" + pageable.getPageNumber() + "|" + pageable.getPageSize()
+                + "|" + pageable.getSort();
+        return cached(key, () -> productRepository.findWithAdvancedFilters(categoryId, search, minPrice, maxPrice,
                 minRating, inStockOnly, onSaleOnly, unsortedPageable)
-                .map(ProductResponse::fromEntity);
+                .map(ProductResponse::fromEntity));
     }
 
     @Transactional(readOnly = true)
@@ -63,6 +83,7 @@ public class ProductService {
 
     @Transactional
     public ProductResponse createProduct(ProductCreateRequest request) {
+        pageCache.clear();
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "id", request.getCategoryId()));
 
@@ -95,6 +116,7 @@ public class ProductService {
 
     @Transactional
     public ProductResponse updateProduct(Long id, ProductUpdateRequest request) {
+        pageCache.clear();
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Product", "id", id));
 
@@ -128,6 +150,7 @@ public class ProductService {
 
     @Transactional
     public void deleteProduct(Long id) {
+        pageCache.clear();
         if (!productRepository.existsById(id)) {
             throw new ResourceNotFoundException("Product", "id", id);
         }

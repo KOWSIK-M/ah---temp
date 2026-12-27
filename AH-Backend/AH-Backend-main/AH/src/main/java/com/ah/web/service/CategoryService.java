@@ -13,15 +13,22 @@ import java.util.stream.Collectors;
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
+    private volatile List<CategoryResponse> cachedAll;
+    private volatile long cachedAt;
 
     public CategoryService(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
     }
 
     public List<CategoryResponse> getAllCategories() {
-        return categoryRepository.findAllByOrderByDisplayOrderAsc().stream()
+        List<CategoryResponse> hit = cachedAll;
+        if (hit != null && System.currentTimeMillis() - cachedAt < 60_000) return hit;
+        List<CategoryResponse> all = categoryRepository.findAllByOrderByDisplayOrderAsc().stream()
                 .map(CategoryResponse::fromEntity)
                 .collect(Collectors.toList());
+        cachedAll = all;
+        cachedAt = System.currentTimeMillis();
+        return all;
     }
 
     public CategoryResponse getCategoryById(Long id) {
