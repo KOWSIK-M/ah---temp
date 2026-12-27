@@ -8,13 +8,16 @@ import { LeafMark, LeafSprig } from './Apothecary';
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [isShopOpen, setIsShopOpen] = useState(false);
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const { cartCount } = useCart();
     const { user, logout, isAuthenticated } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
     const reduceMotion = useReducedMotion();
+
+    useEffect(() => { setIsMenuOpen(false); setIsShopOpen(false); setIsProfileOpen(false); }, [location.pathname]);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -47,7 +50,7 @@ const Navbar = () => {
 
     const handleLogout = () => {
         logout();
-        setIsDropdownOpen(false);
+        setIsProfileOpen(false);
     };
 
     const handleProductClick = (e, href) => {
@@ -107,8 +110,8 @@ const Navbar = () => {
                     {/* Desktop Navigation */}
                     <div className="hidden lg:flex items-center space-x-1">
                         {menuItems.map((item) => (
-                            <div key={item.label} className="relative group" onMouseEnter={() => item.dropdown && setIsDropdownOpen(true)}
-                                onMouseLeave={() => item.dropdown && setIsDropdownOpen(false)}>
+                            <div key={item.label} className="relative group" onMouseEnter={() => item.dropdown && setIsShopOpen(true)}
+                                onMouseLeave={() => item.dropdown && setIsShopOpen(false)}>
                                 <Link
                                     to={item.href}
                                     onClick={(e) => handleProductClick(e, item.href)}
@@ -116,13 +119,13 @@ const Navbar = () => {
                                 >
                                     {item.label}
                                     {item.dropdown && (
-                                        <ChevronDown size={16} className={`ml-1 transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                                        <ChevronDown size={16} className={`ml-1 transition-transform duration-300 ${isShopOpen ? 'rotate-180' : ''}`} />
                                     )}
                                 </Link>
 
                                 {item.dropdown && (
                                     <AnimatePresence>
-                                        {isDropdownOpen && (
+                                        {isShopOpen && (
                                             <motion.div
                                                 initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
                                                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -148,7 +151,7 @@ const Navbar = () => {
                                                                     className={`group/item flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2.5 text-[15px] transition-all duration-200 motion-safe:hover:translate-x-0.5 ${isAll ? 'mt-1 border-t border-dashed border-brand-sage/40 pt-3 font-serif text-base' : ''} ${isActive
                                                                         ? 'bg-brand-moss font-bold text-brand-cream shadow-[0_12px_24px_-14px_rgb(23_56_43/0.7)]'
                                                                         : 'font-semibold text-brand-moss hover:bg-brand-sand hover:text-brand-terracotta'}`}
-                                                                    onClick={() => setIsDropdownOpen(false)}
+                                                                    onClick={() => setIsShopOpen(false)}
                                                                 >
                                                                     <LeafMark className={`h-3.5 w-3.5 shrink-0 transition-colors ${isActive ? 'text-brand-cream' : 'text-brand-sage group-hover/item:text-brand-terracotta'}`} />
                                                                     {subItem.label}
@@ -193,19 +196,19 @@ const Navbar = () => {
                                 <div className="relative group">
                                     <button
                                         className="grid h-11 w-11 place-items-center rounded-full hover:bg-brand-sand transition-colors" aria-label="Your account" aria-haspopup="menu"
-                                        onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                                        onClick={() => setIsProfileOpen(!isProfileOpen)}
                                     >
                                         <User size={20} className="text-brand-earth" />
                                     </button>
 
                                     <AnimatePresence>
-                                        {isDropdownOpen && (
+                                        {isProfileOpen && (
                                             <motion.div
                                                 initial={{ opacity: 0, y: 10 }}
                                                 animate={{ opacity: 1, y: 0 }}
                                                 exit={{ opacity: 0, y: 10 }}
                                                 className="absolute right-0 top-full mt-2 w-48 glass-effect rounded-xl shadow-2xl border border-white/20 overflow-hidden"
-                                                onMouseLeave={() => setIsDropdownOpen(false)}
+                                                onMouseLeave={() => setIsProfileOpen(false)}
                                             >
                                                 <div className="p-2">
                                                     <div className="px-4 py-3 border-b border-white/10">
@@ -215,21 +218,21 @@ const Navbar = () => {
                                                     <Link
                                                         to="/profile"
                                                         className="block px-4 py-3 hover:bg-brand-sand transition-colors"
-                                                        onClick={() => setIsDropdownOpen(false)}
+                                                        onClick={() => setIsProfileOpen(false)}
                                                     >
                                                         My Profile
                                                     </Link>
                                                     <Link
                                                         to="/orders"
                                                         className="block px-4 py-3 hover:bg-brand-sand transition-colors"
-                                                        onClick={() => setIsDropdownOpen(false)}
+                                                        onClick={() => setIsProfileOpen(false)}
                                                     >
                                                         My Orders
                                                     </Link>
                                                     <Link
                                                         to="/wishlist"
                                                         className="block px-4 py-3 hover:bg-brand-sand transition-colors"
-                                                        onClick={() => setIsDropdownOpen(false)}
+                                                        onClick={() => setIsProfileOpen(false)}
                                                     >
                                                         Wishlist
                                                     </Link>
@@ -298,7 +301,7 @@ const Navbar = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
                         transition={{ duration: reduceMotion ? 0.01 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className="lg:hidden fixed inset-0 top-[68px] bg-brand-cream z-40"
+                        className="lg:hidden absolute left-0 right-0 top-full h-[calc(100dvh-68px)] bg-brand-cream z-40 shadow-[0_30px_50px_-30px_rgba(23,56,43,0.5)]"
                     >
                         <div className="h-full overflow-y-auto">
                             {/* User Info in Mobile Menu */}
