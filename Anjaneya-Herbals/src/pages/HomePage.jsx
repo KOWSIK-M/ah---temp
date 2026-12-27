@@ -306,6 +306,15 @@ export default function HomePage() {
             <span className="stamp stamp-terracotta">Mfg. Lic. A-1511/Ayur</span>
             <span className="stamp stamp-moss">Delivered across India</span>
           </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="/anjaneya-herbals-catalogue.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-moss px-6 py-3 text-sm font-bold text-brand-cream transition-colors hover:bg-brand-terracotta">
+              Download full catalogue (PDF)
+            </a>
+            <Link to="/contact" className="inline-flex min-h-11 items-center rounded-full border border-brand-moss/35 px-6 py-3 text-sm font-semibold text-brand-moss transition-colors hover:bg-brand-moss hover:text-brand-cream">
+              Wholesale enquiry
+            </Link>
+          </div>
+          <p className="mt-4 text-xs text-brand-earth/60">Our complete Telugu price list — hundreds of raw herbs, powders, oils, spices and dry fruits. Catalogue is being updated; prices on this website are final for online orders.</p>
         </motion.div>
       </section>
 
