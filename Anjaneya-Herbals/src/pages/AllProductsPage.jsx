@@ -245,7 +245,7 @@ const AllProductsPage = () => {
                             <div className="mb-6 flex items-start justify-between gap-3 border-b border-dashed border-brand-sage/40 pb-4">
                                 <div>
                                     <p className="label-caption mb-1.5 flex items-center gap-1.5 text-[11px]">
-                                        <LeafSprig className="h-4 w-4 text-brand-sage" /> A letter from the apothecary
+                                        <LeafSprig className="h-4 w-4 shrink-0 text-brand-sage" /> <span className="whitespace-nowrap">From the apothecary</span>
                                     </p>
                                     <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-brand-moss">
                                         <SlidersHorizontal size={19} className="text-brand-terracotta" />
