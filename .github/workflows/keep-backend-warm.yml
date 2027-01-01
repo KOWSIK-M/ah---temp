@@ -2,24 +2,31 @@ name: Keep Render backend warm
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: keep-backend-warm
+  cancel-in-progress: false
+
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
-      - name: Ping backend health endpoint
+      - name: Ping backend until awake
         run: |
-          for attempt in 1 2 3; do
-            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 90 https://ah-backend-3g20.onrender.com/api/categories || echo "000")
+          deadline=$((SECONDS + 540))
+          attempt=0
+          while [ $SECONDS -lt $deadline ]; do
+            attempt=$((attempt + 1))
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 240 https://ah-backend-3g20.onrender.com/api/categories || echo "000")
             echo "Attempt $attempt: HTTP $code"
             if [ "$code" = "200" ]; then exit 0; fi
-            sleep 20
+            sleep 15
           done
-          echo "Backend did not return 200 after 3 attempts"
+          echo "Backend did not return 200 within 9 minutes"
           exit 1
